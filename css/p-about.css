@@ -1,0 +1,274 @@
+/*
+  Molecula web · stránky Důvěra a data (tr-), O nás (ab-), Kontakt (ct-) a 404 (nf-).
+  Sdílené díly jsou v css/molecula.css a css/app-ui.css; tady jen kompozice těchto čtyř stránek.
+  Pravý sloupec každého splitu začíná na lince sloupce 7, oba sloupce jsou zarovnané nahoru.
+*/
+
+/* ------------------------------------------------------------------ společné */
+/* hlavička sekce: nadpis vlevo, odstavec na lince sloupce 7 */
+.tr-head { display: grid; gap: var(--s-4) var(--gutter); grid-template-columns: minmax(0, 1fr); align-items: start; }
+.tr-head > p { font-size: var(--t-lead); line-height: 1.5; max-width: 44ch; }
+@media (min-width: 1024px) {
+  .tr-head { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .tr-head > h2 { grid-column: 1 / span 6; }
+  .tr-head > p { grid-column: 7 / span 6; padding-top: 6px; }
+}
+
+/* ================================================================== DŮVĚRA A DATA */
+
+/* hero: fotka z ordinace, na Petrově straně výsledek kontroly, na straně lékařky rozhodnutí */
+.tr-hv { position: relative; height: 100%; min-height: 0; }
+.tr-hv__photo { position: absolute; inset: 0 0 0 14%; border-radius: var(--r-2xl); }
+.tr-hv__chip { color: var(--p-ink); font-weight: 600; }
+.tr-hv__chip--dr { right: 16px; top: 44%; }
+.tr-hv__app { left: 0; bottom: 36px; width: 348px; display: grid; gap: 10px; justify-items: start; }
+.tr-hv__app > .app { width: 100%; }
+@media (max-width: 1279px) { .tr-hv__app { width: 310px; } .tr-hv__app > .app { font-size: 16px; } }
+@media (max-width: 1023px) {
+  .hero-split > .hero-visual.tr-hv { min-height: 460px; flex: none; }
+  .tr-hv__photo { inset: 0; border-radius: var(--r-xl); }
+  .tr-hv__chip--dr { right: 12px; top: 12px; }
+  .tr-hv__app { left: 12px; bottom: 12px; width: min(300px, calc(100% - 24px)); }
+  .tr-hv__app > .app { font-size: 14px; }
+}
+@media (max-width: 639px) {
+  /* telefon: hero končí na první obrazovce, obraz je nízký a výřez jen se stavem a dvojicí */
+  .hero-split > .hero-visual.tr-hv { min-height: 270px; }
+  .tr-hv__photo { --pos: 64% 6% !important; }
+  .tr-hv__chip--dr { right: auto; left: 10px; top: 10px; }
+  .tr-hv__app { left: 10px; bottom: 10px; width: min(236px, calc(100% - 20px)); }
+  .tr-hv__app > .chip, .tr-hv__app .ui-result__text { display: none; }
+  .tr-hv__app > .app { font-size: 13px; padding: .9em 1em 1em; gap: .5em; border-radius: 1.5em; }
+}
+
+/* odkud jsou data: tmavý pás, vlevo zdroje jako řádky, vpravo čtyři stavy, dole věta přes celou šířku */
+.tr-src { flex: 1 1 auto; display: grid; gap: var(--s-7) var(--gutter); grid-template-columns: minmax(0, 1fr); align-items: start; align-content: space-between; }
+.tr-src__copy { display: grid; gap: var(--s-6); min-width: 0; }
+.tr-src__list { display: grid; margin: 0; }
+.tr-src__list > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px 24px; padding: 18px 0; border-top: 1px solid var(--line-strong); }
+.tr-src__list dt { font: 600 13px/1.5 var(--font-text); letter-spacing: .02em; color: var(--muted); padding-top: 5px; }
+.tr-src__list dd { margin: 0; display: grid; gap: 6px; }
+.tr-src__list dd b { font: 500 clamp(20px, .5vw + 17px, 25px)/1.2 var(--font-display); letter-spacing: -0.02em; }
+.tr-src__list dd span { font-size: 16px; line-height: 1.5; color: var(--muted); max-width: 44ch; }
+.tr-src__states { display: grid; gap: var(--s-5); min-width: 0; }
+.tr-src__states .ui-states { gap: 10px; }
+.tr-src__states .ui-state { padding: .8em 1.1em; }
+.tr-src__states .ui-state span { opacity: .88; }
+.tr-src__states .ui-state.is-key { background: rgb(255 255 255 / .16); box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .5); }
+.tr-src__sub { font-size: var(--t-lead); line-height: 1.5; max-width: 36ch; }
+.tr-src__say { font: 500 clamp(32px, 10.6vw, 153px)/.92 var(--font-display); letter-spacing: -0.045em; white-space: nowrap; }
+.tr-src__say .is-na { color: #a7b1c0; }
+.tr-src__say .is-ok { color: #3bd487; }
+@media (min-width: 640px) { .tr-src__list > div { grid-template-columns: 8.5em minmax(0, 1fr); } }
+@media (min-width: 1024px) {
+  .tr-src { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .tr-src__copy { grid-column: 1 / span 6; padding-right: var(--s-7); }
+  .tr-src__states { grid-column: 7 / span 6; }
+  .tr-src__foot { grid-column: 1 / -1; }
+}
+@media (max-width: 639px) { .tr-src__states .app { font-size: 16px; } }
+
+/* kdo stojí za obsahem: čtyři portréty, sudé o kus níž */
+.tr-ppl { flex: 1 1 auto; display: grid; gap: var(--s-6); align-content: start; }
+@media (min-width: 1024px) { .tr-people > li:nth-child(even) { margin-top: 28px; } }
+@media (max-width: 1023px) { .tr-people { gap: 20px var(--gutter); } .tr-people .person b { font-size: 16px; } .tr-people .person span { font-size: 14px; } }
+
+/* vaše data: vlevo tři otázky jako řádky, vpravo levandulová plocha s tím, co člověk zadal */
+.tr-data { flex: 1 1 auto; display: grid; gap: var(--s-6) var(--gutter); grid-template-columns: minmax(0, 1fr); align-items: start; }
+.tr-data__copy { display: grid; gap: var(--s-5); justify-items: start; align-content: start; min-width: 0; }
+.tr-data__lead { font-size: var(--t-lead); line-height: 1.5; max-width: 40ch; }
+.tr-qa { width: 100%; display: grid; margin: var(--s-2) 0 0; }
+.tr-qa > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px 24px; padding: 22px 0; border-top: 1px solid var(--line-strong); }
+.tr-qa > div:last-child { border-bottom: 1px solid var(--line-strong); }
+.tr-qa dt { font: 500 clamp(20px, .3vw + 18px, 23px)/1.3 var(--font-display); letter-spacing: -0.015em; }
+.tr-qa dd { margin: 0; font-size: 17px; line-height: 1.5; max-width: 38ch; }
+.tr-qa a { color: var(--violet); text-decoration: underline; text-underline-offset: 3px; }
+.tr-data__vis { position: relative; min-height: 420px; align-self: stretch; display: grid; place-items: center; padding: 72px 24px 32px; border-radius: var(--r-2xl); }
+.tr-data__card { width: min(420px, 100%); }
+.tr-data__chip { position: absolute; left: 20px; top: 20px; z-index: 2; color: var(--p-ink); font-weight: 600; }
+@media (min-width: 640px) { .tr-qa > div { grid-template-columns: 9em minmax(0, 1fr); } }
+@media (min-width: 1024px) {
+  .tr-data { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .tr-data__copy { grid-column: 1 / span 6; padding-right: var(--s-7); }
+  .tr-data__vis { grid-column: 7 / span 6; min-height: 560px; }
+}
+@media (min-width: 1280px) { .tr-data__card { font-size: 20px; width: min(460px, 100%); } }
+@media (max-width: 639px) { .tr-data__vis { padding: 64px 12px 16px; min-height: 0; } .tr-data__card { font-size: 15px; } }
+
+/* zdravotnický prostředek: fialový pás, dva sloupce s linkou mezi aplikací a lékařem */
+.tr-reg { flex: 1 1 auto; display: flex; flex-direction: column; gap: var(--s-7); }
+.tr-reg > h2 { max-width: 15em; }
+.tr-reg__cols { display: grid; gap: var(--s-6) var(--gutter); grid-template-columns: minmax(0, 1fr); }
+.tr-reg__col { display: grid; gap: var(--s-5); align-content: start; justify-items: start; padding-top: var(--s-5); border-top: 1px solid rgb(255 255 255 / .3); min-width: 0; }
+.tr-reg__col .chip { font-weight: 600; }
+.tr-reg__col .ticks { gap: 18px; }
+.tr-reg__col .ticks > li { font: 500 clamp(19px, .6vw + 17px, 26px)/1.25 var(--font-display); letter-spacing: -0.02em; padding-left: 42px; max-width: 22em; }
+.tr-reg__col .ticks > li::before { top: 3px; width: 26px; height: 26px; }
+.tr-reg__col:last-child .ticks > li::before { background-color: var(--cyan); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='m6.5 11.4 3 3 6-6.6' fill='none' stroke='%231c1c1e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.tr-reg__note { margin-top: auto; display: grid; gap: 8px var(--gutter); grid-template-columns: minmax(0, 1fr); padding-top: var(--s-5); border-top: 1px dashed rgb(255 255 255 / .45); }
+.tr-reg__tag { font: 500 20px/1.3 var(--font-display); letter-spacing: -0.015em; }
+.tr-reg__note > p:last-child { font-size: 16px; line-height: 1.5; max-width: 52ch; color: var(--ink); }
+@media (min-width: 1024px) {
+  .tr-reg__cols, .tr-reg__note { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tr-reg__col:first-child { padding-right: var(--s-7); }
+  .tr-reg__cols { margin-top: var(--s-5); }
+}
+
+/* ================================================================== O NÁS */
+
+/* hero: velká věta a Petr s lékárničkou */
+/* velká věta: stupeň --ly-h1-xl z kitu (80 / 44) */
+.hero h1.ab-h1 { font-size: var(--ly-h1-xl); line-height: 1; letter-spacing: -0.035em; }
+.ab-hv { position: relative; height: 100%; min-height: 0; }
+.ab-hv__photo { position: absolute; inset: 0 13% 0 0; border-radius: var(--r-2xl); }
+.ab-hv__chip { left: 16px; top: 16px; color: var(--p-ink); font-weight: 600; }
+.ab-hv__card { right: 0; bottom: 36px; width: 348px; }
+@media (max-width: 1279px) { .ab-hv__card { width: 310px; font-size: 16px; } }
+@media (max-width: 1023px) {
+  .hero-split > .hero-visual.ab-hv { min-height: 460px; flex: none; }
+  .ab-hv__photo { inset: 0; border-radius: var(--r-xl); }
+  .ab-hv__chip { left: 12px; top: 12px; }
+  .ab-hv__card { right: 12px; bottom: 12px; width: min(290px, calc(100% - 24px)); font-size: 14px; }
+}
+@media (max-width: 639px) {
+  .hero-split > .hero-visual.ab-hv { min-height: 270px; }
+  .ab-hv__chip { display: none; }
+  .ab-hv__card { right: 10px; bottom: 10px; width: min(232px, calc(100% - 20px)); font-size: 13px; }
+  .ab-hv__card > .ui-row ~ .ui-row { display: none; }
+}
+
+/* příběh: text vlevo, fotka na lince sloupce 7 */
+.ab-story { flex: 1 1 auto; display: grid; gap: var(--s-6) var(--gutter); grid-template-columns: minmax(0, 1fr); align-items: start; }
+.ab-story__vis { position: relative; min-height: 400px; }
+.ab-story__photo { position: absolute; inset: 0; border-radius: var(--r-2xl); }
+.ab-story__ui { left: 16px; bottom: 16px; width: min(340px, calc(100% - 32px)); }
+.ab-story__copy { display: grid; gap: var(--s-5); justify-items: start; align-content: start; min-width: 0; }
+.ab-story__copy > p { font-size: 17px; line-height: 1.6; max-width: 46ch; }
+.ab-story__copy > p.ab-story__lead { font: 500 clamp(21px, .7vw + 18px, 28px)/1.3 var(--font-display); letter-spacing: -0.02em; max-width: 22em; }
+@media (min-width: 1024px) {
+  .ab-story { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .ab-story__copy { grid-column: 1 / span 6; padding-right: var(--s-7); }
+  .ab-story__vis { grid-column: 7 / span 6; align-self: stretch; min-height: 560px; }
+  .ab-story__ui { left: 24px; bottom: 24px; }
+}
+@media (max-width: 639px) { .ab-story__vis { min-height: 380px; } .ab-story__ui { left: 10px; bottom: 10px; width: min(290px, calc(100% - 20px)); } .ab-story__ui .app { font-size: 14px; } }
+
+/* velká věta */
+.ab-say { flex: 1 1 auto; display: grid; gap: var(--s-7); align-content: space-between; }
+.ab-say .mo-wh__text { font-size: clamp(34px, 4.2vw + 16px, 80px); line-height: 1.04; letter-spacing: -0.035em; max-width: 16em; }
+.ab-say__facts { display: grid; gap: var(--s-5) var(--gutter); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ab-say__facts > li { display: grid; gap: 6px; align-content: start; padding-top: 18px; border-top: 2px solid var(--ink); }
+.ab-say__facts b { font: 500 22px/1.25 var(--font-display); letter-spacing: -0.02em; }
+.ab-say__facts span { font-size: 16px; line-height: 1.5; max-width: 32ch; }
+@media (max-width: 899px) { .ab-say__facts { grid-template-columns: minmax(0, 1fr); } .ab-say__facts b { font-size: 20px; } }
+
+/* lidé: tmavý pás, čtyři vysoké portréty se jménem přes fotku */
+.ab-ppl { flex: 1 1 auto; display: grid; gap: var(--s-6); align-content: start; }
+.ab-faces { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
+.ab-face { position: relative; overflow: hidden; border-radius: var(--r-xl); background: #000; aspect-ratio: 5 / 8; isolation: isolate; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08); }
+.ab-face > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--pos, 50% 20%); }
+.ab-face::after { content: ""; position: absolute; inset: 45% 0 0 0; z-index: 1; background: linear-gradient(transparent, rgb(0 0 0 / .86)); pointer-events: none; }
+.ab-face__cap { position: absolute; left: 20px; right: 20px; bottom: 18px; z-index: 2; display: grid; gap: 3px; color: #fff; }
+.ab-face__cap b { font: 500 21px/1.2 var(--font-display); letter-spacing: -0.015em; }
+.ab-face__cap span { font-size: 15px; color: rgb(255 255 255 / .86); }
+@media (max-width: 1279px) { .ab-face__cap b { font-size: 18px; } }
+@media (min-width: 1280px) { .ab-faces > li:nth-child(even) { margin-top: 56px; } }
+@media (max-width: 1023px) { .ab-faces { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ab-face { aspect-ratio: 3 / 4; } }
+@media (max-width: 639px) { .ab-face { aspect-ratio: 5 / 8; } .ab-face::after { inset: 55% 0 0 0; } .ab-face__cap { left: 12px; right: 12px; bottom: 12px; } .ab-face__cap b { font-size: 15px; } .ab-face__cap span { font-size: 13px; } }
+
+/* tým a firma: levandulový pás */
+.ab-co { flex: 1 1 auto; display: grid; gap: var(--s-7) var(--gutter); grid-template-columns: minmax(0, 1fr); align-items: start; align-content: start; }
+.ab-co__team { display: grid; gap: var(--s-6); min-width: 0; }
+.ab-team { display: grid; }
+.ab-team > li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 16px; padding: 12px 0; border-top: 1px solid var(--line-strong); }
+.ab-team > li:last-child { border-bottom: 1px solid var(--line-strong); }
+.ab-team b { font: 500 20px/1.3 var(--font-display); letter-spacing: -0.015em; }
+.ab-team span { font-size: 15px; color: var(--muted); }
+.ab-co__firm { display: grid; gap: var(--s-6); min-width: 0; }
+.ab-co__name { font: var(--display-weight) var(--t-h2)/1.08 var(--font-display); letter-spacing: var(--display-tracking); }
+.ab-co__dl { display: grid; margin: 0; }
+.ab-co__dl > div { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 4px 20px; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--line-strong); }
+.ab-co__dl > div:last-child { border-bottom: 1px solid var(--line-strong); }
+.ab-co__dl dt { font-size: 15px; color: var(--muted); }
+.ab-co__dl dd { margin: 0; font: 500 20px/1.3 var(--font-display); letter-spacing: -0.015em; }
+.ab-co__dl a { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: color-mix(in oklab, var(--violet) 55%, transparent); }
+.ab-co__dl a:hover { color: var(--violet); }
+.ab-co__cta { display: grid; gap: var(--s-4); justify-items: start; }
+.ab-co__cta > p { font-size: var(--t-lead); line-height: 1.5; max-width: 30ch; }
+@media (min-width: 1024px) {
+  .ab-co { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .ab-co__team { grid-column: 1 / span 6; padding-right: var(--s-7); }
+  .ab-co__firm { grid-column: 7 / span 6; }
+}
+@media (max-width: 639px) { .ab-team b, .ab-co__dl dd { font-size: 17px; } .ab-co__dl > div { grid-template-columns: 4.4em minmax(0, 1fr); gap: 4px 14px; } }
+
+/* ================================================================== KONTAKT a 404
+   Jedna obrazovka, která smí povyrůst (formulář na nízkém okně), proto výška podle obsahu. */
+main > .hero:is(.ct-hero, .nf-hero) { height: auto; min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr; }
+main > .hero:is(.ct-hero, .nf-hero) > .wrap { height: auto; }
+
+/* kontakt: velký nadpis a údaje vlevo, formulář vpravo na levandulové desce */
+/* velký nadpis na jeden řádek sloupce (Kontakt) a na dva (404): velikost podle šířky sloupce */
+.hero h1:is(.ct-h1, .nf-h1) { font-size: clamp(40px, 14vw - 4px, 96px); line-height: .96; letter-spacing: -0.045em; }
+@media (min-width: 1024px) { .hero h1:is(.ct-h1, .nf-h1) { font-size: clamp(60px, 7.9vw - 16px, 96px); } }
+.ct-mail { font: 500 clamp(26px, 1.4vw + 20px, 40px)/1.15 var(--font-display); letter-spacing: -0.02em; color: var(--violet); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px; text-decoration-color: color-mix(in oklab, var(--violet) 40%, transparent); }
+.ct-mail:hover { text-decoration-color: currentColor; }
+.ct-foot { width: 100%; display: grid; gap: var(--s-5); }
+.ct-dl { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, auto)); justify-content: start; gap: 20px 40px; margin: 0; padding-top: var(--s-5); border-top: 1px solid var(--line-strong); }
+.ct-dl dt { font: 600 13px/1.5 var(--font-text); letter-spacing: .02em; color: var(--muted); margin-bottom: 4px; }
+.ct-dl dd { margin: 0; font-size: 16px; line-height: 1.5; font-weight: 500; }
+.ct-note { font-size: 14px; line-height: 1.5; color: var(--muted); max-width: 46ch; }
+.hero-split > .hero-visual.ct-board { height: auto; min-height: 0; align-self: start; flex: none; border-radius: var(--r-2xl); background: linear-gradient(170deg, var(--lavender), #f6f3ff); padding: 40px; }
+.ct-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; }
+.ct-form[hidden], .ct-done[hidden] { display: none; }
+.ct-form__h { grid-column: 1 / -1; font: 500 clamp(24px, .6vw + 20px, 30px)/1.15 var(--font-display); letter-spacing: -0.02em; margin-bottom: 4px; }
+.ct-form__full { grid-column: 1 / -1; }
+.ct-form .field { font-size: 14px; font-weight: 600; color: var(--p-ink); }
+.ct-form .field :is(input, textarea) { height: 52px; padding-inline: 16px; border: 1px solid rgb(28 28 30 / .16); background: #fff; font-size: 16px; }
+.ct-form .field textarea { height: auto; min-height: 148px; padding-block: 14px; }
+.ct-form .field :is(input, textarea):focus-visible { outline: 2px solid var(--violet-hi); outline-offset: 1px; border-color: transparent; }
+.ct-form__foot { display: grid; gap: 14px; justify-items: start; margin-top: 4px; }
+.ct-form__foot > p { font-size: 13.5px; line-height: 1.5; color: #4b4662; max-width: 48ch; }
+.ct-form__foot a { text-decoration: underline; text-underline-offset: 3px; }
+.ct-done { display: grid; gap: 14px; justify-items: start; align-content: center; min-height: 360px; }
+.ct-done .ui-sem { font-size: 26px; margin: 4px; }
+.ct-done > p:not(.ct-form__h) { font-size: var(--t-lead); line-height: 1.5; }
+@media (min-width: 1024px) {
+  /* deska s formulářem sahá na výšku obrazovky, pole zprávy bere zbytek; údaje o firmě stojí dole na její lince */
+  .ct-foot { margin-top: auto; }
+  .hero-split > .hero-visual.ct-board { align-self: stretch; display: flex; flex-direction: column; }
+  .ct-form { flex: 1 1 auto; grid-template-rows: auto auto minmax(170px, 1fr) auto; }
+  .ct-form .field.ct-form__full { grid-template-rows: auto minmax(0, 1fr); }
+  .ct-form .field textarea { height: 100%; resize: none; }
+  .ct-done { flex: 1 1 auto; }
+}
+@media (max-width: 1023px) { .hero-split > .hero-visual.ct-board { padding: 28px; } }
+@media (max-width: 639px) {
+  .ct-dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; }
+  .hero-split > .hero-visual.ct-board { padding: 20px; border-radius: var(--r-xl); }
+  .ct-form { grid-template-columns: minmax(0, 1fr); }
+  .ct-form__foot > .btn { width: 100%; }
+}
+
+/* 404: velká číslice na levandulové ploše a rozcestník ve stylu aplikace */
+.nf-hero .hero-copy > .chip { align-self: flex-start; justify-self: start; }
+.nf-vis { position: relative; height: 100%; min-height: 0; }
+.nf-scene { position: absolute; inset: 0; border-radius: var(--r-2xl); }
+.nf-num { position: absolute; left: 50%; top: 5%; translate: -50% 0; margin: 0; font: 600 clamp(170px, 21vw, 310px)/.82 var(--font-display); letter-spacing: -0.06em; white-space: nowrap;
+  color: transparent; background: linear-gradient(180deg, var(--violet) 0%, rgb(115 57 204 / .5) 55%, rgb(115 57 204 / .06) 96%); -webkit-background-clip: text; background-clip: text; }
+.nf-card { left: 50%; translate: -50% 0; bottom: 36px; width: min(430px, calc(100% - 48px)); }
+.nf-card .ui-row { text-decoration: none; color: inherit; transition: background .2s var(--ease); }
+@media (hover: hover) { .nf-card .ui-row:hover { background: var(--lavender); } }
+.nf-ico { width: 2.2em; height: 2.2em; border-radius: .75em; background: #fff; display: grid; place-items: center; font-size: .8125em; font-weight: 700; color: var(--a-link); }
+@media (max-width: 1023px) {
+  .hero-split > .hero-visual.nf-vis { min-height: 560px; flex: none; }
+  .nf-scene { border-radius: var(--r-xl); }
+  .nf-card { bottom: 12px; width: calc(100% - 24px); font-size: 15px; }
+}
+@media (max-width: 639px) {
+  /* telefon: bez číslice, rozcestník v toku, ať se celá stránka vejde na jednu obrazovku */
+  .hero-split > .hero-visual.nf-vis { min-height: 0; padding: 10px; }
+  .nf-num { display: none; }
+  .nf-card { position: relative; left: auto; bottom: auto; translate: none; width: auto; }
+  .nf-card .ui-row__meta { display: none; }
+}
