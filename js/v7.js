@@ -511,4 +511,49 @@
       if (params.get('stav') === 'okno') open();
     }
   })();
+
+  /* ---------- kolo 8.7: plynulé posunutí ke kotvám ----------
+     Odkaz na #kotvu na téže stránce dojede s křivkou easeInOutCubic (400–900 ms podle vzdálenosti) a zastaví
+     se pod hlavičkou (scroll-margin-top cíle). Při omezeném pohybu skočí hned. Adresa dostane #kotvu, fokus jde
+     na cíl (čtečky a klávesnice pokračují odtud). Odkazy, které stránka obsluhuje sama (okno, cookies), se netýká. */
+  (function () {
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var anim = null;
+    function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    function targetTop(el) {
+      var m = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+      return Math.max(0, Math.min(el.getBoundingClientRect().top + window.scrollY - m, document.documentElement.scrollHeight - innerHeight));
+    }
+    function go(el, hash) {
+      var to = targetTop(el), from = window.scrollY, d = to - from;
+      var done = function () {
+        if (hash && history.pushState) history.pushState(null, '', hash);
+        if (!el.matches('a, button, input, select, textarea, [tabindex]')) el.setAttribute('tabindex', '-1');
+        el.focus({ preventScroll: true });
+      };
+      if (anim) cancelAnimationFrame(anim);
+      if (reduce || Math.abs(d) < 4) { window.scrollTo({ top: to, behavior: 'instant' }); done(); return; }
+      var dur = Math.min(900, Math.max(400, Math.abs(d) * .45)), t0 = null;
+      var step = function (now) {
+        if (t0 === null) t0 = now;
+        var t = Math.min(1, (now - t0) / dur);
+        window.scrollTo({ top: from + d * ease(t), behavior: 'instant' });
+        if (t < 1) anim = requestAnimationFrame(step); else { anim = null; done(); }
+      };
+      anim = requestAnimationFrame(step);
+    }
+    document.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest('a[href*="#"]');
+      if (!a || a.hasAttribute('data-wl-open') || a.hasAttribute('data-cc-open')) return;
+      var url = new URL(a.href, location.href);
+      if (url.pathname !== location.pathname || url.search !== location.search && url.search !== '' || !url.hash || url.hash === '#') return;
+      var el; try { el = document.querySelector(decodeURIComponent(url.hash)); } catch (err) { return; }
+      if (!el) return;
+      e.preventDefault();
+      go(el, url.hash);
+    });
+    // uživatel začne sám scrollovat → animaci zastavit
+    ['wheel', 'touchstart', 'keydown'].forEach(function (t) { window.addEventListener(t, function () { if (anim) { cancelAnimationFrame(anim); anim = null; } }, { passive: true }); });
+  })();
 })();

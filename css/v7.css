@@ -1147,3 +1147,30 @@ html[data-v7] :is(.wl7__consent, .ck-consent) input[type="checkbox"]:focus-visib
 html[data-v7] :is(.wl7__consent, .ck-consent) input[type="checkbox"][aria-invalid="true"] { border-color: var(--bad, #d92d20); outline: none; }
 html[data-v7] .wl7__consent { gap: 12px; }
 html[data-v7] .wl7__consent span { padding-top: 1px; }
+
+/* ================================================================== kolo 8.7 · tým, obrázky článků, 404, kotvy
+   (docs/kolo8-7.md) */
+
+/* tým: placeholder za chybějící fotku – tmavé pozadí jako u fotek, záře značky a iniciály v Lufze */
+html[data-v7] .person__img--ph { position: relative; display: grid; place-items: center; overflow: hidden; isolation: isolate;
+  background: radial-gradient(70% 55% at 20% 10%, rgb(151 71 255 / .55), transparent 70%), radial-gradient(60% 50% at 90% 30%, rgb(89 221 237 / .4), transparent 70%), radial-gradient(80% 60% at 50% 110%, rgb(111 167 243 / .35), transparent 70%), #121018; }
+html[data-v7] .person__img--ph::before { content: ""; position: absolute; z-index: -1; inset: 0; background: url("../img/logo-mark.svg") 50% 112% / 120% no-repeat; opacity: .07; filter: invert(1); }
+html[data-v7] .person__img--ph > span { margin-bottom: 30%; font: 500 clamp(44px, 4.6vw, 72px)/1 var(--font-display); letter-spacing: -0.03em; color: rgb(255 255 255 / .92); }
+
+/* detail článku: titulní obrázek vyplní celou kartu 16 : 9 (dřív ho obecné pravidlo pro obrázky v karuselu
+   blogu zkrátilo na výšku podle šířky a nahoře zůstal šedý pruh) */
+html[data-v7] .art7__cover > img { position: absolute; inset: 0; width: 100%; height: 100% !important; object-fit: cover; object-position: 50% 50%; }
+
+/* 404: nulu v čísle zastupuje kapsle s mapou (styl ilustrací blogu), čísla v Lufze s přechodem značky */
+.nf7-art { display: flex; align-items: center; justify-content: center; gap: clamp(4px, 1vw, 16px); margin: 0 auto clamp(8px, 1.5vw, 20px); }
+.nf7-art__d { font: 500 clamp(120px, 17vw, 240px)/.8 var(--font-display); letter-spacing: -0.05em; background: linear-gradient(160deg, #9b6bff 0%, #7339cc 55%, #4b2a9a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.nf7-art__k { width: auto; height: clamp(170px, 22vw, 300px); margin: 0 clamp(-8px, -.6vw, -4px); transform-origin: 50% 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .nf7-art__k { animation: nf7-bob 3.2s cubic-bezier(.45, 0, .55, 1) infinite; }
+  @keyframes nf7-bob { 0%, 100% { translate: 0 0; rotate: 0deg; } 50% { translate: 0 -8px; rotate: -2deg; } }
+}
+html[data-v7] .nf7-hero .x-hero__copy { justify-items: center; text-align: center; }
+
+/* kotvy: rezerva pod pevnou hlavičkou pro každý cíl s id. Plynulé posunutí obstarává v7.js (vlastní křivka,
+   stejné ve všech prohlížečích). :where() má nulovou specifičnost, vlastní scroll-margin sekcí (FAQ, článek, právo) platí dál */
+html[data-v7] :where([id]) { scroll-margin-top: calc(var(--nav, 72px) + 24px); }
