@@ -17,21 +17,19 @@
 /* na téhle stránce je hlavní akce nákup: běžnou mobilní lištu „Stáhnout aplikaci“ nahrazuje nákupní lišta.
    Prvek v HTML zůstává, takže sekce dál počítají s rezervou var(--bar) pro lištu dole. */
 body[data-page="dna-test"] > nav.actionbar { display: none; }
-
-/* ---- 1 · hero: nákupní box vlevo, Hana a krabička vpravo.
-   Box mění výšku podle stavu prodeje, proto hero smí povyrůst přes jednu obrazovku. */
-main > .dn-hero { min-height: max(640px, 100vh); min-height: max(640px, 100svh); }
-@media (min-width: 640px) {
-  main > .dn-hero { height: auto; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr; }
-  main > .dn-hero > .wrap { height: auto; }
+/* v8.1: lišta je skrytá, ale kit podle jejího prvku schová na telefonu tlačítko v hlavičce – tady ho vrátíme,
+   jinak by „Stáhnout aplikaci“ na telefonu nebylo nikde mimo menu */
+@media (max-width: 1023px) {
+  :root:has(> body[data-page="dna-test"] > nav.actionbar) .nav:not(.is-open) .nav__actions { display: flex; }
+  :root:has(> body[data-page="dna-test"] > nav.actionbar) .nav:not(.is-open) .nav__toggle { margin-left: 0; }
 }
-.dn-hero h1 { font-size: clamp(38px, 3.2vw + 18px, 64px); }
-.dn-hero .hero-copy { gap: var(--s-4); }
-.dn-hero .hero__lead { font-size: clamp(17px, .3vw + 15.6px, 19px); max-width: 31em; }
+
+/* ---- 1 · hero: nákupní box vlevo, Hana a krabička vpravo (hero je .x-phero; dřívější
+   pravidla pro .dn-hero v8.1 smazaná, žádný prvek je neměl) */
 
 .buy { width: 100%; max-width: 560px; margin-top: var(--s-2); display: grid; gap: 16px; padding: 22px 24px 24px; border-radius: var(--r-xl); background: #fff;
   box-shadow: inset 0 0 0 1px var(--line), var(--shadow-card); }
-.buy__top { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.buy__top { display: flex; align-items: center; justify-content: space-between; gap: 12px 16px; flex-wrap: wrap; }
 .buy__soon { font: 500 clamp(24px, 1vw + 18px, 32px)/1.1 var(--font-display); letter-spacing: -0.02em; }
 .buy__state { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px 0 12px; border-radius: 999px; font: 600 13px/1 var(--font-text); white-space: nowrap; background: var(--ok-bg); color: var(--ok-ink); }
 .buy__state::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
@@ -43,8 +41,8 @@ main > .dn-hero { min-height: max(640px, 100vh); min-height: max(640px, 100svh);
 .buy__facts.ticks > li::before { width: 20px; height: 20px; top: 1px; }
 .buy__facts small { display: block; font-size: 13.5px; line-height: 1.4; color: var(--muted); }
 .buy__cta { width: 100%; }
-.buy__watch { display: grid; gap: 10px; }
-.buy__form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: end; }
+.buy__watch { display: grid; gap: 12px; }
+.buy__form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: end; }
 .buy__form[hidden] { display: none; }
 .buy__form .field input { height: 52px; border-radius: 999px; padding: 0 20px; }
 .buy__done { padding: 14px 18px; border-radius: 18px; background: var(--ok-bg); color: var(--p-ink); font-size: 15px; line-height: 1.45; }
@@ -73,16 +71,8 @@ main > .dn-hero { min-height: max(640px, 100vh); min-height: max(640px, 100svh);
   .dn-hv__box { width: min(88%, 520px); }
   .dn-hv__chip { left: 12px; top: 12px; }
 }
-/* telefon: celý hero i s tlačítkem na první obrazovce; fakta z boxu jsou níž na stránce (kroky, otázky) */
+/* telefon */
 @media (max-width: 639px) {
-  .dn-hero .hero-text.hero-split { gap: var(--s-4); }
-  .dn-hero .hero-copy { gap: var(--s-3); }
-  .dn-hero h1 { font-size: 36px; }
-  .dn-hero .hero__lead { font-size: 16px; line-height: 1.45; }
-  .dn-hero .buy { padding: 14px 16px 16px; gap: 12px; margin-top: 0; border-radius: 24px; }
-  .dn-hero .buy__facts > li:not([data-when]) { display: none; }
-  .dn-hero .buy__facts > li { font-size: 15px; }
-  .dn-hero .buy .price-big { font-size: 30px; }
   .hero-split > .hero-visual.dn-hv { flex: 1 1 250px; height: auto; min-height: 250px; }
   .dn-hv__photo { inset: 0 0 34px 0; }
   .dn-hv__box { width: 72%; }
@@ -121,7 +111,7 @@ main > .dn-hero { min-height: max(640px, 100vh); min-height: max(640px, 100svh);
 .dn-how__head > h2 { max-width: 18em; }
 .dn-how__head > p { font-size: var(--t-lead); line-height: 1.5; }
 .dn-steps { --hh: min(44svh, 400px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); align-items: end; counter-reset: dn; }
-.dn-step { counter-increment: dn; display: grid; gap: 10px; align-content: end; min-width: 0; }
+.dn-step { counter-increment: dn; display: grid; gap: 12px; align-content: end; min-width: 0; }
 .dn-step:nth-child(1) { --k: .55; } .dn-step:nth-child(2) { --k: .7; } .dn-step:nth-child(3) { --k: .85; } .dn-step:nth-child(4) { --k: 1; }
 .dn-step__vis { position: relative; height: calc(var(--k, 1) * var(--hh)); margin-bottom: 10px; padding: 24px; border-radius: var(--r-xl); overflow: hidden; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
 .dn-step > h3 { font: 500 24px/1.2 var(--font-display); letter-spacing: -0.02em; display: flex; gap: 12px; align-items: baseline; }
@@ -313,7 +303,7 @@ main > .dn-hero { min-height: max(640px, 100vh); min-height: max(640px, 100svh);
 .ck .field input { height: 52px; padding: 0 16px; }
 .ck .field > span > i { font-style: normal; font-weight: 400; color: var(--muted); }
 
-.ck-opts { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: 10px; }
+.ck-opts { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: 8px; }
 .ck-opts > legend { padding: 0; margin-bottom: 10px; font: 600 14px/1.3 var(--font-text); }
 .ck-opt { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; padding: 15px 18px; border-radius: 18px; background: #fff; box-shadow: inset 0 0 0 1px var(--line-strong); cursor: pointer; }
 .ck-opt:has(input:checked) { background: var(--lavender); box-shadow: inset 0 0 0 2px var(--violet); }
@@ -333,7 +323,7 @@ main > .dn-hero { min-height: max(640px, 100vh); min-height: max(640px, 100svh);
 .ck-rows > .is-total dt { color: var(--ink); font-weight: 600; }
 .ck-rows > .is-total dd { font: 500 24px/1 var(--font-display); letter-spacing: -0.03em; }
 .ck-consent { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: start; font-size: 15px; line-height: 1.45; cursor: pointer; }
-.ck-consent input { width: 22px; height: 22px; margin: 0; accent-color: var(--violet); }
+.ck-consent input { width: 22px; height: 22px; margin: 0; accent-color: var(--ok); }
 .ck-consent a, .ck-gen a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in oklab, var(--violet) 55%, transparent); }
 .ck-consent a:hover, .ck-gen a:hover { color: var(--violet); }
 .ck-gen { display: grid; gap: 4px; padding: 16px 18px; border-radius: 18px; background: #fff; font-size: 14.5px; line-height: 1.5; }

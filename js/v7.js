@@ -158,7 +158,16 @@
     if (reset) reset.addEventListener('click', function () { var all = document.querySelector('[data-filter="vse"]'); if (all) { all.click(); all.focus(); } });
     var q = new URLSearchParams(location.search).get('tema');
     var start = q && document.querySelector('[data-filter="' + q + '"]');
-    if (start) start.click();
+    if (start) {
+      start.click();
+      // kolo 8.1: na telefonu je řada témat posuvná; vybrané téma z adresy posuneme do zorného pole
+      var row = start.parentElement;
+      while (row && row !== document.body && row.scrollWidth <= row.clientWidth) row = row.parentElement;
+      if (row && row !== document.body) {
+        var rb = row.getBoundingClientRect(), sb = start.getBoundingClientRect();
+        row.scrollLeft += (sb.left - rb.left) - (rb.width - sb.width) / 2;
+      }
+    }
     else if (q) { topic = q; buttons.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); }); render(); }
     else render();
   }
@@ -295,5 +304,79 @@
     cart.querySelectorAll('[data-cart-remove]').forEach(function (b) { b.addEventListener('click', function () { setEmpty(true); }); });
     cart.querySelectorAll('[data-cart-restore]').forEach(function (b) { b.addEventListener('click', function () { setEmpty(false); }); });
     if (/[?&]stav=prazdny/.test(location.search)) { ckForm.hidden = true; ckEmpty.hidden = false; }
+  }
+
+  /* ---------- kolo 8.1: chybové hlášky u polí (košík, kontakt) ----------
+     Stejné chování jako form.form z kitu na Pro firmy: kontrola až po odeslání, hláška pod polem (data-error),
+     aria-invalid, souhrn ve [data-form-status] a fokus na první chybné pole. Opravené pole se vyčistí při psaní. */
+  document.querySelectorAll('form[data-validate]').forEach(function (form) {
+    form.noValidate = true;
+    var status = form.querySelector('[data-form-status]');
+    var fields = Array.prototype.filter.call(form.elements, function (el) {
+      return el.matches('input, select, textarea') && !/^(hidden|submit|button|reset|image|radio)$/.test(el.type);
+    });
+    function errOf(el) {
+      var ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean);
+      var err = ids.map(function (id) { return document.getElementById(id); }).filter(function (e) { return e && e.classList.contains('field__error'); })[0];
+      if (!err) {
+        err = document.createElement('span');
+        err.className = 'field__error'; err.hidden = true;
+        err.id = (el.id || el.name || 'pole') + '-chyba';
+        (el.closest('.field') || el.parentElement).appendChild(err);
+        el.setAttribute('aria-describedby', ids.concat(err.id).join(' '));
+      }
+      return err;
+    }
+    function check(el) {
+      var err = errOf(el);
+      if (el.checkValidity()) { el.removeAttribute('aria-invalid'); err.hidden = true; return true; }
+      el.setAttribute('aria-invalid', 'true');
+      err.textContent = el.getAttribute('data-error') || el.validationMessage;
+      err.hidden = false;
+      return false;
+    }
+    fields.forEach(function (el) {
+      el.addEventListener(el.type === 'checkbox' || el.matches('select') ? 'change' : 'input', function () {
+        if (el.getAttribute('aria-invalid') === 'true' && check(el) && status && !form.querySelector('[aria-invalid="true"]')) status.textContent = '';
+      });
+    });
+    // zachytávání: běží dřív než obsluha makety v site.js, ta při chybě vůbec nedostane slovo
+    form.addEventListener('submit', function (e) {
+      var bad = fields.filter(function (el) { return !check(el); });
+      if (!bad.length) { if (status) status.textContent = ''; return; }
+      e.preventDefault(); e.stopImmediatePropagation();
+      if (status) status.textContent = (form.getAttribute('data-fix') || '').replace('{n}', bad.length);
+      bad[0].focus();
+    }, true);
+  });
+
+  /* ---------- kolo 8.1: spodní lišta podle hero a výzvy ke stažení ----------
+     Kit (assets/system.js) hledá hero jako .hero / .section--hero, které web v8 nemá, takže lištu ukáže hned
+     a nechá ji i nad výzvou s tlačítky obchodů. Tady ji schováme (html.bar-off), dokud hlavní tlačítko hero
+     (nebo celé hero) neodjede nahoru, a kdykoli je na obrazovce výzva ke stažení s vlastními obchody. */
+  var bar = document.querySelector('body > nav.actionbar');
+  if (bar && 'IntersectionObserver' in window) {
+    var hero = document.querySelector('main > :is(.h6, .x-hero, .x-phero)');
+    var lead = hero ? (hero.querySelector('.btn--primary') || hero) : null;
+    var past = !lead, ctaOn = new Set();
+    var sync = function () {
+      var off = !past || ctaOn.size > 0;
+      if (off && bar.contains(document.activeElement)) return;
+      document.documentElement.classList.toggle('bar-off', off);
+    };
+    if (lead) new IntersectionObserver(function (es) {
+      es.forEach(function (e) { past = !e.isIntersecting && e.boundingClientRect.top < 0; });
+      sync();
+    }).observe(lead);
+    var ctas = document.querySelectorAll('.cta7__stores, .ft7__get');
+    if (ctas.length) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) ctaOn.add(e.target); else ctaOn.delete(e.target); });
+        sync();
+      }, { rootMargin: '0px 0px -64px 0px' });
+      Array.prototype.forEach.call(ctas, function (c) { io.observe(c); });
+    }
+    bar.addEventListener('focusout', function () { setTimeout(sync); });
+    sync();
   }
 })();

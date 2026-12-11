@@ -90,7 +90,7 @@ main > section.doc { padding-bottom: var(--s-9); }
 .fq .faq > .faq__item { gap: var(--s-2) var(--gutter); padding: var(--s-5) 0; }
 .fq .faq > .faq__item:first-child { padding-top: 0; }
 .fq .faq :is(.faq__item > h3) { font-size: 20px; line-height: 1.3; }
-.fq__a { display: grid; gap: 10px; align-content: start; font-size: 17px; line-height: 1.6; }
+.fq__a { display: grid; gap: 12px; align-content: start; font-size: 17px; line-height: 1.6; }
 .fq__a a:not(.link) { color: var(--violet); text-decoration: underline; text-underline-offset: 3px; }
 .fq__a .link { justify-self: start; font-size: 16px; }
 /* otázka a pod ní odpověď, obojí na levé lince stránky */
@@ -132,7 +132,7 @@ main > section.doc { padding-bottom: var(--s-9); }
 .fq-plans .price-big { font-size: clamp(30px, 1.4vw + 22px, 44px); }
 .fq-plans .price-big small { display: block; margin: 8px 0 0; font-size: 15px; line-height: 1.3; }
 .fq-plans p:not(.price-big) { font-size: 15px; color: var(--muted); }
-.fq-plans__note { margin-top: var(--s-5); display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; font-size: 16px; }
+.fq-plans__note { margin-top: var(--s-5); display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; font-size: 16px; }
 @media (max-width: 639px) { .fq-plans { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); } }
 
 /* 4 · DNA test: krabička na fialové desce */
@@ -256,12 +256,12 @@ a.bcard:hover .photo > img { transform: scale(1.025); }
 /* ================================================================== ČLÁNEK */
 
 .art-hero .hero-copy { gap: var(--s-5); }
-.art-crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font: 500 14px/1 var(--font-text); color: var(--muted); }
+.art-crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font: 500 14px/1 var(--font-text); color: var(--muted); }
 .art-crumb a { color: inherit; text-decoration: none; } .art-crumb a:hover { color: var(--violet); }
 .art-crumb .chip { height: 30px; }
 .hero.art-hero h1 { font-size: clamp(32px, 1.6vw + 23px, 46px); line-height: 1.08; }
 .art-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; font-size: 15px; color: var(--muted); }
-.art-meta__who { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 600; }
+.art-meta__who { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); font-weight: 600; }
 .art-meta__who img { width: 36px; height: 36px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px var(--line); padding: 6px; }
 .art-meta > * + *:not(.chip)::before { content: "·"; margin-right: 18px; }
 .art-cover.bl-cover { padding: 36px 40px; justify-content: center; }
@@ -322,7 +322,7 @@ a.bcard:hover .photo > img { transform: scale(1.025); }
 .lg .prose .lg-sec > h2 { margin-top: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: baseline; font-size: clamp(24px, .9vw + 19px, 32px); line-height: 1.15; }
 .lg .prose .lg-sec > h2::before { content: counter(lg, decimal-leading-zero); font: 600 14px/1 var(--font-text); letter-spacing: 0; color: var(--violet); font-variant-numeric: tabular-nums; }
 /* místo pro text právníka */
-.lg-todo { display: inline-flex; align-items: center; gap: 10px; font-size: 16px; color: var(--muted); }
+.lg-todo { display: inline-flex; align-items: center; gap: 12px; font-size: 16px; color: var(--muted); }
 .lg-todo::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--warn); flex: none; }
 /* fakta, která známe */
 .lg-facts { display: grid; gap: 0; padding: 6px 22px; border-radius: 20px; background: var(--gray-100); font-size: 16px; line-height: 1.5; }
@@ -342,7 +342,7 @@ a.bcard:hover .photo > img { transform: scale(1.025); }
 .lg-others a { display: grid; gap: 28px; align-content: space-between; height: 100%; min-height: 132px; padding: 20px 22px; border-radius: var(--r-xl); background: var(--lavender); color: var(--ink); text-decoration: none; font: 500 20px/1.2 var(--font-display); letter-spacing: -0.015em; transition: background .2s var(--ease), color .2s var(--ease); }
 .lg-others a::after { content: "\2192"; font: 500 20px/1 var(--font-text); justify-self: start; transition: transform .2s var(--ease); }
 @media (hover: hover) { .lg-others a:hover { background: var(--violet); color: #fff; } .lg-others a:hover::after { transform: translateX(4px); } }
-@media (max-width: 759px) { .lg-others ul { grid-template-columns: minmax(0, 1fr); gap: 10px; } .lg-others a { min-height: 0; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 16px 20px; border-radius: 20px; font-size: 18px; } .lg-others a::after { justify-self: end; } }
+@media (max-width: 759px) { .lg-others ul { grid-template-columns: minmax(0, 1fr); gap: 8px; } .lg-others a { min-height: 0; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 16px 20px; border-radius: 20px; font-size: 18px; } .lg-others a::after { justify-self: end; } }
 @media (max-width: 1023px) {
   /* obsah dokumentu na telefonu: klidný blok nad textem, nelepí se */
   .tx-side:not(.tx-side--strip) { padding: 18px 20px; border-radius: 20px; background: var(--gray-100); }

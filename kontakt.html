@@ -97,7 +97,6 @@
           <span class="m-contact__acts"><button type="button" class="m-copy" data-copy="19127561" aria-label="Zkopírovat IČO"><svg class="hi" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7.5 14.5C7.5 11.2002 7.5 9.55025 8.52513 8.52513C9.55025 7.5 11.2002 7.5 14.5 7.5C17.7998 7.5 19.4497 7.5 20.4749 8.52513C21.5 9.55025 21.5 11.2002 21.5 14.5C21.5 17.7998 21.5 19.4497 20.4749 20.4749C19.4497 21.5 17.7998 21.5 14.5 21.5C11.2002 21.5 9.55025 21.5 8.52513 20.4749C7.5 19.4497 7.5 17.7998 7.5 14.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" fill="none"/><path d="M7.5 16.5C6.10355 16.5 5.40533 16.5 4.84402 16.3036C3.83866 15.9518 3.0482 15.1613 2.69641 14.156C2.5 13.5947 2.5 12.8964 2.5 11.5V9.5C2.5 6.20017 2.5 4.55025 3.52513 3.52513C4.55025 2.5 6.20017 2.5 9.5 2.5H11.5C12.8964 2.5 13.5947 2.5 14.156 2.69641C15.1613 3.0482 15.9518 3.83866 16.3036 4.84402C16.5 5.40533 16.5 6.10355 16.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" fill="none"/></svg><span class="m-copy__t">Kopírovat</span></button></span>
         </div>
       </div>
-      </div>
       <div class="m-foot">
         <p class="m-sub">Na dotazy k&nbsp;vaší léčbě odpovědět neumíme. S&nbsp;těmi se obraťte na svého lékaře nebo lékárníka.</p>
       </div>
@@ -108,12 +107,13 @@
   <section class="m-sec m-sec--tint" id="formular" aria-labelledby="form-h">
     <div class="wrap">
       <div class="m-kontakt-form" data-rise>
-        <form class="ct-form" data-mock aria-labelledby="form-h">
+        <form class="ct-form" data-mock data-validate data-fix="Zkontrolujte prosím označená pole ({n})." aria-labelledby="form-h">
           <p id="form-h" class="ct-form__h">Zpráva pro Molecula</p>
-          <label class="field"><span>Jméno</span><input type="text" name="jmeno" autocomplete="name" required></label>
-          <label class="field"><span>E-mail</span><input type="email" name="email" autocomplete="email" inputmode="email" required></label>
-          <label class="field ct-form__full"><span>Zpráva</span><textarea name="zprava" rows="5" required></textarea></label>
+          <label class="field"><span>Jméno</span><input type="text" name="jmeno" autocomplete="name" required data-error="Vyplňte prosím jméno."></label>
+          <label class="field"><span>E-mail</span><input type="email" name="email" autocomplete="email" inputmode="email" required data-error="Vyplňte prosím e-mail ve tvaru jmeno@domena.cz."></label>
+          <label class="field ct-form__full"><span>Zpráva</span><textarea name="zprava" rows="5" required data-error="Napište prosím, s čím vám můžeme pomoct."></textarea></label>
           <div class="ct-form__foot ct-form__full">
+            <p class="form__status" data-form-status role="status"></p>
             <button class="btn btn--primary btn--lg" type="submit">Odeslat zprávu</button>
             <p>Údaje z&nbsp;formuláře použijeme jen k&nbsp;odpovědi na vaši zprávu. Více v&nbsp;<a href="ochrana-osobnich-udaju.html">ochraně osobních údajů</a>.</p>
           </div>
@@ -135,7 +135,7 @@
   <div class="ft7">
     <div class="wrap">
       <div class="ft7__get" id="stahnout">
-        <div class="ft7__get-copy"><h2>Stáhněte si Moleculu</h2><p>Naskenujte kód telefonem, nebo si vyberte obchod.</p>
+        <div class="ft7__get-copy"><h2>Stáhněte si Moleculu</h2><p><span class="ft7__get-qr">Naskenujte kód telefonem, nebo si vyberte obchod.</span><span class="ft7__get-noqr">Vyberte si obchod a stáhněte aplikaci.</span></p>
           <div class="cta7__stores">
             <a class="btn btn--store ft7__store" href="https://apps.apple.com/cz/app/molecula-kontrola-interakc%C3%AD/id6508168997" target="_blank" rel="noopener"><svg class="btn--store__ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6C16.4 10.3 18.3 9.2 18.4 9.1C17.3 7.5 15.6 7.3 15 7.3C13.6 7.2 12.2 8.2 11.5 8.2C10.8 8.2 9.7 7.3 8.5 7.4C7 7.4 5.5 8.3 4.7 9.7C3.1 12.5 4.3 16.7 5.9 19C6.7 20.1 7.6 21.4 8.8 21.3C10 21.3 10.4 20.6 11.8 20.6C13.2 20.6 13.6 21.3 14.8 21.3C16.1 21.3 16.9 20.2 17.6 19C18.5 17.7 18.9 16.4 18.9 16.4C18.9 16.4 16.4 15.4 16.4 12.6ZM14.2 5.8C14.8 5 15.3 4 15.2 3C14.3 3 13.2 3.6 12.5 4.4C11.9 5.1 11.4 6.1 11.5 7.1C12.5 7.2 13.5 6.6 14.2 5.8Z"/></svg><span><small>Stáhnout v</small><b>App Store</b></span><span class="sr-only"> (otevře se v novém panelu)</span></a>
             <a class="btn btn--store ft7__store" href="https://play.google.com/store/apps/details?id=cz.molecula.app" target="_blank" rel="noopener"><svg class="btn--store__ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3.5V20.5L13.5 12L4 3.5ZM14.6 13L17.2 15.4L6.5 21.4L14.6 13ZM14.6 11L6.5 2.6L17.2 8.6L14.6 11ZM18.3 9.9L21 11.4C21.8 11.9 21.8 12.6 21 13.1L18.3 14.6L15.5 12.2L18.3 9.9Z"/></svg><span><small>Stáhnout na</small><b>Google Play</b></span><span class="sr-only"> (otevře se v novém panelu)</span></a>

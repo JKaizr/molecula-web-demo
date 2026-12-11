@@ -116,7 +116,7 @@
 .gng__cmp { display: grid; grid-template-columns: minmax(0, 380px) auto minmax(0, 380px); gap: 20px; align-items: center; justify-content: start; }
 .gng__ne { font: 500 44px/1 var(--font-display); color: var(--muted); }
 .gng__cmp .ui-result { box-shadow: inset 0 0 0 1px var(--line), 0 30px 60px -40px rgb(46 26 94 / .4); }
-@media (max-width: 899px) { .gng__cmp { grid-template-columns: minmax(0, 1fr); gap: 10px; } .gng__ne { justify-self: center; font-size: 32px; } }
+@media (max-width: 899px) { .gng__cmp { grid-template-columns: minmax(0, 1fr); gap: 12px; } .gng__ne { justify-self: center; font-size: 32px; } }
 
 /* s lékařem: velká fotka, zpráva a deník přes ni */
 .dr { flex: 1 1 auto; display: grid; gap: var(--s-6); min-height: 0; grid-template-columns: minmax(0, 1fr); }
@@ -167,7 +167,7 @@
   .prem .bento > .tile-b:nth-child(n+4):not(.prem__price) > .app { font-size: 21px; margin-top: 0; }
 }
 @media (max-width: 1023px) { .prem .bento { grid-auto-rows: auto; } .prem .tile-b > .app { font-size: 14px; padding-top: 28px; } }
-.prem__price { display: grid; gap: 10px; align-content: space-between; justify-items: start; }
+.prem__price { display: grid; gap: 12px; align-content: space-between; justify-items: start; }
 .prem__price .price-big { margin-top: 4px; }
 .prem__note { font-size: 15px; color: var(--muted); }
 .mini-list { display: grid; gap: .5em; }

@@ -103,7 +103,7 @@ html[data-v5] .m-kosik .ck-opt:has(input:checked) { background: var(--m-tile); b
 .scr .m-premium-data > div { background: var(--a-surface); box-shadow: none; }
 
 /* ------------------------------------------------------------------ pro-firmy: číslovaný krok jako textová karta (číslo nahoře, název a věta dole) */
-.m-firmy-step { grid-template-rows: 1fr auto auto; align-content: stretch; gap: 10px; }
+.m-firmy-step { grid-template-rows: 1fr auto auto; align-content: stretch; gap: 12px; }
 .m-firmy-step > .m-n { margin-top: 0; }
 /* aplikace: ruce se skenem krabičky; na mobilu je dlaždice vyšší, výřez jde níž, aby nahoře nezůstala brada */
 .m-aplikace-scan { --pos: 62% 62%; --zoom: 1.9; }

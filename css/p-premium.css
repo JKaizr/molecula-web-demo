@@ -265,7 +265,7 @@
 .pfj__steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6) var(--gutter); counter-reset: pfj; }
 .pfj__steps > li { counter-increment: pfj; display: grid; gap: 6px; align-content: start; min-width: 0; }
 .pfj__ui { margin-bottom: 14px; align-content: space-between; font-size: 15px; }
-.pfj__steps h3 { font: 500 20px/1.25 var(--font-display); letter-spacing: -0.02em; display: flex; gap: 10px; align-items: baseline; }
+.pfj__steps h3 { font: 500 20px/1.25 var(--font-display); letter-spacing: -0.02em; display: flex; gap: 12px; align-items: baseline; }
 .pfj__steps h3::before { content: counter(pfj); flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--violet); color: #fff; font: 600 13px/1 var(--font-text); display: inline-grid; place-items: center; translate: 0 -2px; }
 .pfj__steps > li > p { font-size: 16px; line-height: 1.5; color: var(--ink); max-width: 30em; }
 .pf-code { font: 600 1em/1 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; letter-spacing: .03em; background: var(--a-surface); border-radius: .8em; padding: .85em 1em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

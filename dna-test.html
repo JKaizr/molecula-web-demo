@@ -159,7 +159,7 @@
           </div>
           <span class="m-n">1</span>
           <h3>Objednáte test</h3>
-          <p data-sale="v-prodeji">Test objednáte tady na webu. <span data-when="v-prodeji">Odesíláme do 2–3 pracovních dnů.</span><span data-when="predprodej">Odesíláme od 18. 1. 2027.</span></p>
+          <p data-sale="v-prodeji"><span data-when="v-prodeji predprodej vyprodano">Test objednáte tady na webu. </span><span data-when="pripravujeme">Až test uvedeme do prodeje, objednáte ho tady na webu.</span><span data-when="v-prodeji">Odesíláme do 2–3 pracovních dnů.</span><span data-when="predprodej">Odesíláme od 18. 1. 2027.</span></p>
         </li>
         <li class="m-card" data-rise style="--d:.06s">
           <div class="m-tile m-tile--photo">
@@ -352,8 +352,9 @@
           <a class="x-more" href="faq.html">Všechny otázky a odpovědi</a>
           <div class="dn-mini" data-sale="v-prodeji">
             <div><b>Domácí DNA test</b>
-              <span data-when="v-prodeji predprodej vyprodano">9 690 Kč</span>
-              <span data-when="pripravujeme">Připravujeme</span></div>
+              <span data-when="v-prodeji predprodej">9 690 Kč</span>
+              <span data-when="pripravujeme">Připravujeme</span>
+              <span data-when="vyprodano">Dočasně vyprodáno</span></div>
             <a class="btn btn--primary btn--lg" href="kosik.html" data-when="v-prodeji">Objednat DNA test</a>
             <a class="btn btn--primary btn--lg" href="kosik.html?stav=predprodej" data-when="predprodej">Předobjednat</a>
             <a class="btn btn--primary btn--lg" href="#koupit" data-when="pripravujeme">Dejte mi vědět</a>
