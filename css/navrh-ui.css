@@ -1,0 +1,275 @@
+/* ==================================================================
+   UI aplikace na fotkách a samostatné prvky aplikace (kolo 8.9, schválil CPO 11. 12. 2026)
+   Podle macromo.com: skutečné prvky aplikace (oznámení, widget Dnes, výsledek
+   kontroly, zpráva pro lékaře) leží přímo na fotce situace, ne na barevné dlaždici.
+   Vzhled podle Figmy Molecula 2.0 · Připomínky a widgety · 07 Komponenty
+   (System / iOS Notification, Widget / iOS Today, Widget / iOS Next Dose).
+   Popis: docs/navrh-ui-na-fotkach.md
+   ================================================================== */
+
+.ui8 { position: absolute; inset: 0; z-index: 2; pointer-events: none; font-family: inherit; }
+.ui8 > * { position: absolute; }
+
+/* ---- společný povrch: bílá karta widgetu / mléčné sklo oznámení ---- */
+.ui8-card, .ui8-today, .ui8-pill {
+  background: rgb(255 255 255 / .94);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4);
+  color: #111114;
+  box-shadow: 0 24px 48px -18px rgb(18 18 32 / .38), 0 2px 8px rgb(18 18 32 / .08);
+}
+
+/* ---- oznámení (System / iOS Notification · Unlocked) ---- */
+.ui8-notif {
+  display: grid; grid-template-columns: 38px 1fr auto; gap: 0 12px; align-items: center;
+  width: min(392px, 88%); padding: 12px 14px 12px 12px; border-radius: 22px;
+  background: rgb(246 246 248 / .78);
+  -webkit-backdrop-filter: blur(22px) saturate(1.6); backdrop-filter: blur(22px) saturate(1.6);
+  color: #111114; box-shadow: 0 24px 48px -18px rgb(18 18 32 / .4), 0 1px 0 rgb(255 255 255 / .6) inset;
+}
+.ui8-notif > img { width: 38px; height: 38px; border-radius: 9px; }
+.ui8-notif b { display: block; font-size: 15px; line-height: 1.25; font-weight: 600; }
+.ui8-notif span { display: block; font-size: 14px; line-height: 1.3; color: #2b2b31; }
+.ui8-notif time { align-self: start; font-size: 13px; color: #6b6b74; }
+
+/* ---- widget Dnes (Widget / iOS Today · State=Plan) ---- */
+.ui8-today { width: min(360px, 88%); padding: 16px 18px 12px; border-radius: 24px; }
+.ui8-today header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.ui8-today header img { width: 20px; height: 20px; }
+.ui8-today header b { font-size: 16px; font-weight: 600; }
+.ui8-today header small { margin-left: auto; font-size: 13px; color: #6b6b74; }
+.ui8-today ul { list-style: none; margin: 0; padding: 0; }
+.ui8-today li { display: grid; grid-template-columns: 24px 1fr auto; gap: 10px; align-items: center; padding: 6px 0; }
+.ui8-today li > i { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #c9c9d0; }
+.ui8-today li.is-done > i { border: 0; background: #22b45f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 16px no-repeat; }
+.ui8-today li b { display: block; font-size: 15px; font-weight: 600; line-height: 1.2; }
+.ui8-today li span { display: block; font-size: 13px; color: #55555e; line-height: 1.25; }
+.ui8-today li em { font-style: normal; font-size: 12.5px; color: #6b6b74; }
+.ui8-today li .ui8-btn { font-size: 12.5px; font-weight: 600; color: #fff; background: #111114; border-radius: 99px; padding: 5px 12px; }
+
+/* ---- malá karta: výsledek kontroly, doplněk, PDF (Semafor / Detail) ---- */
+.ui8-card { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; align-items: center; width: max-content; max-width: 88%; padding: 12px 16px 12px 12px; border-radius: 20px; }
+.ui8-card__ico { grid-row: span 2; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: #f2f2f5; }
+.ui8-card__ico img { width: 24px; height: 24px; }
+.ui8-card b { font-size: 15px; font-weight: 600; line-height: 1.2; }
+.ui8-card span { font-size: 13px; color: #55555e; line-height: 1.3; }
+.ui8-state { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+.ui8-state::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c, #22b45f); }
+.ui8-state--ok   { --c: #22b45f; color: #13843f !important; }
+.ui8-state--warn { --c: #f29a1f; color: #a35d00 !important; }
+.ui8-state--gray { --c: #9a9aa3; color: #55555e !important; }
+
+/* ---- malá pilulka na fotkách rozcestníku ---- */
+.ui8-pill { display: inline-flex; align-items: center; gap: 8px; max-width: calc(100% - 40px); padding: 8px 12px 8px 8px; border-radius: 14px; font-size: 13px; line-height: 1.25; }
+.ui8-pill > img { width: 26px; height: 26px; border-radius: 7px; flex: none; }
+.ui8-pill b { font-weight: 600; display: block; }
+.ui8-pill span { color: #55555e; display: block; }
+
+/* ================================================================ rozmístění */
+
+/* hero Úvodu: oznámení u Petrova telefonu, widget Dnes na stole */
+.h6__frame { position: relative; }
+.ui8--hero .ui8-notif { left: 38.5%; top: 34%; }
+.ui8--hero .ui8-today { right: 3.2%; bottom: 7%; }
+
+/* karta „K lékaři s přehledem v ruce“ */
+.m-tile .ui8 .ui8-card { left: 14px; right: auto; bottom: 14px; }
+
+/* rozcestník: pilulka pod štítkem, nad obličeji a nadpisem se nepotká */
+.m-goal .ui8 .ui8-pill { left: 20px; top: 68px; }
+.m-goal > h3 { position: relative; z-index: 3; }
+
+/* Premium hero: výsledek kontroly doplňku u Eviny lahvičky */
+.ui8--eva .ui8-card { left: 54%; top: 24%; }
+
+/* ================================================================ pohyb */
+@media (prefers-reduced-motion: no-preference) {
+  .ui8 > * { opacity: 0; translate: 0 14px; scale: .97; animation: ui8-in .8s cubic-bezier(.22, 1, .36, 1) forwards; animation-delay: var(--d, .5s); }
+  html.x-js [data-rise] .ui8 > * { animation-play-state: paused; }
+  html.x-js [data-rise].is-in .ui8 > * { animation-play-state: running; }
+  .ui8 > .ui8-today { --d: .9s; }
+  @keyframes ui8-in { to { opacity: 1; translate: 0 0; scale: 1; } }
+}
+
+/* ================================================================ menší displeje */
+@media (max-width: 1100px) {
+  .ui8--hero .ui8-notif { left: auto; right: 4%; top: 6%; }
+  .ui8--hero .ui8-today { display: none; }
+}
+@media (max-width: 767px) {
+  /* na mobilu je fotka v hero jen pruh ~160 px: oznámení by zakrylo Petra, proto se tu neukazuje */
+  .ui8--hero { display: none; }
+  .ui8--eva .ui8-card { left: 12px; top: auto; bottom: 20%; }
+  .ui8-notif b, .ui8-card b { font-size: 14px; }
+  .ui8-notif span, .ui8-card span { font-size: 13px; }
+}
+.ui8-pill b.ui8-state, .ui8-card .ui8-state { display: inline-flex; }
+
+/* ---- fotka „telefon v ruce“ se skutečnou obrazovkou (vygenerováno ve Figmě, obrazovka vsazená perspektivně) ---- */
+.m-tile--ruka > .m-fill { object-position: var(--pos, 76% 50%); }
+.m-tile--ruka .ui8-notif { left: 16px; top: 16px; width: min(392px, calc(100% - 32px)); }
+@media (max-width: 767px) { .m-tile--ruka .ui8-notif { left: 10px; right: 10px; top: 10px; width: auto; } }
+
+/* ==================================================================
+   Prvky aplikace bez telefonu (jako Macromo: skenovaný list, karty s čísly, chat)
+   Zvětšené výřezy skutečných obrazovek, postavené v HTML. Teplá neutrální dlaždice,
+   velikost se řídí šířkou dlaždice (cqmin), takže sedí v kartě na 1/4 i 1/2 šířky.
+   ================================================================== */
+.m-tile--ui9 { background: #ebe7e2; padding: 0; container-type: size; place-items: stretch; }
+.ui9 { position: relative; width: 100%; height: 100%; display: grid; place-content: center; justify-items: center; gap: 4cqmin; padding: 7cqmin; font-size: clamp(11px, 3.6cqmin, 17px); color: #111114; }
+.ui9 * { box-sizing: border-box; }
+.ui9-c { background: #fff; border-radius: 1.3em; box-shadow: 0 1px 2px rgb(30 24 16 / .06), 0 10px 30px -14px rgb(30 24 16 / .18); }
+.ui9-lbl { font-size: .82em; color: #6b6b74; }
+.ui9-big { font-size: 2em; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
+.ui9-big small { font-size: .5em; font-weight: 500; letter-spacing: 0; margin-left: .15em; }
+.ui9-sub { font-size: .82em; color: #55555e; }
+
+/* --- A · výsledek kontroly: produkt v kruhu, skenovací čára, semafor (Semafor / Konzultujte s lékařem) --- */
+.ui9-check { gap: 0; }
+.ui9-check__disc { position: relative; width: 46cqmin; aspect-ratio: 1; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 0 0 7cqmin rgb(255 196 120 / .22), 0 0 0 14cqmin rgb(255 196 120 / .12); overflow: hidden; }
+.ui9-check--warn .ui9-check__disc { box-shadow: 0 0 0 7cqmin rgb(255 176 80 / .24), 0 0 0 14cqmin rgb(255 176 80 / .12); }
+.ui9-check__disc img { width: 56%; height: auto; max-height: 72%; object-fit: contain; }
+.ui9-check__scan { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: #7c3aed; box-shadow: 0 0 12px 2px rgb(124 58 237 / .55); }
+.ui9-check__scan::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 26cqmin; background: linear-gradient(180deg, rgb(124 58 237 / 0), rgb(124 58 237 / .14)); }
+.ui9-check__badge { position: relative; z-index: 2; margin-top: -4.6cqmin; width: 9.2cqmin; aspect-ratio: 1; border-radius: 50%; background: #f5a524; border: .9cqmin solid #fff; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 1.15em; box-shadow: 0 4px 12px -4px rgb(180 100 0 / .5); }
+.ui9-check__res { margin-top: 3.6cqmin; padding: .8em 1.1em; text-align: center; }
+.ui9-check__res b { display: block; font-size: 1.12em; font-weight: 600; }
+.ui9-check__res span { font-size: .82em; color: #55555e; }
+
+/* --- B · data z hodinek: tři karty jako Hodinky a zdravotní data --- */
+.ui9-metrics { grid-template-columns: 1fr 1fr; width: 100%; gap: 3cqmin; align-content: center; }
+.ui9-metrics .ui9-c { padding: 1em 1.1em; display: grid; gap: .25em; min-width: 0; }
+.ui9-metrics .ui9-c--wide { grid-column: span 2; grid-template-columns: 1fr auto; align-items: end; }
+.ui9-metrics .ui9-big { font-size: 1.7em; }
+.ui9-bars { display: flex; align-items: flex-end; gap: 2px; height: 2.6em; }
+.ui9-bars i { width: 4px; border-radius: 2px; background: var(--c, #8b5cf6); opacity: .85; }
+.ui9-up { color: #6d3ae8; } .ui9-down { color: #b45309; }
+
+/* --- C · deník: dotaz dne a dvě karty (Deník symptomů) --- */
+.ui9-diary { grid-template-columns: 1fr 1fr; width: 100%; gap: 3cqmin; align-content: center; }
+.ui9-diary .ui9-c { padding: 1em 1.1em; min-width: 0; }
+.ui9-diary .ui9-c--wide { grid-column: span 2; display: grid; gap: .7em; }
+.ui9-diary .ui9-big { font-size: 1.7em; }
+.ui9-btn { display: block; text-align: center; background: #111114; color: #fff; border-radius: .9em; padding: .7em; font-weight: 600; font-size: .9em; }
+.ui9-dash { display: flex; gap: 3px; margin-top: .5em; }
+.ui9-dash i { flex: 1; height: .35em; border-radius: 99px; background: var(--c, #e4e4e8); }
+.ui9-ring { --p: 81; width: 2.4em; aspect-ratio: 1; border-radius: 50%; background: conic-gradient(#7c3aed calc(var(--p) * 1%), #ece9f5 0); -webkit-mask: radial-gradient(circle, transparent 54%, #000 56%); mask: radial-gradient(circle, transparent 54%, #000 56%); float: right; margin-top: .2em; }
+
+/* --- pohyb: sken jednou projede, pak se ukáže výsledek; ostatní karty se postupně vysunou --- */
+@media (prefers-reduced-motion: no-preference) {
+  .ui9-check__scan { animation: ui9-scan 3.6s cubic-bezier(.45, 0, .25, 1) .3s infinite; opacity: 0; }
+  @keyframes ui9-scan { 0% { top: -2%; opacity: 0; } 8% { opacity: 1; } 55% { top: 102%; opacity: 1; } 62%, 100% { top: 102%; opacity: 0; } }
+  .ui9-check__badge, .ui9-check__res, .ui9 > .ui9-c { opacity: 0; translate: 0 10px; animation: ui8-in .7s cubic-bezier(.22, 1, .36, 1) forwards; }
+  .ui9-check__badge { animation-delay: 1.5s; } .ui9-check__res { animation-delay: 1.7s; }
+  .ui9 > .ui9-c:nth-child(1) { animation-delay: .3s; } .ui9 > .ui9-c:nth-child(2) { animation-delay: .5s; } .ui9 > .ui9-c:nth-child(3) { animation-delay: .7s; }
+  html.x-js [data-rise] .ui9 * , html.x-js [data-rise] .ui9 > * { animation-play-state: paused; }
+  html.x-js [data-rise].is-in .ui9 *, html.x-js [data-rise].is-in .ui9 > * { animation-play-state: running; }
+}
+.ui9-metrics, .ui9-diary { justify-items: stretch; place-content: center stretch; font-size: clamp(12px, 4.1cqmin, 19px); padding: 6cqmin; }
+.ui9-check { font-size: clamp(12px, 4cqmin, 18px); }
+
+/* ---- D · zásoby (Detail přípravku · Zásoba a balení) ---- */
+.ui9-stock { justify-items: stretch; place-content: center stretch; gap: 3cqmin; font-size: clamp(12px, 4cqmin, 18px); padding: 7cqmin 9cqmin; }
+.ui9-stock .ui9-c { padding: 1em 1.2em; display: grid; gap: .3em; }
+.ui9-stock__row { display: flex; justify-content: space-between; align-items: baseline; gap: 1em; }
+.ui9-stock .ui9-big { font-size: 2.1em; }
+.ui9-meter { height: .45em; border-radius: 99px; background: #efedf3; overflow: hidden; margin-top: .35em; }
+.ui9-meter i { display: block; height: 100%; width: var(--w, 50%); border-radius: inherit; background: var(--c, #22b45f); }
+.ui9-stock .ui9-c--low { box-shadow: 0 0 0 2px #f5a524, 0 10px 30px -14px rgb(30 24 16 / .18); }
+.ui9-chip { display: inline-flex; align-items: center; gap: .4em; font-size: .78em; font-weight: 600; padding: .25em .7em; border-radius: 99px; background: #fff4e0; color: #a35d00; }
+
+/* ---- E · zpráva pro lékaře: list papíru jako Macromo „Blood test“ ---- */
+.ui9-doc { font-size: clamp(10px, 3.2cqmin, 15px); }
+.ui9-doc__paper { width: 62cqmin; aspect-ratio: 1 / 1.3; background: #fff; border-radius: .5em; box-shadow: 0 1px 2px rgb(30 24 16 / .08), 0 22px 40px -20px rgb(30 24 16 / .35); padding: 1.6em 1.5em; display: grid; align-content: start; gap: .9em; rotate: -2deg; }
+.ui9-doc__head { display: flex; justify-content: space-between; align-items: center; }
+.ui9-doc__head b { font-size: 1.15em; font-weight: 600; }
+.ui9-doc__head small { font-size: .7em; border: 1px solid #c9c9d0; border-radius: .4em; padding: .1em .45em; color: #55555e; }
+.ui9-doc__who { font-size: .8em; color: #6b6b74; margin-top: -.5em; }
+.ui9-doc table { width: 100%; border-collapse: collapse; font-size: .78em; }
+.ui9-doc th { text-align: left; font-weight: 500; color: #8a8a93; padding: 0 0 .5em; border-bottom: 1px solid #ececf0; }
+.ui9-doc td { padding: .55em 0; border-bottom: 1px solid #f1f1f4; color: #24242a; }
+.ui9-doc td:last-child, .ui9-doc th:last-child { text-align: right; }
+.ui9-doc__lines i { display: block; height: .45em; border-radius: 99px; background: #eeeef2; margin: .75em 0; width: var(--w, 100%); }
+.ui9-doc__pdf { position: absolute; right: 12cqmin; bottom: 12cqmin; display: inline-flex; align-items: center; gap: .5em; padding: .6em 1em; font-weight: 600; font-size: 1.05em; }
+.ui9-doc__pdf::before { content: "PDF"; font-size: .7em; font-weight: 700; color: #fff; background: #6d3ae8; border-radius: .35em; padding: .2em .4em; }
+
+/* ---- F · rodina: řádky s fotkou člena jako bubliny chatu u Macroma (Domů · Celá rodina) ---- */
+.ui9-family { justify-items: stretch; place-content: center stretch; gap: 3cqmin; font-size: clamp(12px, 3.7cqmin, 18px); padding: 7cqmin 10cqmin; }
+.ui9-fam { display: grid; grid-template-columns: 2.6em 1fr auto; gap: .9em; align-items: center; padding: .8em 1.1em .8em .8em; }
+.ui9-fam > img { width: 2.6em; height: 2.6em; border-radius: 50%; object-fit: cover; background: #f2f2f5; }
+.ui9-fam b { display: block; font-weight: 600; }
+.ui9-fam span { font-size: .85em; color: #55555e; }
+.ui9-fam em { font-style: normal; font-size: .8em; color: #6b6b74; }
+.ui9-fam .ui9-tick { width: 1.5em; height: 1.5em; border-radius: 50%; background: #22b45f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 70% no-repeat; }
+.ui9-fam .ui9-ring0 { width: 1.5em; height: 1.5em; border-radius: 50%; border: 1.5px solid #c9c9d0; }
+.ui9-family__top { justify-self: start; display: inline-flex; align-items: center; gap: .5em; padding: .5em .9em; font-size: .85em; font-weight: 600; }
+.ui9-family > .ui9-fam:nth-child(3) { margin-left: 8cqmin; } /* lehké odsazení jako ve vlákně */
+
+@media (prefers-reduced-motion: no-preference) {
+  .ui9 > .ui9-c:nth-child(4) { animation-delay: .9s; }
+  .ui9-doc__paper, .ui9-doc__pdf { opacity: 0; translate: 0 12px; animation: ui8-in .8s cubic-bezier(.22, 1, .36, 1) forwards; }
+  .ui9-doc__pdf { animation-delay: .7s; }
+  .ui9-meter i { transform-origin: left; animation: ui9-grow 1.1s cubic-bezier(.22, 1, .36, 1) .6s both; }
+  @keyframes ui9-grow { from { transform: scaleX(0); } }
+}
+html[data-v5] .m-tile--ui9, html[data-v5] .m-sec--tint .m-tile--ui9, html[data-v5] .m-panel > .m-tile--ui9 { background: #ebe7e2; }
+.ui9-stock .ui9-c, .ui9-family .ui9-fam { width: min(100%, 27em); justify-self: center; }
+.ui9-family__top { justify-self: center; translate: -7em 0; }
+.ui9-family__top { translate: none; justify-self: start; margin-left: max(0px, calc((100% - 27em) / 2)); }
+.ui9-fam { grid-template-columns: 3em 1fr auto; }
+.ui9-fam > img { width: 3em; height: 3em; }
+@media (max-width: 767px) { html[data-v5] .m-panel > .m-tile--ui9 { aspect-ratio: 1 / .92; } .ui9-family { padding: 6cqmin 5cqmin; } }
+.ui9-fam > img { background: none; object-fit: contain; }
+
+/* ---- G · Neposouzeno: šedá varianta kontroly (Úvod · Kde data chybí) ---- */
+.ui9-check--gray .ui9-check__disc { box-shadow: 0 0 0 7cqmin rgb(160 160 170 / .16), 0 0 0 14cqmin rgb(160 160 170 / .08); }
+.ui9-check--gray .ui9-check__disc img { filter: grayscale(.85) opacity(.7); }
+.ui9-check--gray .ui9-check__badge { background: #9a9aa3; box-shadow: 0 4px 12px -4px rgb(60 60 70 / .4); }
+.ui9-check--gray .ui9-check__scan { background: #9a9aa3; box-shadow: 0 0 12px 2px rgb(120 120 130 / .45); }
+.ui9-check--gray .ui9-check__scan::after { background: linear-gradient(180deg, rgb(120 120 130 / 0), rgb(120 120 130 / .12)); }
+
+/* ---- H · čtyři stavy kontroly (Důvěra): karty jako Macromovy metriky ---- */
+.ui9-states { justify-items: stretch; place-content: center stretch; gap: 2.4cqmin; font-size: clamp(12px, 3.8cqmin, 17px); padding: 7cqmin 8cqmin; }
+.ui9-state { display: grid; grid-template-columns: 2.2em 1fr; gap: .9em; align-items: center; padding: .85em 1.1em .85em .85em; width: min(100%, 26em); justify-self: center; }
+.ui9-state > i { width: 2.2em; height: 2.2em; border-radius: 50%; display: grid; place-items: center; color: #fff; font-style: normal; font-weight: 700; background: var(--c); box-shadow: 0 0 0 .35em color-mix(in srgb, var(--c) 18%, transparent); }
+.ui9-state b { display: block; font-weight: 600; }
+.ui9-state span { font-size: .85em; color: #55555e; }
+.ui9-state:nth-child(2) { margin-left: 6cqmin; } .ui9-state:nth-child(3) { margin-left: 3cqmin; }
+
+/* ---- I · firemní kód (Pro firmy) ---- */
+.ui9-code { justify-items: stretch; place-content: center stretch; gap: 3cqmin; font-size: clamp(12px, 3.9cqmin, 18px); padding: 8cqmin; }
+.ui9-code .ui9-c { padding: 1.1em 1.2em; width: min(100%, 24em); justify-self: center; }
+.ui9-code__field { margin: .5em 0 .9em; padding: .75em .9em; border-radius: .8em; background: #f4f4f7; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 1.05em; letter-spacing: .06em; }
+.ui9-code__field::after { content: ""; display: inline-block; width: 2px; height: 1.05em; margin-left: 2px; vertical-align: -.15em; background: #7c3aed; animation: ui9-caret 1s steps(1) infinite; }
+@keyframes ui9-caret { 50% { opacity: 0; } }
+.ui9-code__on { display: grid; grid-template-columns: 2em 1fr; gap: .8em; align-items: center; }
+.ui9-code__on > i { width: 2em; height: 2em; border-radius: 50%; background: #22b45f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 62% no-repeat; }
+.ui9-code__on b { display: block; font-weight: 600; } .ui9-code__on span { font-size: .85em; color: #55555e; }
+
+/* ---- J · lékárnička v článcích (úzká dlaždice v postranním panelu) ---- */
+.ui9-cab { justify-items: stretch; place-content: center stretch; gap: 3cqmin; font-size: clamp(12px, 4.6cqmin, 16px); padding: 7cqmin; }
+.ui9-cab .ui9-c { padding: .9em 1em; }
+.ui9-cab__who { justify-self: start; display: inline-flex; align-items: center; gap: .5em; padding: .35em .8em .35em .35em; font-weight: 600; font-size: .9em; }
+.ui9-cab__who img { width: 1.8em; height: 1.8em; }
+.ui9-seg { display: flex; gap: .3em; background: #f2f2f5; border-radius: 99px; padding: .2em; font-size: .78em; margin: .5em 0 .6em; }
+.ui9-seg span { flex: 1; text-align: center; padding: .35em .4em; border-radius: 99px; color: #55555e; }
+.ui9-seg .is-on { background: #fff; color: #111114; font-weight: 600; box-shadow: 0 1px 3px rgb(0 0 0 / .08); }
+.ui9-cab ul { list-style: none; margin: 0; padding: 0; }
+.ui9-cab li { display: flex; justify-content: space-between; gap: .6em; padding: .45em 0; border-top: 1px solid #f1f1f4; font-size: .9em; }
+.ui9-cab li small { color: #6b6b74; }
+.ui9-cab__pdf { display: grid; grid-template-columns: auto 1fr; gap: .7em; align-items: center; }
+.ui9-cab__pdf::before { content: "PDF"; font-size: .7em; font-weight: 700; color: #fff; background: #6d3ae8; border-radius: .35em; padding: .25em .45em; }
+.ui9-cab__pdf b { display: block; font-weight: 600; font-size: .92em; } .ui9-cab__pdf span { font-size: .78em; color: #6b6b74; }
+/* úzké dlaždice: článek (postranní panel) a firemní kód – víc výšky, menší písmo */
+html[data-v5] .m-tile--ui9:has(.ui9-cab) { aspect-ratio: 4 / 5.2; }
+.ui9-cab { font-size: clamp(10.5px, 4.6cqmin, 15px); padding: 6cqmin; }
+@media (max-width: 899px) {
+  html[data-v5] .m-tile--ui9:has(.ui9-cab) { aspect-ratio: 1 / 1; }
+  html[data-v5] .m-tile--ui9:has(.ui9-code) { aspect-ratio: 1 / .95; min-height: 0; }
+  .ui9-code { font-size: clamp(11px, 4cqmin, 16px); padding: 6cqmin; }
+}
+html[data-v7] .art7__body > .m-clanek-panel > .m-tile--ui9 { aspect-ratio: 4 / 5.2; }
+@media (max-width: 599px) { html[data-v7] .art7__body > .m-clanek-panel > .m-tile--ui9 { aspect-ratio: 1 / 1; } }
+html[data-v5] .m-sec--tint .m-tile.m-tile--ui9.m-duvera-phone, html[data-v5] .m-panel > .m-tile.m-tile--ui9.m-duvera-phone { background: #ebe7e2; }
+@media (max-width: 899px) { html[data-v5] .m-panel > .m-tile.m-tile--ui9.m-duvera-phone { aspect-ratio: 1 / 1.3; } }
+html[data-v5] .m-firmy-step > .m-tile--ui9 { border-radius: var(--m-r, 24px); border-bottom: 0; min-height: clamp(220px, 19vw, 270px); }
+@media (max-width: 400px) { html[data-v5] .m-panel > .m-tile.m-tile--ui9.m-duvera-phone { aspect-ratio: auto; min-height: 340px; } }
