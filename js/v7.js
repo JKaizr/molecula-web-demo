@@ -62,7 +62,13 @@
     t.remove();
   }
   var tm;
-  function showToast(msg) { var t = ensureToast(); t.textContent = msg; t.hidden = false; clearTimeout(tm); tm = setTimeout(function () { t.hidden = true; }, 2600); }
+  function showToast(msg) {
+    var t = ensureToast();
+    // v otevřeném okně (dialog v horní vrstvě) musí být toast uvnitř okna, jinak leží pod závojem
+    var host = document.querySelector('dialog[open]') || document.body;
+    if (t.parentNode !== host) host.appendChild(t);
+    t.textContent = msg; t.hidden = false; clearTimeout(tm); tm = setTimeout(function () { t.hidden = true; }, 2600);
+  }
   document.querySelectorAll('[data-copy], [data-copy-url]').forEach(function (b) {
     b.addEventListener('click', function () {
       var v = b.hasAttribute('data-copy-url') ? location.href.split('#')[0] : b.getAttribute('data-copy');
@@ -386,7 +392,7 @@
   onScroll();
 
   /* ---------- kolo 8.3: tečky u posuvných řad (na telefonu, CSS je jinde skryje) ---------- */
-  document.querySelectorAll('.scroll6').forEach(function (track) {
+  document.querySelectorAll('.scroll6, .gn7-mock').forEach(function (track) {
     var cards = Array.prototype.slice.call(track.children);
     if (cards.length < 2) return;
     var dots = document.createElement('div');
@@ -412,4 +418,97 @@
     window.addEventListener('resize', sync);
     sync();
   });
+
+  /* ---------- kolo 8.4: čekací listina DNA testu (genetika.html) ----------
+     Maketa bez odesílání. Stavy: prázdný / špatný e-mail, chybí souhlas, „Zapisujeme…“, hotovo (otázka a sdílení),
+     e-mail už na seznamu (obsahuje „na-seznamu@“), chyba serveru (obsahuje „chyba@“).
+     Ukázky: ?zdroj=cc (štítek z článku), ?stav=zapsano (návrat po zápisu), ?stav=okno (otevřené okno). */
+  (function () {
+    var forms = document.querySelectorAll('form[data-wl]');
+    if (!forms.length) return;
+    var params = new URLSearchParams(location.search);
+    var KEY = 'molecula-waitlist';
+    var src = document.querySelector('[data-wl-src]');
+    if (src && params.get('zdroj') === 'cc') src.textContent = 'Z článku na CzechCrunch';
+    var dlg = document.getElementById('zapis-dlg');
+    var stored = null;
+    try { if (params.get('stav') === 'novy') localStorage.removeItem(KEY); stored = localStorage.getItem(KEY); } catch (e) {}   // ?stav=novy smaže zápis (ukázka výchozího stavu)
+
+    function doneOf(form) { return form.parentElement.querySelector('[data-wl-done]'); }
+    function showDone(form, mail, focus) {
+      var done = doneOf(form); if (!done) return;
+      form.hidden = true; done.hidden = false;
+      var m = done.querySelector('[data-wl-mail]'); if (m && mail) m.textContent = mail;
+      var scope = form.closest('[data-wl-scope]');
+      if (scope) Array.prototype.forEach.call(scope.children, function (c) { if (c !== done) c.hidden = true; });
+      var card = form.closest('.gn7-card');
+      if (card) Array.prototype.forEach.call(card.children, function (c) { if (c !== done && !c.matches('.gn7-card__soon')) c.hidden = true; });
+      if (focus) done.focus();
+    }
+    function setErr(form, text, info) {
+      var err = form.querySelector('[data-wl-err]');
+      err.textContent = text || ''; err.hidden = !text; err.classList.toggle('is-info', !!info);
+    }
+    forms.forEach(function (form) {
+      var input = form.querySelector('input[type="email"]'), box = form.querySelector('input[type="checkbox"]');
+      [input, box].forEach(function (el) { el.addEventListener(el === box ? 'change' : 'input', function () { if (el.getAttribute('aria-invalid') === 'true') { el.removeAttribute('aria-invalid'); setErr(form, ''); } }); });
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (form.classList.contains('is-busy')) return;
+        var v = input.value.trim();
+        input.removeAttribute('aria-invalid'); box.removeAttribute('aria-invalid'); setErr(form, '');
+        if (!v) { input.setAttribute('aria-invalid', 'true'); setErr(form, 'Napište prosím e-mail, na který vám dáme vědět.'); input.focus(); return; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { input.setAttribute('aria-invalid', 'true'); setErr(form, 'Zkontrolujte prosím e-mail. Má tvar jmeno@domena.cz.'); input.focus(); return; }
+        if (!box.checked) { box.setAttribute('aria-invalid', 'true'); setErr(form, 'Bez souhlasu vám e-mail o spuštění poslat nemůžeme. Zaškrtněte ho prosím.'); box.focus(); return; }
+        form.classList.add('is-busy'); form.setAttribute('aria-busy', 'true');
+        setTimeout(function () {
+          form.classList.remove('is-busy'); form.removeAttribute('aria-busy');
+          if (/chyba@/i.test(v)) { setErr(form, 'Zápis se nepovedl. Zkuste to prosím za chvíli znovu.'); return; }
+          if (/na-seznamu@/i.test(v)) { setErr(form, 'Tenhle e-mail už na seznamu máme. O spuštění vám dáme vědět.', true); return; }
+          try { localStorage.setItem(KEY, v); } catch (err) {}
+          stored = v;
+          document.documentElement.classList.add('wl-done');
+          showDone(form, v, true);
+          // ostatní formuláře na stránce (hero, karta) ukážou totéž, ať se nezapisuje dvakrát
+          forms.forEach(function (f) { if (f !== form && !f.closest('dialog')) showDone(f, v, false); });
+        }, 900);
+      });
+    });
+    // po návratu na stránku: už zapsáno
+    if (stored || params.get('stav') === 'zapsano') document.documentElement.classList.add('wl-done');
+    if (stored || params.get('stav') === 'zapsano') forms.forEach(function (f) { if (!f.closest('dialog')) showDone(f, stored || 'jana.novakova@email.cz', false); });
+
+    // otázka po zápisu (nepovinná, víc voleb) a sdílení
+    document.querySelectorAll('.wl7-q').forEach(function (q) {
+      var thanks = q.querySelector('[data-wl-thanks]');
+      q.querySelectorAll('.wl7-q__chips button').forEach(function (b) {
+        b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); if (thanks) thanks.hidden = !q.querySelector('[aria-pressed="true"]'); });
+      });
+    });
+    document.querySelectorAll('[data-wl-share]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var url = location.origin + location.pathname;
+        var ok = function () { showToast('Odkaz na stránku je ve schránce'); };
+        if (navigator.clipboard) navigator.clipboard.writeText(url).then(ok, ok); else ok();
+      });
+    });
+
+    // okno: „Zapsat se“ v hlavičce a ve spodní liště
+    if (dlg && dlg.showModal) {
+      var open = function () {
+        var f = dlg.querySelector('form[data-wl]');
+        if (stored && f && !f.hidden) showDone(f, stored, false);
+        dlg.showModal();
+        var first = dlg.querySelector('form[data-wl]:not([hidden]) input[type="email"]') || dlg.querySelector('[data-wl-done]:not([hidden])');
+        if (first) first.focus();
+      };
+      document.addEventListener('click', function (e) {
+        var o = e.target.closest('[data-wl-open]');
+        if (o) { e.preventDefault(); open(); return; }
+        if (e.target.closest('[data-wl-close]')) dlg.close();
+      });
+      dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+      if (params.get('stav') === 'okno') open();
+    }
+  })();
 })();

@@ -946,3 +946,172 @@ html[data-v7] :is(.nl7__ico, .ck-empty__ico) { box-shadow: inset 0 0 0 1px rgb(2
   html[data-v7] .h6__frame, html[data-v7] .cta7__card,
   html[data-v7] main > :is(.x-hero.m-hero--plain, .x-hero, .x-phero) > .wrap { max-width: 1600px; margin-inline: auto; }
 }
+
+/* ================================================================== kolo 8.4 · Genetika (čekací listina DNA testu)
+   (docs/kolo8-4-genetika.md) */
+:root {
+  --hi-file: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2.5H8.5c-2.8 0-4 1.2-4 4v11c0 2.8 1.2 4 4 4h7c2.8 0 4-1.2 4-4V8z'/%3E%3Cpath d='M14 2.5V6c0 1.4.6 2 2 2h3.5M8.5 13h7M8.5 17h4'/%3E%3C/svg%3E");
+  --hi-dna: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M7 2.5c0 7 10 6 10 13s-0 6 0 6M17 2.5c0 7-10 6-10 13v6M8 6h8M8 18h8M9.5 9.5h5M9.5 14.5h5'/%3E%3C/svg%3E");
+  --hi-pill: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M10.4 20.6a5.4 5.4 0 0 1-7.6-7.6l9.4-9.4a5.4 5.4 0 0 1 7.6 7.6z'/%3E%3Cpath d='M7.5 8.5l8 8'/%3E%3C/svg%3E");
+  --hi-info: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M12 16.5V11.5M12 8v-.01'/%3E%3C/svg%3E");
+}
+
+/* hero: štítek, formulář na střed, pod ním tři karty s telefony */
+.gn7-chip { display: inline-flex; align-items: center; height: 40px; padding: 0 20px; margin: 0 0 4px; border-radius: 999px; background: linear-gradient(90deg, #e4dcfb, #d6f1f7); color: #1c1c1e; font: 500 16px/1 var(--font-text); }
+html[data-v7] .gn7-hero .x-hero__copy { display: grid; justify-items: center; text-align: center; gap: 16px; }
+html[data-v7] .gn7-hero h1 { max-width: none; margin-inline: auto; }
+html[data-v7] .gn7-hero h1 .tone { display: block; }
+html[data-v7] .gn7-hero .m-sub { max-width: 34em; margin-inline: auto; }
+.gn7-hero__form { width: min(100%, 560px); margin-top: 16px; }
+
+.gn7-mock { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: clamp(48px, 5vw, 72px); text-align: left; }
+.gn7-mock__card { position: relative; display: grid; grid-template-rows: auto 1fr; margin: 0; height: clamp(480px, 40vw, 560px); padding: 32px 32px 0; border-radius: 28px; overflow: hidden; }
+.gn7-mock__card--peach { background: #fdf0dc; } .gn7-mock__card--lilac { background: #e6e3fc; } .gn7-mock__card--mint { background: #def4ec; }
+html[data-v7] .gn7-mock__card h2 { margin: 0 0 8px; font: 500 clamp(24px, 1vw + 16px, 30px)/1.15 var(--font-display); letter-spacing: -0.02em; }
+html[data-v7] .gn7-mock__card figcaption p { margin: 0; font-size: 16px; line-height: 1.45; color: #484f5a; max-width: 22em; }
+.gn7-mock__phone { position: relative; align-self: end; justify-self: center; width: min(76%, 290px); height: 100%; min-height: 0; overflow: hidden; margin-top: 24px; }
+.gn7-mock__phone img { display: block; width: 100%; height: auto; position: absolute; top: 0; left: 0; }
+.gn7-mock__bubble { position: absolute; left: 12px; bottom: 44px; display: flex; align-items: center; gap: 12px; margin: 0; padding: 12px 16px 12px 12px; border-radius: 18px; background: #fff; box-shadow: 0 16px 32px -20px rgb(28 28 30 / .45); font: 400 14px/1.35 var(--font-text); color: #484f5a; }
+.gn7-mock__card--lilac .gn7-mock__bubble { left: auto; right: 12px; }
+.gn7-mock__bubble b { display: block; font-weight: 600; color: #1c1c1e; font-size: 15px; }
+.gn7-mock__ico { flex: none; width: 40px; height: 40px; border-radius: 12px; background: #f4f0ff; position: relative; }
+.gn7-mock__ico::after { content: ""; position: absolute; inset: 8px; background: #1c1c1e; -webkit-mask: var(--ico) center / 24px no-repeat; mask: var(--ico) center / 24px no-repeat; }
+.gn7-mock__ico--pdf { --ico: var(--hi-file); background: #fdf0dc; } .gn7-mock__ico--dna { --ico: var(--hi-dna); background: #e6e3fc; } .gn7-mock__ico--pill { --ico: var(--hi-pill); background: #def4ec; }
+@media (max-width: 899px) {
+  .gn7-mock { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(300px, 80vw); overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--gut, 24px) * -1); padding-inline: var(--gut, 24px); scrollbar-width: none; }
+  .gn7-mock::-webkit-scrollbar { display: none; }
+  .gn7-mock__card { scroll-snap-align: center; height: 480px; padding: 24px 24px 0; }
+}
+
+/* pruh důvěry (x-proof s dvouřádkovými položkami) */
+html[data-v7] .gn7-trust .x-proof__row { gap: 16px 44px; }
+html[data-v7] .gn7-trust .x-proof__row b { color: #1c1c1e; font-weight: 600; margin-right: 4px; }
+
+/* čísla z článku */
+.gn7-facts .m-note { align-content: start; gap: 12px; }
+html[data-v7] .m-note > .gn7-num { margin: 0; font: 500 clamp(40px, 2.4vw + 22px, 56px)/1 var(--font-display); letter-spacing: -0.03em; color: #7339cc; }
+html[data-v7] .m-note > .gn7-src { margin: 0; font-size: 14px; line-height: 1.5; color: #5d6470; }
+
+/* je test pro vás */
+.gn7-who { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.gn7-who > li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; padding: clamp(24px, 2.4vw, 32px); border-radius: 24px; background: #fff; }
+.gn7-who__n { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #f4f0ff; color: #7339cc; font: 600 18px/1 var(--font-text); }
+html[data-v7] .gn7-who h3 { margin: 6px 0 8px; font: 600 20px/1.25 var(--font-text); }
+html[data-v7] .gn7-who p { margin: 0; font-size: 16px; line-height: 1.5; color: #484f5a; }
+@media (max-width: 899px) { .gn7-who { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
+
+/* výsledek: věta pro lékaře a upozornění */
+.gn7-say, .gn7-note { max-width: 880px; margin-inline: auto; }
+.gn7-say { margin-top: 24px; padding: clamp(24px, 2.6vw, 36px); border-radius: 24px; background: #e8f1fa; }
+html[data-v7] .gn7-say figcaption { font: 600 15px/1.4 var(--font-text); color: #1c1c1e; margin-bottom: 12px; }
+html[data-v7] .gn7-say blockquote { margin: 0; }
+html[data-v7] .gn7-say blockquote p { margin: 0; font: 500 clamp(19px, .6vw + 15px, 24px)/1.4 var(--font-display); letter-spacing: -0.01em; color: #1c1c1e; }
+.gn7-note { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: start; margin-top: 16px; margin-bottom: 0; padding: 24px; border-radius: 24px; background: #e6e3fc; }
+.gn7-note__ico { width: 40px; height: 40px; border-radius: 12px; background: #fff; position: relative; }
+.gn7-note__ico::after { content: ""; position: absolute; inset: 8px; background: #1c1c1e; -webkit-mask: var(--hi-info) center / 24px no-repeat; mask: var(--hi-info) center / 24px no-repeat; }
+html[data-v7] .gn7-note h3 { margin: 0 0 4px; font: 600 17px/1.3 var(--font-text); }
+html[data-v7] .gn7-note p { margin: 0; font-size: 15px; line-height: 1.5; color: #484f5a; }
+
+/* co se stane po zápisu: 5 kroků */
+.gn7-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; counter-reset: none; }
+.gn7-steps > li { position: relative; display: grid; align-content: start; gap: 8px; padding-top: 56px; }
+.gn7-steps > li::before { content: ""; position: absolute; left: 40px; right: -16px; top: 19px; height: 2px; background: rgb(115 57 204 / .2); }
+.gn7-steps > li:last-child::before { display: none; }
+.gn7-steps__n { position: absolute; top: 0; left: 0; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #7339cc; color: #fff; font: 600 17px/1 var(--font-text); }
+.gn7-steps__when { margin: 0; font: 600 13px/1.2 var(--font-text); letter-spacing: .06em; text-transform: uppercase; color: #7339cc; }
+html[data-v7] .gn7-steps h3 { margin: 0; font: 600 18px/1.3 var(--font-text); }
+html[data-v7] .gn7-steps p:not(.gn7-steps__when) { margin: 0; font-size: 15px; line-height: 1.5; color: #484f5a; }
+@media (max-width: 1023px) {
+  .gn7-steps { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .gn7-steps > li { padding: 0 0 28px 56px; }
+  .gn7-steps > li::before { left: 19px; right: auto; top: 44px; bottom: 4px; width: 2px; height: auto; }
+}
+
+/* proč nejdřív seznam + karta s formulářem */
+.gn7-join { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 4vw, 64px); align-items: center; }
+.gn7-join__photo { position: relative; margin: 0 0 24px; border-radius: 28px; overflow: hidden; aspect-ratio: 531 / 360; }
+.gn7-join__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+html[data-v7] .gn7-join__photo figcaption { position: absolute; left: 12px; bottom: 12px; padding: 8px 16px; border-radius: 999px; background: rgb(255 255 255 / .92); font: 600 14px/1.3 var(--font-text); }
+html[data-v7] main .gn7-join h2.gn7-join__h { margin: 0 0 12px; font: 500 clamp(26px, 1vw + 18px, 34px)/1.15 var(--font-display); letter-spacing: -0.02em; }
+html[data-v7] .gn7-join__why > p { margin: 0; font-size: 17px; line-height: 1.55; color: #484f5a; max-width: 30em; }
+.gn7-card { display: grid; gap: 16px; padding: clamp(24px, 2.6vw, 36px); border-radius: 28px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+html[data-v7] .gn7-card > h2 { margin: 0; font: 500 clamp(24px, .8vw + 18px, 30px)/1.15 var(--font-display); letter-spacing: -0.02em; }
+html[data-v7] .gn7-card > p:not(.gn7-card__soon) { margin: 0; font-size: 16px; line-height: 1.5; color: #484f5a; }
+.gn7-card__soon { display: flex; align-items: center; gap: 8px; margin: 0; padding-bottom: 16px; border-bottom: 1px solid var(--line); font: 600 14px/1.3 var(--font-text); }
+.gn7-card__soon i { width: 8px; height: 8px; border-radius: 50%; background: #f59e0b; }
+.gn7-price { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px; border-radius: 16px; background: #f4f6f9; }
+.gn7-price b { display: block; font: 600 15px/1.3 var(--font-text); }
+.gn7-price span { font-size: 14px; color: #5d6470; }
+html[data-v7] .gn7-price p { margin: 0; white-space: nowrap; font-size: 14px; color: #5d6470; }
+html[data-v7] .gn7-price p b { display: inline; font: 600 28px/1 var(--font-display); color: #1c1c1e; margin-right: 4px; }
+@media (max-width: 899px) { .gn7-join { grid-template-columns: minmax(0, 1fr); } }
+
+/* formulář čekací listiny (hero: e-mail a tlačítko v řádku; karta a okno: pod sebou) */
+.wl7 { display: grid; gap: 12px; text-align: left; }
+.wl7[hidden], .wl7-done[hidden], .wl7__err[hidden] { display: none; }
+.wl7__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; }
+.wl7--stacked .wl7__row { grid-template-columns: minmax(0, 1fr); }
+.wl7__input { height: 56px; padding: 0 20px; border: 1px solid rgb(28 28 30 / .18); border-radius: 16px; background: #fff; font: 400 17px/1 var(--font-text); color: #1c1c1e; min-width: 0; }
+.wl7__input:focus-visible { outline: 2px solid #7339cc; outline-offset: 2px; border-color: transparent; }
+.wl7__input[aria-invalid="true"] { border: 2px solid var(--bad, #d92d20); }
+.wl7__btn { height: 56px; }
+.wl7--stacked .wl7__btn { width: 100%; justify-content: center; }
+.wl7__busy { display: none; }
+.wl7.is-busy .wl7__label { display: none; } .wl7.is-busy .wl7__busy { display: inline; }
+.wl7.is-busy .wl7__btn { opacity: .7; cursor: progress; }
+html[data-v7] .wl7.is-busy .wl7__btn::after { display: none; }
+.wl7__consent { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: start; font-size: 14px; line-height: 1.45; color: #484f5a; cursor: pointer; }
+.wl7__consent input { width: 20px; height: 20px; margin: 0; accent-color: var(--ok); }
+.wl7__consent a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.wl7__consent:has(input[aria-invalid="true"]) input { outline: 2px solid var(--bad, #d92d20); outline-offset: 2px; border-radius: 4px; }
+.wl7__err { margin: 0; font: 500 14px/1.45 var(--font-text); color: var(--bad-ink, #b42318); }
+.wl7__err.is-info { color: #1c1c1e; padding: 12px 16px; border-radius: 12px; background: #f4f0ff; }
+.wl7__ok { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; font-size: 14px; color: #484f5a; }
+.wl7--stacked .wl7__ok { justify-content: center; }
+.wl7__ok li { display: inline-flex; align-items: center; gap: 8px; }
+.wl7__ok li::before { content: ""; width: 20px; height: 20px; border-radius: 50%; background: var(--ok) var(--hi-tick-c) center / 100% no-repeat; }
+@media (max-width: 599px) { .wl7--inline .wl7__row { grid-template-columns: minmax(0, 1fr); } .wl7--inline .wl7__btn { width: 100%; justify-content: center; } }
+
+/* stav po zápisu */
+.wl7-done { display: grid; justify-items: center; gap: 8px; padding: clamp(24px, 2.6vw, 32px); border-radius: 24px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); text-align: center; outline: none; }
+.gn7-card .wl7-done, .wl7-dlg .wl7-done { padding: 0; box-shadow: none; }
+.wl7-done__badge { width: 48px; height: 48px; border-radius: 50%; background: var(--ok) var(--hi-tick-c) center / 100% no-repeat; margin-bottom: 4px; }
+html[data-v7] .wl7-done > .wl7-done__h, html[data-v7] main .wl7-done > .wl7-done__h { margin: 0; font: 500 clamp(22px, .6vw + 18px, 26px)/1.2 var(--font-display); letter-spacing: -0.02em; }
+html[data-v7] .wl7-done > p:not(.wl7-share) { margin: 0; font-size: 16px; line-height: 1.5; color: #484f5a; max-width: 30em; }
+html[data-v7] .wl7-done > p b { color: #1c1c1e; }
+html[data-v7] .wl7-done > p.wl7-done__small { font-size: 14px; }
+.wl7-q { justify-self: stretch; display: grid; gap: 8px; margin-top: 12px; padding: 16px; border-radius: 16px; background: #f4f6f9; text-align: left; }
+html[data-v7] .wl7-q p { margin: 0; font-size: 16px; line-height: 1.45; color: #484f5a; }
+html[data-v7] .wl7-q .wl7-q__h { font-weight: 600; color: #1c1c1e; }
+html[data-v7] .wl7-q .wl7-q__sub { font-size: 14px; }
+.wl7-q__chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.wl7-q__chips button { min-height: 40px; padding: 0 16px; border: 1px solid rgb(28 28 30 / .16); border-radius: 999px; background: #fff; font: 500 14px/1.2 var(--font-text); color: #1c1c1e; cursor: pointer; }
+.wl7-q__chips button[aria-pressed="true"] { background: #1c1c1e; border-color: #1c1c1e; color: #fff; }
+html[data-v7] .wl7-q .wl7-q__thanks { font-size: 14px; color: var(--ok-ink); }
+html[data-v7] .wl7-done > .wl7-share { justify-self: stretch; padding-top: 16px; margin: 8px 0 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.5; color: #484f5a; }
+.wl7-share__copy { border: 0; padding: 0; background: none; font: 600 15px/1.4 var(--font-text); color: #1c1c1e; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.wl7-done__close { justify-self: stretch; justify-content: center; margin-top: 8px; }
+
+/* okno čekací listiny (desktop uprostřed, telefon spodní panel) */
+.wl7-dlg { width: min(540px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 28px; background: #fff; color: #1c1c1e; box-shadow: 0 40px 90px -30px rgb(28 28 30 / .5); }
+.wl7-dlg::backdrop { background: rgb(28 28 30 / .45); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.wl7-dlg__in { position: relative; padding: 32px; }
+.wl7-dlg__form { display: grid; gap: 16px; }
+html[data-v7] .wl7-dlg__form > h2 { margin: 0; font: 500 28px/1.15 var(--font-display); letter-spacing: -0.02em; }
+html[data-v7] .wl7-dlg__form > p:not(.gn7-card__soon) { margin: 0; font-size: 16px; line-height: 1.5; color: #484f5a; }
+.wl7-dlg__form .gn7-card__soon { padding-right: 48px; }
+.wl7-dlg__x { position: absolute; top: 16px; right: 16px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #f4f6f9; color: #1c1c1e; cursor: pointer; }
+.wl7-dlg__x:hover { background: #e9ecf1; }
+.wl7-dlg__x .hi { width: 20px; height: 20px; }
+@media (max-width: 599px) {
+  .wl7-dlg { width: 100vw; max-width: none; margin: auto 0 0; border-radius: 28px 28px 0 0; max-height: 92dvh; }
+  .wl7-dlg__in { padding: 24px 20px calc(24px + env(safe-area-inset-bottom)); }
+}
+
+/* banner DNA na Premium: zaváděcí cena pod částkou */
+.dna7__price small { display: block; margin-top: 4px; font: 500 13px/1 var(--font-text); letter-spacing: 0; color: rgb(255 255 255 / .7); }
+html[data-v7] .wl7-done__close::after { display: none; }   /* zavírá okno, nikam nevede */
+
+/* Genetika po zápisu: spodní lišta „Zapsat se“ zmizí (akce je hotová). Tlačítko v hlavičce zůstává a otevře okno
+   s potvrzením „Jste na seznamu“. Záměr, ne vedlejší účinek skrytého formuláře v hero. */
+html.wl-done nav.actionbar { visibility: hidden; transform: translateY(100%); }
