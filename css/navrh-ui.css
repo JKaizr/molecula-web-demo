@@ -68,8 +68,8 @@
 
 /* hero Úvodu: oznámení u Petrova telefonu, widget Dnes na stole */
 .h6__frame { position: relative; }
-.ui8--hero .ui8-notif { left: 38.5%; top: 34%; }
-.ui8--hero .ui8-today { right: 3.2%; bottom: 7%; }
+/* kolo 8.10: jen oznámení, „vyletí“ z Petrova telefonu (telefon ~ 57 % šířky, 57 % výšky rámu) */
+.ui8--hero .ui8-notif { left: 52%; top: 44.5%; width: min(378px, 30%); transform-origin: 8% 120%; }
 
 /* karta „K lékaři s přehledem v ruce“ */
 .m-tile .ui8 .ui8-card { left: 14px; right: auto; bottom: 14px; }
@@ -273,3 +273,9 @@ html[data-v5] .m-sec--tint .m-tile.m-tile--ui9.m-duvera-phone, html[data-v5] .m-
 @media (max-width: 899px) { html[data-v5] .m-panel > .m-tile.m-tile--ui9.m-duvera-phone { aspect-ratio: 1 / 1.3; } }
 html[data-v5] .m-firmy-step > .m-tile--ui9 { border-radius: var(--m-r, 24px); border-bottom: 0; min-height: clamp(220px, 19vw, 270px); }
 @media (max-width: 400px) { html[data-v5] .m-panel > .m-tile.m-tile--ui9.m-duvera-phone { aspect-ratio: auto; min-height: 340px; } }
+
+/* kolo 8.10: oznámení v hero se vynoří z telefonu (zmenšené u telefonu → na místo) */
+@media (prefers-reduced-motion: no-preference) {
+  .ui8--hero .ui8-notif { animation: ui8-from-phone 1s cubic-bezier(.22, 1, .36, 1) .7s forwards; translate: -40px 70px; scale: .35; opacity: 0; }
+  @keyframes ui8-from-phone { 55% { opacity: 1; } to { translate: 0 0; scale: 1; opacity: 1; } }
+}
