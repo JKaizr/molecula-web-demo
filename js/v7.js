@@ -379,4 +379,37 @@
     bar.addEventListener('focusout', function () { setTimeout(sync); });
     sync();
   }
+
+  /* ---------- kolo 8.3: hlavička po odscrollování (html.is-scrolled) ---------- */
+  var onScroll = function () { document.documentElement.classList.toggle('is-scrolled', window.scrollY > 8); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- kolo 8.3: tečky u posuvných řad (na telefonu, CSS je jinde skryje) ---------- */
+  document.querySelectorAll('.scroll6').forEach(function (track) {
+    var cards = Array.prototype.slice.call(track.children);
+    if (cards.length < 2) return;
+    var dots = document.createElement('div');
+    dots.className = 'scroll6__dots';
+    dots.setAttribute('role', 'group');
+    dots.setAttribute('aria-label', 'Pozice v řadě');
+    cards.forEach(function (card, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Karta ' + (i + 1) + ' z ' + cards.length);
+      b.addEventListener('click', function () { track.scrollTo({ left: card.offsetLeft - track.firstElementChild.offsetLeft, behavior: 'smooth' }); });
+      dots.appendChild(b);
+    });
+    track.insertAdjacentElement('afterend', dots);
+    var btns = dots.querySelectorAll('button');
+    var sync = function () {
+      var x = track.scrollLeft, best = 0, d = Infinity;
+      cards.forEach(function (c, i) { var dd = Math.abs(c.offsetLeft - track.firstElementChild.offsetLeft - x); if (dd < d) { d = dd; best = i; } });
+      if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 4) best = cards.length - 1;
+      btns.forEach(function (b, i) { if (i === best) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    };
+    track.addEventListener('scroll', function () { window.requestAnimationFrame(sync); }, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+  });
 })();
