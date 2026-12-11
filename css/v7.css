@@ -1174,3 +1174,7 @@ html[data-v7] .nf7-hero .x-hero__copy { justify-items: center; text-align: cente
 /* kotvy: rezerva pod pevnou hlavičkou pro každý cíl s id. Plynulé posunutí obstarává v7.js (vlastní křivka,
    stejné ve všech prohlížečích). :where() má nulovou specifičnost, vlastní scroll-margin sekcí (FAQ, článek, právo) platí dál */
 html[data-v7] :where([id]) { scroll-margin-top: calc(var(--nav, 72px) + 24px); }
+
+/* ================================================================== kolo 8.8 · skutečné obrazovky aplikace
+   (docs/kolo8-8-obrazovky.md) – obrazovka z Figmy (402 × 874, export 2×) vyplní displej v rámečku telefonu */
+.phone__shot { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 0; display: block; }
