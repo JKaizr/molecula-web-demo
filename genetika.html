@@ -81,7 +81,7 @@
               <button class="btn btn--primary btn--lg wl7__btn" type="submit"><span class="wl7__label">Pošlete mi upozornění</span><span class="wl7__busy">Zapisujeme…</span></button>
             </div>
             <label class="wl7__consent" for="wl-hero-souhlas"><input id="wl-hero-souhlas" type="checkbox" name="souhlas" required><span>Souhlasím se zasíláním e-mailů o&nbsp;DNA testu. <a href="ochrana-osobnich-udaju.html">Zásady zpracování osobních údajů</a></span></label>
-            <p class="wl7__err" id="wl-hero-err" data-wl-err hidden></p>
+            <p class="wl7__err" id="wl-hero-err" data-wl-err role="alert" hidden></p>
             <ul class="wl7__ok"><li>Nic neplatíte</li><li>Bez závazku</li><li>Odhlášení jedním klikem</li></ul>
           </form>
           <div class="wl7-done" data-wl-done hidden tabindex="-1" role="status">
@@ -124,14 +124,14 @@
     </div>
   </section>
 
-  <!-- 2 · pruh důvěry -->
+  <!-- 2 · pruh důvěry: kdo za testem stojí -->
   <section class="x-proof gn7-trust" aria-label="Kdo za testem stojí">
     <div class="wrap">
-      <ul class="x-proof__row">
-        <li><span><b>Genome X</b> česká laboratoř</span></li>
-        <li><span><b>Klinický genetik</b> garant laboratoře</span></li>
-        <li><span><b>Výsledek v&nbsp;aplikaci</b> a&nbsp;zpráva pro lékaře</span></li>
-        <li><span><b>Data v&nbsp;Evropě</b> šifrovaně, vzorek bez jména</span></li>
+      <ul class="gn7-trust__row">
+        <li><span class="gn7-trust__ico gn7-trust__ico--sky"><img src="img/genetika/ikona-laborator.svg" alt="" width="24" height="24"></span><span><b>Genome X</b>česká laboratoř</span></li>
+        <li><span class="gn7-trust__ico gn7-trust__ico--lilac"><img src="img/genetika/ikona-genetik.svg" alt="" width="24" height="24"></span><span><b>Klinický genetik</b>garant laboratoře</span></li>
+        <li><span class="gn7-trust__ico gn7-trust__ico--mint"><img src="img/genetika/ikona-dna.svg" alt="" width="24" height="24"></span><span><b>Výsledek v&nbsp;aplikaci</b>a&nbsp;zpráva pro lékaře</span></li>
+        <li><span class="gn7-trust__ico gn7-trust__ico--peach"><img src="img/genetika/ikona-data.svg" alt="" width="24" height="24"></span><span><b>Data v&nbsp;Evropě</b>šifrovaně, vzorek bez jména</span></li>
       </ul>
     </div>
   </section>
@@ -152,11 +152,14 @@
   <section class="m-sec m-sec--tint" id="pro-koho" aria-labelledby="pro-koho-h">
     <div class="wrap">
       <div class="m-head" data-rise><h2 id="pro-koho-h">Je test pro vás?</h2><p class="m-sub">Reakci na lék ovlivňuje věk, ostatní léky i&nbsp;zdravotní stav. Genetika je jeden dílek, který se dá změřit předem.</p></div>
+      <div class="gn7-who-wrap">
+        <figure class="gn7-who__photo" data-rise><img src="img/genetika/zena-premysli.webp" alt="Žena s telefonem v ruce přemýšlí nad lékem" width="960" height="1200" loading="lazy"></figure>
       <ol class="gn7-who">
         <li data-rise><span class="gn7-who__n">1</span><div><h3>Lék nezabírá</h3><p>Antidepresivum nebo lék na cholesterol nemá čekaný účinek. Tělo ho možná odbourává rychleji než většina lidí.</p></div></li>
         <li data-rise style="--d:.06s"><span class="gn7-who__n">2</span><div><h3>Lék vám dělá potíže</h3><p>Už po běžné dávce máte silné nežádoucí účinky. Lék se možná odbourává pomaleji a&nbsp;v&nbsp;těle se hromadí.</p></div></li>
         <li data-rise style="--d:.12s"><span class="gn7-who__n">3</span><div><h3>Čeká vás nová léčba</h3><p>Výsledek máte k&nbsp;dispozici dřív, než lékař vybírá lék a&nbsp;dávku.</p></div></li>
       </ol>
+      </div>
     </div>
   </section>
 
@@ -207,8 +210,27 @@
     </div>
   </section>
 
-  <!-- 7 · proč nejdřív seznam zájemců + formulář -->
-  <section class="m-sec" id="zapis" aria-labelledby="zapis-h">
+  <!-- 7 · časté otázky (před závěrečným formulářem: nejdřív odpovědi, pak zápis) -->
+  <section class="m-sec" id="otazky" aria-labelledby="otazky-h">
+    <div class="wrap">
+      <div class="m-head" data-rise><h2 id="otazky-h">Časté otázky</h2></div>
+      <div class="m-faq">
+        <div class="x-qa">
+          <details><summary>Kdy test spustíte?</summary><p>Přesné datum zatím nemáme. Pošleme ho e-mailem jako první všem, kdo jsou na seznamu.</p></details>
+          <details><summary>Zavazuje mě zápis k&nbsp;nákupu?</summary><p>Ne. Zápis je zdarma a&nbsp;nezávazný. V&nbsp;den spuštění dostanete odkaz k&nbsp;objednání a&nbsp;sami se rozhodnete, jestli ho využijete.</p></details>
+          <details><summary>Jak dlouho platí zaváděcí cena?</summary><p>Zaváděcí cena 9&nbsp;690&nbsp;Kč vč.&nbsp;DPH platí do vyčerpání první kapacity laboratoře. Kdo je na seznamu, může objednat dřív než ostatní.</p></details>
+          <details><summary>Kterých léků se test týká?</summary><p>Test sleduje geny, které ovlivňují, jak tělo zpracovává některé skupiny léků – třeba některá antidepresiva, léky proti bolesti nebo léky na srdce a&nbsp;cévy. V&nbsp;aplikaci u&nbsp;každého genu uvidíte, kterých skupin se týká.</p></details>
+          <details><summary>Kdo za výsledek ručí?</summary><p>Vzorek analyzuje česká laboratoř Genome X. Jejím garantem je atestovaný klinický genetik.</p></details>
+          <details><summary>Kde skončí moje data?</summary><p>Vzorek je v&nbsp;laboratoři jen pod číselným kódem. Výsledek nechodí e-mailem, ale rovnou do vašeho účtu v&nbsp;aplikaci. Data ukládáme šifrovaně na serverech v&nbsp;Evropě.</p></details>
+          <details><summary>Jak dlouho čekám na výsledek?</summary><p>Výsledek je v&nbsp;aplikaci do 8 týdnů od doručení vzorku do laboratoře, spolu se zprávou pro lékaře.</p></details>
+          <details><summary>Nahradí test návštěvu lékaře?</summary><p>Ne. Test ukáže, jak vaše tělo zpracovává některé léky, o&nbsp;léčbě ale rozhoduje lékař. Výsledek mu můžete ukázat v&nbsp;aplikaci nebo poslat zprávu v&nbsp;PDF. Léky nikdy neměňte ani nevysazujte sami.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · závěr: proč nejdřív seznam zájemců + formulář -->
+  <section class="m-sec m-sec--tint" id="zapis" aria-labelledby="zapis-h">
     <div class="wrap">
       <div class="gn7-join">
         <div class="gn7-join__why" data-rise>
@@ -228,7 +250,7 @@
               <button class="btn btn--primary btn--lg wl7__btn" type="submit"><span class="wl7__label">Pošlete mi upozornění</span><span class="wl7__busy">Zapisujeme…</span></button>
             </div>
             <label class="wl7__consent" for="wl-karta-souhlas"><input id="wl-karta-souhlas" type="checkbox" name="souhlas" required><span>Souhlasím se zasíláním e-mailů o&nbsp;DNA testu. <a href="ochrana-osobnich-udaju.html">Zásady zpracování osobních údajů</a></span></label>
-            <p class="wl7__err" id="wl-karta-err" data-wl-err hidden></p>
+            <p class="wl7__err" id="wl-karta-err" data-wl-err role="alert" hidden></p>
             <ul class="wl7__ok"><li>Nic neplatíte</li><li>Bez závazku</li><li>Odhlášení jedním klikem</li></ul>
           </form>
           <div class="wl7-done" data-wl-done hidden tabindex="-1" role="status">
@@ -254,25 +276,6 @@
     </div>
   </section>
 
-  <!-- 8 · časté otázky -->
-  <section class="m-sec m-sec--tint" id="otazky" aria-labelledby="otazky-h">
-    <div class="wrap">
-      <div class="m-head" data-rise><h2 id="otazky-h">Časté otázky</h2></div>
-      <div class="m-faq">
-        <div class="x-qa">
-          <details><summary>Kdy test spustíte?</summary><p>Přesné datum zatím nemáme. Pošleme ho e-mailem jako první všem, kdo jsou na seznamu.</p></details>
-          <details><summary>Zavazuje mě zápis k&nbsp;nákupu?</summary><p>Ne. Zápis je zdarma a&nbsp;nezávazný. V&nbsp;den spuštění dostanete odkaz k&nbsp;objednání a&nbsp;sami se rozhodnete, jestli ho využijete.</p></details>
-          <details><summary>Jak dlouho platí zaváděcí cena?</summary><p>Zaváděcí cena 9&nbsp;690&nbsp;Kč vč.&nbsp;DPH platí do vyčerpání první kapacity laboratoře. Kdo je na seznamu, může objednat dřív než ostatní.</p></details>
-          <details><summary>Kterých léků se test týká?</summary><p>Test sleduje geny, které ovlivňují, jak tělo zpracovává některé skupiny léků – třeba některá antidepresiva, léky proti bolesti nebo léky na srdce a&nbsp;cévy. V&nbsp;aplikaci u&nbsp;každého genu uvidíte, kterých skupin se týká.</p></details>
-          <details><summary>Kdo za výsledek ručí?</summary><p>Vzorek analyzuje česká laboratoř Genome X. Jejím garantem je atestovaný klinický genetik.</p></details>
-          <details><summary>Kde skončí moje data?</summary><p>Vzorek je v&nbsp;laboratoři jen pod číselným kódem. Výsledek nechodí e-mailem, ale rovnou do vašeho účtu v&nbsp;aplikaci. Data ukládáme šifrovaně na serverech v&nbsp;Evropě.</p></details>
-          <details><summary>Jak dlouho čekám na výsledek?</summary><p>Výsledek je v&nbsp;aplikaci do 8 týdnů od doručení vzorku do laboratoře, spolu se zprávou pro lékaře.</p></details>
-          <details><summary>Nahradí test návštěvu lékaře?</summary><p>Ne. Test ukáže, jak vaše tělo zpracovává některé léky, o&nbsp;léčbě ale rozhoduje lékař. Výsledek mu můžete ukázat v&nbsp;aplikaci nebo poslat zprávu v&nbsp;PDF. Léky nikdy neměňte ani nevysazujte sami.</p></details>
-        </div>
-      </div>
-    </div>
-  </section>
-
 </main>
 
 <!-- okno čekací listiny: otevírá ho „Zapsat se“ v hlavičce a ve spodní liště; bez skriptu vede odkaz na #zapis -->
@@ -290,7 +293,7 @@
               <button class="btn btn--primary btn--lg wl7__btn" type="submit"><span class="wl7__label">Pošlete mi upozornění</span><span class="wl7__busy">Zapisujeme…</span></button>
             </div>
             <label class="wl7__consent" for="wl-okno-souhlas"><input id="wl-okno-souhlas" type="checkbox" name="souhlas" required><span>Souhlasím se zasíláním e-mailů o&nbsp;DNA testu. <a href="ochrana-osobnich-udaju.html">Zásady zpracování osobních údajů</a></span></label>
-            <p class="wl7__err" id="wl-okno-err" data-wl-err hidden></p>
+            <p class="wl7__err" id="wl-okno-err" data-wl-err role="alert" hidden></p>
             <ul class="wl7__ok"><li>Nic neplatíte</li><li>Bez závazku</li><li>Odhlášení jedním klikem</li></ul>
           </form>
       <div class="wl7-done" data-wl-done hidden tabindex="-1" role="status">

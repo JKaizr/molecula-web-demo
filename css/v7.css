@@ -978,14 +978,21 @@ html[data-v7] .gn7-mock__card figcaption p { margin: 0; font-size: 16px; line-he
 .gn7-mock__ico::after { content: ""; position: absolute; inset: 8px; background: #1c1c1e; -webkit-mask: var(--ico) center / 24px no-repeat; mask: var(--ico) center / 24px no-repeat; }
 .gn7-mock__ico--pdf { --ico: var(--hi-file); background: #fdf0dc; } .gn7-mock__ico--dna { --ico: var(--hi-dna); background: #e6e3fc; } .gn7-mock__ico--pill { --ico: var(--hi-pill); background: #def4ec; }
 @media (max-width: 899px) {
-  .gn7-mock { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(300px, 80vw); overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--gut, 24px) * -1); padding-inline: var(--gut, 24px); scrollbar-width: none; }
+  .gn7-mock { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(300px, 80vw); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
   .gn7-mock::-webkit-scrollbar { display: none; }
   .gn7-mock__card { scroll-snap-align: center; height: 480px; padding: 24px 24px 0; }
 }
 
 /* pruh důvěry (x-proof s dvouřádkovými položkami) */
-html[data-v7] .gn7-trust .x-proof__row { gap: 16px 44px; }
-html[data-v7] .gn7-trust .x-proof__row b { color: #1c1c1e; font-weight: 600; margin-right: 4px; }
+html[data-v3][data-v7] main > section.x-proof.gn7-trust { padding: 0; margin-top: clamp(24px, 3vw, 40px); border-bottom: 1px solid var(--line); }
+.gn7-trust__row { list-style: none; margin: 0 auto; padding: clamp(28px, 2.6vw, 40px) 0; display: grid; grid-template-columns: repeat(4, minmax(0, max-content)); justify-content: space-between; gap: 24px 32px; max-width: 1140px; }
+.gn7-trust__row > li { display: flex; align-items: center; gap: 12px; font: 400 15px/1.35 var(--font-text); color: #484f5a; }
+.gn7-trust__row b { display: block; font: 600 16px/1.3 var(--font-text); color: #1c1c1e; }
+.gn7-trust__ico { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; }
+.gn7-trust__ico img { width: 24px; height: 24px; }
+.gn7-trust__ico--sky { background: #e3f0fb; } .gn7-trust__ico--lilac { background: #e6e3fc; } .gn7-trust__ico--mint { background: #def4ec; } .gn7-trust__ico--peach { background: #fdf0dc; }
+@media (max-width: 1023px) { .gn7-trust__row { grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content: stretch; } }
+@media (max-width: 599px) { .gn7-trust__row { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
 
 /* čísla z článku */
 .gn7-facts .m-note { align-content: start; gap: 12px; }
@@ -993,12 +1000,23 @@ html[data-v7] .m-note > .gn7-num { margin: 0; font: 500 clamp(40px, 2.4vw + 22px
 html[data-v7] .m-note > .gn7-src { margin: 0; font-size: 14px; line-height: 1.5; color: #5d6470; }
 
 /* je test pro vás */
-.gn7-who { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.gn7-who-wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px; align-items: stretch; }
+.gn7-who__photo { position: relative; margin: 0; min-height: 420px; border-radius: 28px; overflow: hidden; background: #fdf0dc; isolation: isolate; }
+.gn7-who__photo::before, .gn7-who__photo::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; }
+.gn7-who__photo::before { width: 132px; height: 132px; right: -44px; top: -44px; background: #b6ecf7; }
+.gn7-who__photo::after { width: 132px; height: 132px; left: -44px; bottom: -44px; background: #dcd8fb; }
+.gn7-who__photo img { position: absolute; left: 50%; bottom: 0; translate: -50% 0; height: 94%; width: auto; max-width: none; }
+.gn7-who { list-style: none; margin: 0; padding: 0; display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .gn7-who > li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; padding: clamp(24px, 2.4vw, 32px); border-radius: 24px; background: #fff; }
 .gn7-who__n { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #f4f0ff; color: #7339cc; font: 600 18px/1 var(--font-text); }
 html[data-v7] .gn7-who h3 { margin: 6px 0 8px; font: 600 20px/1.25 var(--font-text); }
 html[data-v7] .gn7-who p { margin: 0; font-size: 16px; line-height: 1.5; color: #484f5a; }
-@media (max-width: 899px) { .gn7-who { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
+.gn7-who > li { align-items: center; }
+@media (max-width: 899px) {
+  .gn7-who-wrap { grid-template-columns: minmax(0, 1fr); }
+  .gn7-who__photo { min-height: 0; aspect-ratio: 4 / 3.4; }
+  .gn7-who { grid-template-rows: none; gap: 8px; }
+}
 
 /* výsledek: věta pro lékaře a upozornění */
 .gn7-say, .gn7-note { max-width: 880px; margin-inline: auto; }
@@ -1115,3 +1133,17 @@ html[data-v7] .wl7-done__close::after { display: none; }   /* zavírá okno, nik
 /* Genetika po zápisu: spodní lišta „Zapsat se“ zmizí (akce je hotová). Tlačítko v hlavičce zůstává a otevře okno
    s potvrzením „Jste na seznamu“. Záměr, ne vedlejší účinek skrytého formuláře v hero. */
 html.wl-done nav.actionbar { visibility: hidden; transform: translateY(100%); }
+
+/* zaškrtávátko čekací listiny a souhlasu v košíku: vlastní, se zaoblením 6 px a bílou fajfkou na zelené
+   (nativní accent-color dával na zelené černou fajfku a hranatý tvar) */
+html[data-v7] :is(.wl7__consent, .ck-consent) input[type="checkbox"] {
+  -webkit-appearance: none; appearance: none; flex: none; width: 22px; height: 22px; margin: 0; border-radius: 6px;
+  border: 1.5px solid rgb(28 28 30 / .32); background: #fff center / 100% no-repeat; cursor: pointer;
+  transition: background-color .15s, border-color .15s;
+}
+html[data-v7] :is(.wl7__consent, .ck-consent) input[type="checkbox"]:hover { border-color: rgb(28 28 30 / .55); }
+html[data-v7] :is(.wl7__consent, .ck-consent) input[type="checkbox"]:checked { border-color: var(--ok); background-color: var(--ok); background-image: var(--hi-tick-c); }
+html[data-v7] :is(.wl7__consent, .ck-consent) input[type="checkbox"]:focus-visible { outline: 2px solid #7339cc; outline-offset: 2px; }
+html[data-v7] :is(.wl7__consent, .ck-consent) input[type="checkbox"][aria-invalid="true"] { border-color: var(--bad, #d92d20); outline: none; }
+html[data-v7] .wl7__consent { gap: 12px; }
+html[data-v7] .wl7__consent span { padding-top: 1px; }
