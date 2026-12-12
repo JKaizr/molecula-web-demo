@@ -1178,3 +1178,41 @@ html[data-v7] :where([id]) { scroll-margin-top: calc(var(--nav, 72px) + 24px); }
 /* ================================================================== kolo 8.8 · skutečné obrazovky aplikace
    (docs/kolo8-8-obrazovky.md) – obrazovka z Figmy (402 × 874, export 2×) vyplní displej v rámečku telefonu */
 .phone__shot { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 0; display: block; }
+
+/* ================================================================== kolo 8.11 · jednotná čísla a odrážky
+   (docs/kolo8-11.md) Jedno pravidlo pro celý web:
+   – čísla kroků: černý kruh, bílá číslice, 32 px (v košíku 28 px vedle nadpisu)
+   – odrážky s fajfkou: černý kruh s bílou fajfkou = základ
+   – fialový kruh = jen to, co patří k Premium (sloupec Premium v ceníku, fakta o ceně Premium)
+   – zelená zůstává jen pro stav „hotovo“ po odeslání formuláře a pro UI aplikace na fotkách (ui8, ui9) */
+:root { --mark: #1c1c1e; --mark-premium: #7339cc; }
+
+/* čísla kroků */
+html[data-v7] :is(.m-n, .gn7-who__n, .gn7-steps__n, .ck__block > h2 > i) { width: 32px; height: 32px; border-radius: 50%; background: var(--mark); color: #fff; font: 600 15px/1 var(--font-text); }
+html[data-v7] .ck__block > h2 > i { width: 28px; height: 28px; font-size: 14px; }
+html[data-v7] .gn7-steps > li { padding-top: 48px; }
+html[data-v7] .gn7-steps > li::before { left: 32px; top: 15px; background: rgb(28 28 30 / .12); }
+html[data-v7] .gn7-steps__when { color: #484f5a; }
+@media (max-width: 1023px) {
+  html[data-v7] .gn7-steps > li { padding: 0 0 28px 52px; }
+  html[data-v7] .gn7-steps > li::before { left: 15px; top: 36px; }
+}
+
+/* odrážky s fajfkou: základ */
+html[data-v7] :is(.m-ticks > li:not(.is-no), .ticks:not(.ticks--no) > li, .wl7__ok li)::before,
+html[data-v7] .m-yes { width: 24px; height: 24px; border-radius: 50%; background: var(--mark) var(--hi-tick-c) center / 100% no-repeat; }
+html[data-v7] form .wl7__ok li::before { width: 20px; height: 20px; flex: none; }
+html[data-v7] .buy__facts.ticks > li::before { width: 22px; height: 22px; top: 0; }
+html[data-v7] .buy__facts.ticks > li { padding-left: 34px; }
+
+/* odrážky s fajfkou: Premium */
+html[data-v7] .m-cmp td:nth-child(3) .m-yes { background-color: var(--mark-premium); }
+html[data-v7] .x-proof__row > li::before { width: 22px; height: 22px; border-radius: 50%; background: var(--mark-premium) var(--hi-tick-c) center / 100% no-repeat; -webkit-mask: none; mask: none; }
+
+/* zaškrtnutý souhlas ve formuláři: základní černá místo zelené */
+html[data-v7] :is(.wl7__consent, .ck-consent) input[type="checkbox"]:checked { border-color: var(--mark); background-color: var(--mark); }
+html[data-v7] :is(.wl7__consent, .ck-consent) input[type="checkbox"] { accent-color: var(--mark); }
+/* na tmavém a fialovém podkladu zůstává poloprůhledný bílý kruh */
+html[data-v7] :is(.m-panel--ink, .m-panel--violet, .ground-inverse, .ground-violet) :is(.m-ticks > li:not(.is-no), .ticks:not(.ticks--no) > li)::before { background-color: rgb(255 255 255 / .2); }
+/* malé tečky u faktů (košík, FAQ): neutrální místo fialové */
+html[data-v7] .facts > li::before { background: var(--soft, #929fb1); }
