@@ -1,10 +1,4 @@
-/*
-  Molecula web · výřezy UI ve stylu aplikace.
-  Hodnoty barev, rádiusů a písma jdou z prototypového kitu aplikace (molecula-kit.css, v1.12.0).
-  Všechno je v jednotkách em: 1em = 16 px návrhu aplikace. Samostatný výřez má .app (16 px),
-  větší .app--lg (18 px) a .app--xl (20 px); v telefonu se škáluje podle šířky rámu.
-  Ukázková data jen s OTC přípravky (CLAUDE.md).
-*/
+
 .app, .scr { --a-ink: #1c1c1e; --a-2: #484f5a; --a-3: #929fb1; --a-surface: #f4f6f9; --a-line: #ededed; --a-violet: #9747ff; --a-link: #7339cc; }
 .app { font: 500 16px/1.35 "Plus Jakarta Sans", system-ui, sans-serif; color: var(--a-ink); letter-spacing: -0.005em; text-align: left; -webkit-font-smoothing: antialiased; }
 .app--lg { font-size: 18px; } .app--xl { font-size: 20px; } .app--sm { font-size: 14px; }
@@ -14,7 +8,6 @@
 .app .a-h { font-family: "Lufga", "Plus Jakarta Sans", sans-serif; font-weight: 500; letter-spacing: -0.02em; }
 .app .a-2 { color: var(--a-2); } .app .a-3 { color: var(--a-3); }
 
-/* karta: bílá plocha se stínem (výřez stojí samostatně přes fotku nebo na skle) */
 .ui-card { background: #fff; border-radius: 1.375em; padding: 1em; box-shadow: 0 .1em .2em rgb(0 0 0 / .06), 0 1.4em 2.6em -1.6em rgb(46 26 94 / .38); display: grid; gap: .75em; }
 .ui-card--flat { box-shadow: none; }
 .ui-card__head { display: flex; align-items: center; justify-content: space-between; gap: .75em; font-size: .8125em; color: var(--a-2); }
@@ -23,7 +16,6 @@
 .ui-row__title { font-size: 1em; font-weight: 600; line-height: 1.25; }
 .ui-row__meta { font-size: .8125em; color: var(--a-2); line-height: 1.4; }
 
-/* štítky */
 .ui-tag { display: inline-flex; align-items: center; gap: .375em; height: 1.75em; padding: 0 .75em; border-radius: 999px; background: var(--a-surface); font-size: .8125em; font-weight: 500; white-space: nowrap; }
 .ui-tag--info { background: #d6f5fc; }
 .ui-tag--ok { background: #f0fdf4; color: #16803d; } .ui-tag--warn { background: #fffbeb; color: #b45309; }
@@ -31,13 +23,11 @@
 .ui-tag--premium { background: linear-gradient(95deg, #ced8fb, #e9f9ff 51%, #96dfed); }
 .ui-tag svg { width: 1em; height: 1em; }
 
-/* zaškrtávátko dávky */
 .ui-check { width: 2em; height: 2em; border-radius: 50%; background: #fff; border: .09375em solid #d4d4d4; display: grid; place-items: center; flex: none; }
 .ui-check.is-on { background: var(--a-ink); border-color: var(--a-ink); }
 .ui-check.is-on::after { content: ""; width: .95em; height: .95em; background: #fff; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 8.4 3.2 3.2L13 4.8' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 8.4 3.2 3.2L13 4.8' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
 .ui-chev { width: .5em; height: .5em; border-right: .11em solid var(--a-ink); border-top: .11em solid var(--a-ink); transform: rotate(45deg); margin-right: .25em; }
 
-/* řádek dávky v plánu */
 .ui-dose { background: var(--a-surface); border-radius: 1.25em; padding: 1em; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .875em; align-items: start; }
 .ui-dose__name { font-size: 1.0625em; font-weight: 600; line-height: 1.25; padding-top: .3em; }
 .ui-dose__meta { grid-column: 2 / -1; font-size: .8125em; color: var(--a-2); line-height: 1.45; margin-top: -.25em; }
@@ -47,7 +37,6 @@
 .ui-time > b { font: 500 1.375em/1.1 "Lufga", "Plus Jakarta Sans", sans-serif; letter-spacing: -0.02em; }
 .ui-time > span { font-size: .6875em; text-decoration: underline; text-underline-offset: .2em; color: var(--a-ink); }
 
-/* výsledek kontroly se semaforem */
 .ui-result { background: #fff; border-radius: 1.75em; padding: 1.25em; box-shadow: 0 .1em .2em rgb(0 0 0 / .06), 0 1.6em 3em -1.8em rgb(46 26 94 / .42); display: grid; gap: .875em; --st: #f59e0b; --st-bg: #fffbeb; --st-ink: #b45309; }
 .ui-result[data-state="ok"] { --st: #16b364; --st-bg: #f0fdf4; --st-ink: #16803d; }
 .ui-result[data-state="bad"] { --st: #ef4444; --st-bg: #fef2f2; --st-ink: #b91c1c; }
@@ -70,7 +59,6 @@
 .ui-result__rows > div { display: flex; justify-content: space-between; align-items: center; gap: 1em; background: var(--a-surface); border-radius: .875em; padding: .625em .875em; font-size: .875em; }
 .ui-result__rows small { font-size: .875em; color: var(--a-2); }
 
-/* legenda čtyř stavů */
 .ui-states { display: grid; gap: .5em; }
 .app.ui-states { color: #fff; }
 .app.ui-states--light { color: var(--a-ink); } .ui-states--light .ui-state { background: var(--a-surface); }
@@ -78,7 +66,6 @@
 .ui-state b { display: block; font-size: 1em; font-weight: 600; }
 .ui-state span { font-size: .8125em; opacity: .8; line-height: 1.4; }
 
-/* karta DNA: gen × lék */
 .ui-dna { background: #fff; border-radius: 1.75em; padding: 1.25em; box-shadow: 0 .1em .2em rgb(0 0 0 / .06), 0 1.6em 3em -1.8em rgb(46 26 94 / .42); display: grid; gap: .875em; }
 .ui-dna__med { display: flex; align-items: center; gap: .75em; }
 .ui-dna__pill { width: 2.75em; height: 2.75em; border-radius: .875em; background: linear-gradient(140deg, #f0ecff, #d6f5fc); display: grid; place-items: center; flex: none; }
@@ -90,7 +77,6 @@
 .ui-gene b { display: block; font-size: 1.0625em; font-weight: 600; }
 .ui-gene small { font-size: .8125em; color: var(--a-2); }
 
-/* notifikace */
 .ui-notif { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .75em; align-items: center; padding: .75em 1em .75em .75em; border-radius: 1.375em; min-width: 0; }
 .ui-notif__icon { width: 2.5em; height: 2.5em; border-radius: .625em; background: #fff; flex: none; box-shadow: 0 .05em .15em rgb(0 0 0 / .12); }
 .ui-notif__top { display: flex; justify-content: space-between; gap: 1em; font-size: .75em; color: var(--a-2); line-height: 1.3; }
@@ -100,7 +86,6 @@
 .glass--dark .ui-notif__top, .glass--dark .ui-notif__body { color: rgb(255 255 255 / .78); }
 .glass--dark.app { color: #fff; }
 
-/* zpráva pro lékaře: list papíru */
 .ui-report { background: #fff; border-radius: 1.25em; padding: 1.25em; box-shadow: 0 .1em .2em rgb(0 0 0 / .06), 0 1.6em 3em -1.8em rgb(46 26 94 / .42); display: grid; gap: .875em; }
 .ui-report__head { display: flex; justify-content: space-between; align-items: center; gap: 1em; }
 .ui-report__logo { height: 1em; width: auto; }
@@ -113,7 +98,6 @@
 .ui-report td:first-child { font-weight: 600; padding-right: .75em; }
 .ui-report td:last-child, .ui-report th:last-child { text-align: right; white-space: nowrap; }
 
-/* deník: týden */
 .ui-week { background: #fff; border-radius: 1.5em; padding: 1.125em; box-shadow: 0 .1em .2em rgb(0 0 0 / .06), 0 1.6em 3em -1.8em rgb(46 26 94 / .42); display: grid; gap: .875em; }
 .ui-week__days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .375em; }
 .ui-week__day { display: grid; gap: .375em; justify-items: center; font-size: .6875em; color: var(--a-2); }
@@ -121,23 +105,19 @@
 .ui-week__day[data-m="5"] i { --m: #5be3a0; } .ui-week__day[data-m="4"] i { --m: #c3eb7a; } .ui-week__day[data-m="3"] i { --m: #ffdd6b; } .ui-week__day[data-m="2"] i { --m: #ffb27a; } .ui-week__day[data-m="1"] i { --m: #ff9aa4; }
 .ui-week__note { display: flex; gap: .5em; flex-wrap: wrap; }
 
-/* zásoby */
 .ui-stock { display: grid; gap: .5em; }
 .ui-stock__bar { height: .5em; border-radius: 999px; background: #e4e8ee; overflow: hidden; }
 .ui-stock__bar > i { display: block; height: 100%; width: var(--v, 18%); border-radius: inherit; background: #f59e0b; }
 
-/* profily rodiny */
 .ui-profiles { display: flex; gap: .5em; flex-wrap: wrap; }
 .ui-profile { display: inline-flex; align-items: center; gap: .5em; height: 2.75em; padding: 0 1em 0 .375em; border-radius: 999px; background: var(--a-surface); font-weight: 600; font-size: .9375em; }
 .ui-profile img, .ui-profile i { width: 2em; height: 2em; border-radius: 50%; background: #d6f5fc; flex: none; display: block; object-fit: cover; }
 .ui-profile.is-on { background: var(--a-ink); color: #fff; }
 
-/* segmenty */
 .ui-seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--a-surface); border-radius: 1.125em; padding: .25em; font-size: .875em; font-weight: 600; text-align: center; }
 .ui-seg > span { padding: .75em .5em; border-radius: .9em; color: var(--a-2); }
 .ui-seg > .is-on { background: var(--a-ink); color: #fff; }
 
-/* ------------------------------------------------------------------ obrazovka v telefonu */
 .scr { position: absolute; inset: 0; display: flex; flex-direction: column; background: #fff; font-family: "Plus Jakarta Sans", system-ui, sans-serif; color: #1c1c1e; line-height: 1.35; }
 .scr::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 15em; background: radial-gradient(70% 90% at 0% 0%, rgb(151 71 255 / .26), transparent 70%), radial-gradient(70% 90% at 100% 0%, rgb(89 221 237 / .30), transparent 70%), radial-gradient(60% 80% at 50% -10%, rgb(111 167 243 / .30), transparent 72%); pointer-events: none; }
 .scr > * { position: relative; }

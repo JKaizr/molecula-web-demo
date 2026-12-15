@@ -1,15 +1,8 @@
-/*
-  Molecula web · drobné interakce stránek. Stránky fungují i bez skriptu (všechno je vidět pod sebou).
-    [data-tabs]            přepínač panelů (rozcestník na úvodu)
-    [data-billing]         přepínač Ročně / Měsíčně v ceníku
-    [data-sale]            stav prodeje DNA testu (v-prodeji | predprodej | pripravujeme | vyprodano)
-    [data-buybar]          nákupní lišta, která se ukáže po odjetí nákupního boxu
-    [data-cart]            maketa košíku: množství, souhlas s podmínkami
-*/
+
+
 (() => {
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-  // ---- přepínač panelů
   $$('[data-tabs]').forEach(root => {
     const tabs = $$('[role="tab"]', root), panels = $$('[role="tabpanel"]', root);
     if (!tabs.length) return;
@@ -30,7 +23,6 @@
     pick(Math.max(0, tabs.findIndex(t => t.getAttribute('aria-selected') === 'true')));
   });
 
-  // ---- ceník: Ročně / Měsíčně
   $$('[data-billing]').forEach(root => {
     const btns = $$('[data-billing-set]', root);
     const set = v => {
@@ -41,7 +33,6 @@
     set(root.dataset.billing || 'rocne');
   });
 
-  // ---- stav prodeje DNA testu: ?stav=predprodej v adrese nebo přepínač v makete
   const saleRoot = document.querySelector('[data-sale]');
   if (saleRoot) {
     const allowed = ['v-prodeji', 'predprodej', 'pripravujeme', 'vyprodano'];
@@ -54,7 +45,6 @@
     setSale(new URLSearchParams(location.search).get('stav') || saleRoot.dataset.sale || 'v-prodeji');
   }
 
-  // ---- nákupní lišta: ukáže se, když nákupní box odjede z obrazovky, a schová se u patičky
   const bar = document.querySelector('[data-buybar]'), box = document.querySelector('[data-buybox]');
   if (bar && box && 'IntersectionObserver' in window) {
     let boxOut = false, footIn = false;
@@ -64,7 +54,6 @@
     if (foot) new IntersectionObserver(([e]) => { footIn = e.isIntersecting; upd(); }).observe(foot);
   }
 
-  // ---- maketa košíku
   $$('[data-cart]').forEach(root => {
     const unit = Number(root.dataset.unit || 0), ship = Number(root.dataset.ship || 0);
     const qtyEl = root.querySelector('[data-qty]'), fmt = n => n.toLocaleString('cs-CZ').replace(/ /g, ' ') + ' Kč';
@@ -85,7 +74,6 @@
     draw();
   });
 
-  // ---- formuláře bez odeslání (kontakt, pro firmy): po odeslání ukážou potvrzení
   $$('form[data-mock]').forEach(form => {
     form.addEventListener('submit', e => {
       e.preventDefault();
@@ -94,7 +82,7 @@
       if (ok) { form.hidden = true; ok.hidden = false; ok.focus(); }
     });
   });
-  // ---- kolo 3: nájezd bloků při scrollu ([data-rise]); bez skriptu a při omezení pohybu je vše vidět hned
+
   const rise = $$('[data-rise]');
   if (rise.length) {
     if (!('IntersectionObserver' in window)) rise.forEach(el => el.classList.add('is-in'));

@@ -1,11 +1,5 @@
-/*
-  Molecula web · stránky Důvěra a data (tr-), O nás (ab-), Kontakt (ct-) a 404 (nf-).
-  Sdílené díly jsou v css/molecula.css a css/app-ui.css; tady jen kompozice těchto čtyř stránek.
-  Pravý sloupec každého splitu začíná na lince sloupce 7, oba sloupce jsou zarovnané nahoru.
-*/
 
-/* ------------------------------------------------------------------ společné */
-/* hlavička sekce: nadpis vlevo, odstavec na lince sloupce 7 */
+
 .tr-head { display: grid; gap: var(--s-4) var(--gutter); grid-template-columns: minmax(0, 1fr); align-items: start; }
 .tr-head > p { font-size: var(--t-lead); line-height: 1.5; max-width: 44ch; }
 @media (min-width: 1024px) {
@@ -14,9 +8,6 @@
   .tr-head > p { grid-column: 7 / span 6; padding-top: 6px; }
 }
 
-/* ================================================================== DŮVĚRA A DATA */
-
-/* hero: fotka z ordinace, na Petrově straně výsledek kontroly, na straně lékařky rozhodnutí */
 .tr-hv { position: relative; height: 100%; min-height: 0; }
 .tr-hv__photo { position: absolute; inset: 0 0 0 14%; border-radius: var(--r-2xl); }
 .tr-hv__chip { color: var(--p-ink); font-weight: 600; }
@@ -32,7 +23,7 @@
   .tr-hv__app > .app { font-size: 14px; }
 }
 @media (max-width: 639px) {
-  /* telefon: hero končí na první obrazovce, obraz je nízký a výřez jen se stavem a dvojicí */
+
   .hero-split > .hero-visual.tr-hv { min-height: 270px; }
   .tr-hv__photo { --pos: 64% 6% !important; }
   .tr-hv__chip--dr { right: auto; left: 10px; top: 10px; }
@@ -41,7 +32,6 @@
   .tr-hv__app > .app { font-size: 13px; padding: .9em 1em 1em; gap: .5em; border-radius: 1.5em; }
 }
 
-/* odkud jsou data: tmavý pás, vlevo zdroje jako řádky, vpravo čtyři stavy, dole věta přes celou šířku */
 .tr-src { flex: 1 1 auto; display: grid; gap: var(--s-7) var(--gutter); grid-template-columns: minmax(0, 1fr); align-items: start; align-content: space-between; }
 .tr-src__copy { display: grid; gap: var(--s-6); min-width: 0; }
 .tr-src__list { display: grid; margin: 0; }
@@ -68,12 +58,10 @@
 }
 @media (max-width: 639px) { .tr-src__states .app { font-size: 16px; } }
 
-/* kdo stojí za obsahem: čtyři portréty, sudé o kus níž */
 .tr-ppl { flex: 1 1 auto; display: grid; gap: var(--s-6); align-content: start; }
 @media (min-width: 1024px) { .tr-people > li:nth-child(even) { margin-top: 28px; } }
 @media (max-width: 1023px) { .tr-people { gap: 20px var(--gutter); } .tr-people .person b { font-size: 16px; } .tr-people .person span { font-size: 14px; } }
 
-/* vaše data: vlevo tři otázky jako řádky, vpravo levandulová plocha s tím, co člověk zadal */
 .tr-data { flex: 1 1 auto; display: grid; gap: var(--s-6) var(--gutter); grid-template-columns: minmax(0, 1fr); align-items: start; }
 .tr-data__copy { display: grid; gap: var(--s-5); justify-items: start; align-content: start; min-width: 0; }
 .tr-data__lead { font-size: var(--t-lead); line-height: 1.5; max-width: 40ch; }
@@ -95,7 +83,6 @@
 @media (min-width: 1280px) { .tr-data__card { font-size: 20px; width: min(460px, 100%); } }
 @media (max-width: 639px) { .tr-data__vis { padding: 64px 12px 16px; min-height: 0; } .tr-data__card { font-size: 15px; } }
 
-/* zdravotnický prostředek: fialový pás, dva sloupce s linkou mezi aplikací a lékařem */
 .tr-reg { flex: 1 1 auto; display: flex; flex-direction: column; gap: var(--s-7); }
 .tr-reg > h2 { max-width: 15em; }
 .tr-reg__cols { display: grid; gap: var(--s-6) var(--gutter); grid-template-columns: minmax(0, 1fr); }
@@ -114,10 +101,6 @@
   .tr-reg__cols { margin-top: var(--s-5); }
 }
 
-/* ================================================================== O NÁS */
-
-/* hero: velká věta a Petr s lékárničkou */
-/* velká věta: stupeň --ly-h1-xl z kitu (80 / 44) */
 .hero h1.ab-h1 { font-size: var(--ly-h1-xl); line-height: 1; letter-spacing: -0.035em; }
 .ab-hv { position: relative; height: 100%; min-height: 0; }
 .ab-hv__photo { position: absolute; inset: 0 13% 0 0; border-radius: var(--r-2xl); }
@@ -137,7 +120,6 @@
   .ab-hv__card > .ui-row ~ .ui-row { display: none; }
 }
 
-/* příběh: text vlevo, fotka na lince sloupce 7 */
 .ab-story { flex: 1 1 auto; display: grid; gap: var(--s-6) var(--gutter); grid-template-columns: minmax(0, 1fr); align-items: start; }
 .ab-story__vis { position: relative; min-height: 400px; }
 .ab-story__photo { position: absolute; inset: 0; border-radius: var(--r-2xl); }
@@ -153,7 +135,6 @@
 }
 @media (max-width: 639px) { .ab-story__vis { min-height: 380px; } .ab-story__ui { left: 10px; bottom: 10px; width: min(290px, calc(100% - 20px)); } .ab-story__ui .app { font-size: 14px; } }
 
-/* velká věta */
 .ab-say { flex: 1 1 auto; display: grid; gap: var(--s-7); align-content: space-between; }
 .ab-say .mo-wh__text { font-size: clamp(34px, 4.2vw + 16px, 80px); line-height: 1.04; letter-spacing: -0.035em; max-width: 16em; }
 .ab-say__facts { display: grid; gap: var(--s-5) var(--gutter); grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -162,7 +143,6 @@
 .ab-say__facts span { font-size: 16px; line-height: 1.5; max-width: 32ch; }
 @media (max-width: 899px) { .ab-say__facts { grid-template-columns: minmax(0, 1fr); } .ab-say__facts b { font-size: 20px; } }
 
-/* lidé: tmavý pás, čtyři vysoké portréty se jménem přes fotku */
 .ab-ppl { flex: 1 1 auto; display: grid; gap: var(--s-6); align-content: start; }
 .ab-faces { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
 .ab-face { position: relative; overflow: hidden; border-radius: var(--r-xl); background: #000; aspect-ratio: 5 / 8; isolation: isolate; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08); }
@@ -176,7 +156,6 @@
 @media (max-width: 1023px) { .ab-faces { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ab-face { aspect-ratio: 3 / 4; } }
 @media (max-width: 639px) { .ab-face { aspect-ratio: 5 / 8; } .ab-face::after { inset: 55% 0 0 0; } .ab-face__cap { left: 12px; right: 12px; bottom: 12px; } .ab-face__cap b { font-size: 15px; } .ab-face__cap span { font-size: 13px; } }
 
-/* tým a firma: levandulový pás */
 .ab-co { flex: 1 1 auto; display: grid; gap: var(--s-7) var(--gutter); grid-template-columns: minmax(0, 1fr); align-items: start; align-content: start; }
 .ab-co__team { display: grid; gap: var(--s-6); min-width: 0; }
 .ab-team { display: grid; }
@@ -202,13 +181,9 @@
 }
 @media (max-width: 639px) { .ab-team b, .ab-co__dl dd { font-size: 17px; } .ab-co__dl > div { grid-template-columns: 4.4em minmax(0, 1fr); gap: 4px 14px; } }
 
-/* ================================================================== KONTAKT a 404
-   Jedna obrazovka, která smí povyrůst (formulář na nízkém okně), proto výška podle obsahu. */
 main > .hero:is(.ct-hero, .nf-hero) { height: auto; min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr; }
 main > .hero:is(.ct-hero, .nf-hero) > .wrap { height: auto; }
 
-/* kontakt: velký nadpis a údaje vlevo, formulář vpravo na levandulové desce */
-/* velký nadpis na jeden řádek sloupce (Kontakt) a na dva (404): velikost podle šířky sloupce */
 .hero h1:is(.ct-h1, .nf-h1) { font-size: clamp(40px, 14vw - 4px, 96px); line-height: .96; letter-spacing: -0.045em; }
 @media (min-width: 1024px) { .hero h1:is(.ct-h1, .nf-h1) { font-size: clamp(60px, 7.9vw - 16px, 96px); } }
 .ct-mail { font: 500 clamp(26px, 1.4vw + 20px, 40px)/1.15 var(--font-display); letter-spacing: -0.02em; color: var(--violet); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px; text-decoration-color: color-mix(in oklab, var(--violet) 40%, transparent); }
@@ -234,7 +209,7 @@ main > .hero:is(.ct-hero, .nf-hero) > .wrap { height: auto; }
 .ct-done .ui-sem { font-size: 26px; margin: 4px; }
 .ct-done > p:not(.ct-form__h) { font-size: var(--t-lead); line-height: 1.5; }
 @media (min-width: 1024px) {
-  /* deska s formulářem sahá na výšku obrazovky, pole zprávy bere zbytek; údaje o firmě stojí dole na její lince */
+
   .ct-foot { margin-top: auto; }
   .hero-split > .hero-visual.ct-board { align-self: stretch; display: flex; flex-direction: column; }
   .ct-form { flex: 1 1 auto; grid-template-rows: auto auto minmax(170px, 1fr) auto; }
@@ -250,7 +225,6 @@ main > .hero:is(.ct-hero, .nf-hero) > .wrap { height: auto; }
   .ct-form__foot > .btn { width: 100%; }
 }
 
-/* 404: velká číslice na levandulové ploše a rozcestník ve stylu aplikace */
 .nf-hero .hero-copy > .chip { align-self: flex-start; justify-self: start; }
 .nf-vis { position: relative; height: 100%; min-height: 0; }
 .nf-scene { position: absolute; inset: 0; border-radius: var(--r-2xl); }
@@ -266,7 +240,7 @@ main > .hero:is(.ct-hero, .nf-hero) > .wrap { height: auto; }
   .nf-card { bottom: 12px; width: calc(100% - 24px); font-size: 15px; }
 }
 @media (max-width: 639px) {
-  /* telefon: bez číslice, rozcestník v toku, ať se celá stránka vejde na jednu obrazovku */
+
   .hero-split > .hero-visual.nf-vis { min-height: 0; padding: 10px; }
   .nf-num { display: none; }
   .nf-card { position: relative; left: auto; bottom: auto; translate: none; width: auto; }

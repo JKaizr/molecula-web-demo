@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#ffffff">
-<!-- <link rel="canonical" href="https://www.molecula.cz/"> -->
+
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
 <link rel="preload" href="fonts/Lufga-Medium.ttf" as="font" type="font/ttf" crossorigin>
@@ -37,13 +37,13 @@
 <link rel="stylesheet" href="css/v6.css?v=v8.12-202612120935">
 <link rel="stylesheet" href="css/icons.css?v=v8.12-202612120935">
 <link rel="stylesheet" href="css/v7.css?v=v8.12-202612120935">
-<link rel="stylesheet" href="css/navrh-ui.css?v=v8.12-202612120935"><!-- kolo 8.9: UI na fotkách a prvky aplikace -->
+<link rel="stylesheet" href="css/navrh-ui.css?v=v8.12-202612120935">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('x-js')</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 </head>
 <body data-page="index">
-<!-- @nav -->
+
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Přejít na obsah</a>
@@ -63,10 +63,9 @@
     </button>
   </div>
 </header>
-<!-- /@nav -->
+
 <main id="top">
 
-  <!-- 1 · hero (kolo 6, podle macromo.com): fotka přes celou kartu, hodnocení nad nadpisem, jedna akce -->
   <section class="h6" aria-labelledby="hero-h">
     <div class="h6__frame">
       <img class="h6__bg" src="img/petr-doma.webp?v=v8.12-202612120935" alt="" width="1024" height="1024" fetchpriority="high">
@@ -87,7 +86,6 @@
     </div>
   </section>
 
-  <!-- 2 · média: pruh log hned pod hero (jako „Zmíněno v“ na macromo.com). Jen redakční články, žádné placené. -->
   <section class="press6" aria-label="Psali o nás">
     <div class="wrap"><div class="press6__row">
       <span class="press6__label">Psali o nás</span>
@@ -102,7 +100,6 @@
     </div></div>
   </section>
 
-  <!-- 3 · jak to funguje: čtyři karty, fotka nebo telefon -->
   <section class="m-sec" id="jak" aria-labelledby="jak-h">
     <div class="wrap">
       <div class="m-head" data-rise>
@@ -146,7 +143,6 @@
     </div>
   </section>
 
-  <!-- 3b · recenze z obchodů: pás karet. Texty doslova (pravopis beze změny), jména zkrácená. Stav 10. 12. 2026, výběr k posouzení právníkem. -->
   <section class="m-sec rev6" id="recenze" aria-labelledby="rev-h">
     <div class="wrap">
       <div class="m-head" data-rise>
@@ -205,7 +201,6 @@
     </div>
   </section>
 
-  <!-- 4 · nabídka: aplikace, Premium, DNA test -->
   <section class="m-sec m-sec--tint" id="nabidka" aria-labelledby="nabidka-h">
     <div class="wrap">
       <div class="m-head" data-rise>
@@ -256,7 +251,6 @@
     </div>
   </section>
 
-  <!-- 5 · rozcestník podle situace: čtyři fotky -->
   <section class="m-sec" id="situace" aria-labelledby="situace-h">
     <div class="wrap">
       <div class="m-head" data-rise><h2 id="situace-h">Každý přichází s něčím jiným</h2></div>
@@ -285,7 +279,6 @@
     </div>
   </section>
 
-  <!-- 6 · kde data chybí: jeden panel s telefonem -->
   <section class="m-sec" id="seda" aria-labelledby="seda-h">
     <div class="wrap">
       <div class="m-panel" data-rise>
@@ -301,7 +294,6 @@
     </div>
   </section>
 
-  <!-- 7 · lidé -->
   <section class="m-sec" id="lide" aria-labelledby="lide-h">
     <div class="wrap">
       <div class="m-head" data-rise>
@@ -318,7 +310,6 @@
     </div>
   </section>
 
-  <!-- 7b · v médiích: náhledy článků s odkazem (jako „Macromo v médiích“). Titulky doslova, nejnovější první. -->
   <section class="m-sec media6" id="media" aria-labelledby="media-h">
     <div class="wrap">
       <div class="m-head" data-rise>
@@ -373,7 +364,6 @@
     </ul>
   </section>
 
-  <!-- 8 · časté otázky -->
   <section class="m-sec m-sec--tint" id="otazky" aria-labelledby="otazky-h">
     <div class="wrap">
       <div class="m-head" data-rise><h2 id="otazky-h">Časté otázky</h2></div>
@@ -392,7 +382,7 @@
 
 </main>
 <script>
-/* posuvné řady (recenze, média): šipky posouvají o jednu kartu, na krajích se vypnou */
+
 document.querySelectorAll('.scroll6__nav').forEach(function(nav){
   var bs=nav.querySelectorAll('.scroll6__btn'); var t=document.getElementById(bs[0].getAttribute('aria-controls')); if(!t)return;
   bs.forEach(function(b){b.addEventListener('click',function(){var c=t.querySelector('li');var step=c?c.getBoundingClientRect().width+24:340;t.scrollBy({left:step*+b.dataset.dir,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});});
@@ -400,7 +390,7 @@ document.querySelectorAll('.scroll6__nav').forEach(function(nav){
   t.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
 });
 </script>
-<!-- @footer -->
+
 <footer class="foot7" aria-labelledby="close-h">
   <section class="cta7" id="stahnout" aria-labelledby="close-h">
     <div class="cta7__card">
@@ -414,7 +404,7 @@ document.querySelectorAll('.scroll6__nav').forEach(function(nav){
           </div>
           <div class="cta7__qr"><img src="img/qr-molecula.svg?v=v8.12-202612120935" alt="QR kód ke stažení aplikace Molecula" width="120" height="120" loading="lazy"><span>Naskenujte telefonem</span></div>
         </div>
-        <!-- hodnocení ze storů ke dni 10. 12. 2026; při změně přepsat ručně -->
+
         <ul class="rate6" aria-label="Hodnocení v obchodech s aplikacemi">
           <li><a href="https://apps.apple.com/cz/app/molecula-kontrola-interakc%C3%AD/id6508168997" target="_blank" rel="noopener"><b>5,0</b><span class="h6__stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><small>App Store · 22 hodnocení</small><span class="sr-only"> (otevře se v novém panelu)</span></a></li>
           <li><a href="https://play.google.com/store/apps/details?id=cz.molecula.app&amp;hl=cs" target="_blank" rel="noopener"><b>4,2</b><span class="h6__stars" aria-hidden="true" style="--fill:84%"><i></i><i></i><i></i><i></i><i></i></span><small>Google Play · 208 recenzí</small><span class="sr-only"> (otevře se v novém panelu)</span></a></li>
@@ -461,7 +451,7 @@ document.querySelectorAll('.scroll6__nav').forEach(function(nav){
   </div>
 </footer>
 <nav class="actionbar" aria-label="Hlavní akce"><a class="btn btn--primary" href="#stahnout">Stáhnout aplikaci</a></nav>
-<!-- /@footer -->
+
 <script type="module" src="assets/system.js?v=v8.12-202612120935"></script>
 <script type="module" src="assets/motion/motion.js?v=v8.12-202612120935"></script>
 <script type="module" src="assets/layout/layout.js?v=v8.12-202612120935"></script>

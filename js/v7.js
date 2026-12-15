@@ -1,17 +1,9 @@
-/*
-  Molecula web · kolo 7: drobné interakce společné pro celý web.
-  - plynulé rozbalování otázek (.x-qa details), s ohledem na omezený pohyb
-  - kopírování do schránky ([data-copy]) s potvrzením
-  - rychlé kotvy FAQ: zvýraznění kategorie, ve které právě jste
-  - obsah právních dokumentů: na telefonu sbalený
-  - blog: filtr podle témat a „Zobrazit další články“, prázdný stav (i pro neznámé ?tema=)
-  - kolo 8: stažení aplikace podle platformy, souhlas s cookies, newsletter, prázdný košík
-*/
+
+
 (function () {
   'use strict';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- otázky: plynulé rozbalení a sbalení ---------- */
   document.querySelectorAll('.x-qa details').forEach(function (d) {
     var sum = d.querySelector('summary');
     if (!sum) return;
@@ -42,7 +34,6 @@
     });
   });
 
-  /* ---------- kopírování do schránky ---------- */
   var toast = document.querySelector('.m-toast');
   function ensureToast() {
     if (toast) return toast;
@@ -64,7 +55,7 @@
   var tm;
   function showToast(msg) {
     var t = ensureToast();
-    // v otevřeném okně (dialog v horní vrstvě) musí být toast uvnitř okna, jinak leží pod závojem
+
     var host = document.querySelector('dialog[open]') || document.body;
     if (t.parentNode !== host) host.appendChild(t);
     t.textContent = msg; t.hidden = false; clearTimeout(tm); tm = setTimeout(function () { t.hidden = true; }, 2600);
@@ -91,7 +82,6 @@
     });
   });
 
-  /* ---------- FAQ: rychlé kotvy ---------- */
   var chips = Array.prototype.slice.call(document.querySelectorAll('.faq7__nav a[href^="#"]'));
   if (chips.length) {
     var heads = chips.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
@@ -102,7 +92,7 @@
       if (clicked != null) return;
       var line = window.innerHeight * 0.4, idx = 0;
       heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top < line) idx = i; });
-      // u konce stránky poslední kategorie nedojede k čáře: vezmi tu, na kterou jste klikli, nebo poslední viditelnou
+
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) { heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top < window.innerHeight * 0.85) idx = Math.max(idx, clicked != null ? Math.min(i, clicked) : i); }); }
       var a = chips[idx];
       if (a === current) return;
@@ -116,7 +106,6 @@
     spy();
   }
 
-  /* ---------- právní dokumenty: obsah na telefonu sbalený ---------- */
   var mqDoc = window.matchMedia('(max-width: 1023px)');
   document.querySelectorAll('.tx-fold').forEach(function (f) {
     var sync = function () { f.open = !mqDoc.matches; };
@@ -125,7 +114,6 @@
     f.querySelectorAll('a[href^="#"]').forEach(function (a) { a.addEventListener('click', function () { if (mqDoc.matches) f.open = false; }); });
   });
 
-  /* ---------- blog: témata a další články ---------- */
   var list = document.querySelector('[data-blog-list]');
   if (list) {
     var items = Array.prototype.slice.call(list.querySelectorAll('[data-topic]'));
@@ -166,7 +154,7 @@
     var start = q && document.querySelector('[data-filter="' + q + '"]');
     if (start) {
       start.click();
-      // kolo 8.1: na telefonu je řada témat posuvná; vybrané téma z adresy posuneme do zorného pole
+
       var row = start.parentElement;
       while (row && row !== document.body && row.scrollWidth <= row.clientWidth) row = row.parentElement;
       if (row && row !== document.body) {
@@ -178,9 +166,6 @@
     else render();
   }
 
-  /* ---------- kolo 8: stažení aplikace podle platformy ----------
-     iPhone/iPad → App Store, Android → Google Play. Jinde (hlavně počítač) zůstává odkaz na #stahnout,
-     tedy na patičku s QR kódem. Odkaz se přepíše hned po načtení, takže funguje i podržení a kopírování. */
   var STORE = {
     ios: 'https://apps.apple.com/cz/app/molecula-kontrola-interakc%C3%AD/id6508168997',
     android: 'https://play.google.com/store/apps/details?id=cz.molecula.app'
@@ -196,9 +181,6 @@
     });
   }
 
-  /* ---------- kolo 8: souhlas s cookies ----------
-     Lišta při první návštěvě, „Jen nezbytné“ stejně snadné jako „Přijmout vše“. Volba se drží v localStorage
-     (na ostrém webu cookie s verzí a datem). Kdekoli na webu otevře nastavení [data-cc-open]. */
   var CC_KEY = 'molecula-cookies', CC_VER = 1;
   var ccRead = function () { try { var v = JSON.parse(localStorage.getItem(CC_KEY)); return v && v.v === CC_VER ? v : null; } catch (e) { return null; } };
   var ccSave = function (a, m) {
@@ -267,9 +249,6 @@
     });
   }
 
-  /* ---------- kolo 8: newsletter (maketa: nic se neodesílá) ----------
-     Stavy: chyba e-mailu, odesílání, hotovo (dvojí potvrzení e-mailem). Na ostrém webu napojit na Ecomail
-     a uložit souhlas NEWSLETTER s verzí textu. */
   document.querySelectorAll('form[data-nl]').forEach(function (form) {
     var input = form.querySelector('input[type="email"]');
     var err = form.querySelector('[data-nl-err]');
@@ -298,7 +277,6 @@
     });
   });
 
-  /* ---------- kolo 8: prázdný košík ---------- */
   var cart = document.querySelector('[data-cart]');
   if (cart) {
     var ckForm = cart.querySelector('form'), ckEmpty = cart.querySelector('[data-cart-empty]');
@@ -312,9 +290,6 @@
     if (/[?&]stav=prazdny/.test(location.search)) { ckForm.hidden = true; ckEmpty.hidden = false; }
   }
 
-  /* ---------- kolo 8.1: chybové hlášky u polí (košík, kontakt) ----------
-     Stejné chování jako form.form z kitu na Pro firmy: kontrola až po odeslání, hláška pod polem (data-error),
-     aria-invalid, souhrn ve [data-form-status] a fokus na první chybné pole. Opravené pole se vyčistí při psaní. */
   document.querySelectorAll('form[data-validate]').forEach(function (form) {
     form.noValidate = true;
     var status = form.querySelector('[data-form-status]');
@@ -346,7 +321,7 @@
         if (el.getAttribute('aria-invalid') === 'true' && check(el) && status && !form.querySelector('[aria-invalid="true"]')) status.textContent = '';
       });
     });
-    // zachytávání: běží dřív než obsluha makety v site.js, ta při chybě vůbec nedostane slovo
+
     form.addEventListener('submit', function (e) {
       var bad = fields.filter(function (el) { return !check(el); });
       if (!bad.length) { if (status) status.textContent = ''; return; }
@@ -356,10 +331,6 @@
     }, true);
   });
 
-  /* ---------- kolo 8.1: spodní lišta podle hero a výzvy ke stažení ----------
-     Kit (assets/system.js) hledá hero jako .hero / .section--hero, které web v8 nemá, takže lištu ukáže hned
-     a nechá ji i nad výzvou s tlačítky obchodů. Tady ji schováme (html.bar-off), dokud hlavní tlačítko hero
-     (nebo celé hero) neodjede nahoru, a kdykoli je na obrazovce výzva ke stažení s vlastními obchody. */
   var bar = document.querySelector('body > nav.actionbar');
   if (bar && 'IntersectionObserver' in window) {
     var hero = document.querySelector('main > :is(.h6, .x-hero, .x-phero)');
@@ -386,12 +357,10 @@
     sync();
   }
 
-  /* ---------- kolo 8.3: hlavička po odscrollování (html.is-scrolled) ---------- */
   var onScroll = function () { document.documentElement.classList.toggle('is-scrolled', window.scrollY > 8); };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* ---------- kolo 8.3: tečky u posuvných řad (na telefonu, CSS je jinde skryje) ---------- */
   document.querySelectorAll('.scroll6, .gn7-mock').forEach(function (track) {
     var cards = Array.prototype.slice.call(track.children);
     if (cards.length < 2) return;
@@ -419,10 +388,6 @@
     sync();
   });
 
-  /* ---------- kolo 8.4: čekací listina DNA testu (genetika.html) ----------
-     Maketa bez odesílání. Stavy: prázdný / špatný e-mail, chybí souhlas, „Zapisujeme…“, hotovo (otázka a sdílení),
-     e-mail už na seznamu (obsahuje „na-seznamu@“), chyba serveru (obsahuje „chyba@“).
-     Ukázky: ?zdroj=cc (štítek z článku), ?stav=zapsano (návrat po zápisu), ?stav=okno (otevřené okno). */
   (function () {
     var forms = document.querySelectorAll('form[data-wl]');
     if (!forms.length) return;
@@ -432,7 +397,7 @@
     if (src && params.get('zdroj') === 'cc') src.textContent = 'Z článku na CzechCrunch';
     var dlg = document.getElementById('zapis-dlg');
     var stored = null;
-    try { if (params.get('stav') === 'novy') localStorage.removeItem(KEY); stored = localStorage.getItem(KEY); } catch (e) {}   // ?stav=novy smaže zápis (ukázka výchozího stavu)
+    try { if (params.get('stav') === 'novy') localStorage.removeItem(KEY); stored = localStorage.getItem(KEY); } catch (e) {}
 
     function doneOf(form) { return form.parentElement.querySelector('[data-wl-done]'); }
     function showDone(form, mail, focus) {
@@ -469,16 +434,15 @@
           stored = v;
           document.documentElement.classList.add('wl-done');
           showDone(form, v, true);
-          // ostatní formuláře na stránce (hero, karta) ukážou totéž, ať se nezapisuje dvakrát
+
           forms.forEach(function (f) { if (f !== form && !f.closest('dialog')) showDone(f, v, false); });
         }, 900);
       });
     });
-    // po návratu na stránku: už zapsáno
+
     if (stored || params.get('stav') === 'zapsano') document.documentElement.classList.add('wl-done');
     if (stored || params.get('stav') === 'zapsano') forms.forEach(function (f) { if (!f.closest('dialog')) showDone(f, stored || 'jana.novakova@email.cz', false); });
 
-    // otázka po zápisu (nepovinná, víc voleb) a sdílení
     document.querySelectorAll('.wl7-q').forEach(function (q) {
       var thanks = q.querySelector('[data-wl-thanks]');
       q.querySelectorAll('.wl7-q__chips button').forEach(function (b) {
@@ -493,7 +457,6 @@
       });
     });
 
-    // okno: „Zapsat se“ v hlavičce a ve spodní liště
     if (dlg && dlg.showModal) {
       var open = function () {
         var f = dlg.querySelector('form[data-wl]');
@@ -512,10 +475,6 @@
     }
   })();
 
-  /* ---------- kolo 8.7: plynulé posunutí ke kotvám ----------
-     Odkaz na #kotvu na téže stránce dojede s křivkou easeInOutCubic (400–900 ms podle vzdálenosti) a zastaví
-     se pod hlavičkou (scroll-margin-top cíle). Při omezeném pohybu skočí hned. Adresa dostane #kotvu, fokus jde
-     na cíl (čtečky a klávesnice pokračují odtud). Odkazy, které stránka obsluhuje sama (okno, cookies), se netýká. */
   (function () {
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     var anim = null;
@@ -553,7 +512,7 @@
       e.preventDefault();
       go(el, url.hash);
     });
-    // uživatel začne sám scrollovat → animaci zastavit
+
     ['wheel', 'touchstart', 'keydown'].forEach(function (t) { window.addEventListener(t, function () { if (anim) { cancelAnimationFrame(anim); anim = null; } }, { passive: true }); });
   })();
 })();

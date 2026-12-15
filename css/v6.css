@@ -1,29 +1,17 @@
-/*
-  Molecula web · kolo 6: hero podle macromo.com, média a hodnocení ze storů.
-  Zapíná se atributem data-v6 na <html>; načítá se po css/v5.css. Zatím jen index.html.
-  Podklad: docs/kolo6-media-a-hodnoceni.md
 
-  - hero je zaoblená karta přes celou šířku okna (odsazení jako u Macromo), fotka je pozadí karty,
-    text vlevo na bílém přechodu; nad nadpisem hodnocení z obchodů, pod tlačítkem jeden řádek zdrojů;
-  - pod hero pruh „Psali o nás“ s názvy médií (jen redakční články; placené CC Native a tiskové zprávy ne).
-    Názvy jsou zatím vysázené písmem webu, skutečná loga se doplní z tiskových podkladů médií;
-  - sekce „Co o Molecule napsala média“: vodorovná řada karet (dlaždice 325 × 203, titulek doslova, médium a datum);
-  - hodnocení u tlačítek obchodů v závěrečné výzvě.
-*/
 
-/* ------------------------------------------------------------------ hero */
 html[data-v6] main > .h6 { padding: calc(var(--nav, 72px) + 8px) clamp(8px, 1.1vw, 16px) 0; }
 .h6__frame {
   position: relative; isolation: isolate; overflow: hidden;
   border-radius: clamp(24px, 2.2vw, 32px);
   min-height: clamp(560px, calc(100svh - var(--nav, 72px) - 24px), 860px);
   display: grid; align-items: center;
-  background: #f3f1ee; /* teplá světlá šedá podle stěny na fotce, aby přechod nebyl vidět */
+  background: #f3f1ee;
 }
 .h6__bg {
   position: absolute; top: 0; right: 0; z-index: -1; width: min(66%, 980px); height: 100%;
   object-fit: cover; object-position: 50% 55%;
-  transform: scaleX(var(--flip, -1)); /* úvod: Petr zrcadlově doprava, k textu se dívá přes stůl */
+  transform: scaleX(var(--flip, -1));
   -webkit-mask: linear-gradient(90deg, #000 58%, rgb(0 0 0 / .55) 82%, transparent 100%);
   mask: linear-gradient(90deg, #000 58%, rgb(0 0 0 / .55) 82%, transparent 100%);
 }
@@ -36,28 +24,26 @@ html[data-v6] main > .h6 { padding: calc(var(--nav, 72px) + 8px) clamp(8px, 1.1v
 .h6__act { display: flex; gap: 12px; margin-top: 6px; }
 .h6__src { margin: 2px 0 0; font: 500 13px/1.4 var(--font-text); color: #5d6470; }
 
-/* hodnocení nad nadpisem (Macromo: hvězdy + počet recenzí) */
 .h6__rating { display: inline-flex; align-items: center; gap: 12px; min-height: 32px; font: 500 15px/1.3 var(--font-text); color: var(--ink, #1c1c1e); text-decoration: none; }
 .h6__rating b { font-weight: 650; }
 .h6__rating:hover > span:last-child { text-decoration: underline; text-underline-offset: 3px; }
 .h6__stars { --fill: 100%; position: relative; display: inline-flex; gap: 2px; }
 .h6__stars > i { width: 15px; height: 15px; background: #f5a623; -webkit-mask: var(--star) center / contain no-repeat; mask: var(--star) center / contain no-repeat; }
 .h6__stars { --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.5l2.6 5.5 6 .8-4.4 4.2 1.1 6L10 15.1 4.7 18l1.1-6L1.4 7.8l6-.8z'/%3E%3C/svg%3E"); }
-/* částečné vyplnění pro průměr (4,2 → 84 %) */
+
 .h6__stars[style*="--fill"] > i { background: linear-gradient(90deg, #f5a623 0 100%); }
 .h6__stars[style*="--fill"] { -webkit-mask: linear-gradient(90deg, #000 var(--fill), rgb(0 0 0 / .25) var(--fill)); mask: linear-gradient(90deg, #000 var(--fill), rgb(0 0 0 / .25) var(--fill)); }
 
-/* varianty hero pro další stránky */
 .h6__copy .x-more { align-self: center; }
 .h6__act { align-items: center; flex-wrap: wrap; gap: 12px 24px; }
-/* fotka bez zrcadlení, vpravo (Důvěra, Premium) */
+
 :is(.h6--duvera, .h6--premium) .h6__bg { --flip: 1; -webkit-mask: linear-gradient(270deg, #000 58%, rgb(0 0 0 / .55) 82%, transparent 100%); mask: linear-gradient(270deg, #000 58%, rgb(0 0 0 / .55) 82%, transparent 100%); }
 .h6--duvera .h6__bg { object-position: 62% 45%; -webkit-mask: linear-gradient(270deg, #000 42%, rgb(0 0 0 / .35) 70%, transparent 88%); mask: linear-gradient(270deg, #000 42%, rgb(0 0 0 / .35) 70%, transparent 88%); }
 .h6--premium .h6__bg { object-position: 62% 50%; }
-/* text vpravo, fotka vlevo (Aplikace) */
+
 .h6--right .h6__bg { --flip: 1; right: auto; left: 0; object-position: 30% 55%; }
 .h6--right .h6__copy { margin-left: auto; margin-right: clamp(32px, 6vw, 104px); }
-/* tmavá varianta (Premium): večerní fotka, bílý text, bílé tlačítko */
+
 .h6--dark .h6__frame { background: #141416; color: #fff; }
 .h6--dark .h6__copy h1 { color: #fff; }
 .h6--dark .h6__copy h1 .tone { color: #cdb4ff; }
@@ -67,17 +53,14 @@ html[data-v6] main > .h6 { padding: calc(var(--nav, 72px) + 8px) clamp(8px, 1.1v
 .h6--dark .x-more { color: #fff; }
 .h6--dark .x-more::after { filter: invert(1); }
 
-/* delší nadpisy na podstránkách: menší písmo a širší sloupec, ať se nelámou do pěti řádků */
 :is(.h6--aplikace, .h6--premium, .h6--duvera) .h6__copy { width: min(620px, 50%); }
 :is(.h6--aplikace, .h6--premium, .h6--duvera) .h6__copy h1 { font-size: clamp(40px, 2.4vw + 18px, 62px); }
 
-/* DNA test: produktové hero (nákupní box) ve stejné zaoblené kartě */
 html[data-v6] main > .x-phero { padding: calc(var(--nav, 72px) + 8px) clamp(8px, 1.1vw, 16px) 0; }
 html[data-v6] main > .x-phero::before { display: none; }
 html[data-v6] main > .x-phero > .wrap { max-width: none; width: auto; margin: 0; box-sizing: border-box; background: #f3f1ee; border-radius: clamp(24px, 2.2vw, 32px); padding: clamp(48px, 5vw, 88px) clamp(24px, 6vw, 104px); }
 html[data-v6] main > .x-phero + * { padding-top: clamp(56px, 6vw, 96px); }
 
-/* klidné hero bez fotky (textové stránky): stejná zaoblená karta, text na střed */
 html[data-v6] main > .x-hero.m-hero--plain { padding: calc(var(--nav, 72px) + 8px) clamp(8px, 1.1vw, 16px) 0; overflow: visible; }
 html[data-v6] main > .x-hero.m-hero--plain::before { display: none; }
 html[data-v6] main > .x-hero.m-hero--plain > .wrap {
@@ -89,7 +72,6 @@ html[data-v6] main > .x-hero.m-hero--plain .x-hero__copy h1 { font-size: clamp(4
 html[data-v6] main > .x-hero.m-hero--plain .x-hero__copy .m-sub { color: #3d4350; }
 html[data-v6] main > .x-hero.m-hero--plain + * { padding-top: clamp(56px, 6vw, 96px); }
 
-/* ------------------------------------------------------------------ pruh médií pod hero */
 html[data-v6] main > .press6 { padding: clamp(28px, 3vw, 48px) 0; }
 .press6__row { display: flex; align-items: center; justify-content: center; gap: 16px clamp(28px, 3.4vw, 56px); flex-wrap: wrap; }
 .press6__label { font: 500 14px/1 var(--font-text); color: #6b7280; }
@@ -100,7 +82,6 @@ html[data-v6] main > .press6 { padding: clamp(28px, 3vw, 48px) 0; }
 .wm--ct24 > img { height: 26px; } .wm--sz > img { height: 19px; } .wm--rz > img { height: 19px; }
 .wm--tn > img { height: 28px; filter: grayscale(1) contrast(1.2); } .wm--mt > img { height: 16px; }
 
-/* ------------------------------------------------------------------ posuvná řada karet (recenze, média) */
 html[data-v6] :is(.media6, .rev6) { overflow: hidden; }
 .scroll6 {
   list-style: none; margin: 0; padding: 4px max(var(--gut, 24px), calc((100vw - 1280px) / 2)) 8px;
@@ -116,7 +97,6 @@ html[data-v6] :is(.media6, .rev6) { overflow: hidden; }
 .scroll6__btn:disabled { opacity: .35; cursor: default; }
 .scroll6__btn svg { width: 20px; height: 20px; }
 
-/* média: náhled článku (OG obrázek) + logo média v rohu */
 .media6__card { display: grid; gap: 18px; align-content: start; text-decoration: none; color: inherit; border-radius: 16px; }
 .media6__tile { position: relative; aspect-ratio: 325 / 203; border-radius: 16px; overflow: hidden; background: #f4f6f9; }
 .media6__tile > img:first-child { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale .4s var(--ease, ease); }
@@ -130,7 +110,6 @@ html[data-v6] :is(.media6, .rev6) { overflow: hidden; }
 .media6__card:hover .media6__title { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 .media6__meta { margin-top: -8px; font: 500 14px/1.3 var(--font-text); color: #6b7280; }
 
-/* recenze z obchodů */
 html[data-v6] main > .rev6 { background: #f4f6f9; }
 .rev6 .m-sub b { color: var(--ink, #1c1c1e); font-weight: 650; }
 .rev6 .scroll6__btn { background: #fff; }
@@ -145,7 +124,6 @@ html[data-v6] main > .rev6 { background: #f4f6f9; }
 .rev6__note { margin: 28px auto 0; max-width: 46em; text-align: center; font: 500 13px/1.5 var(--font-text); color: #6b7280; }
 .rev6__note a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 
-/* ------------------------------------------------------------------ hodnocení u tlačítek obchodů */
 .rate6 { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 28px; }
 .rate6 a { display: inline-flex; align-items: center; gap: 8px; color: inherit; text-decoration: none; }
 .rate6 b { font: 600 17px/1 var(--font-text); }
@@ -153,7 +131,6 @@ html[data-v6] main > .rev6 { background: #f4f6f9; }
 .rate6 a:hover small { text-decoration: underline; text-underline-offset: 3px; }
 .rate6 .h6__stars > i { width: 13px; height: 13px; }
 
-/* ------------------------------------------------------------------ mobil */
 @media (max-width: 767px) {
   html[data-v6] main > .h6 { padding: calc(var(--nav, 56px) + 4px) 8px 0; }
   .h6__frame { min-height: 0; align-items: start; grid-template-rows: auto 1fr; }
@@ -184,12 +161,6 @@ html[data-v6] main > .rev6 { background: #f4f6f9; }
 .media6__tile--cc1 .media6__logo > img, .media6__tile--cc2 .media6__logo > img { height: 11px; }
 @media (max-width: 767px) { .wm--cc > img { height: 14px; } }
 
-/* ==================================================================
-   Kolo 6b: závěrečná výzva ke stažení a patička (partials/footer*.html)
-   Výzva podle Figmy Molecula-web 2.0 (Web / Final CTA): nadpis na střed, obchody + QR,
-   pod tím fotky lidí a dva telefony, které vyjíždějí ze spodní hrany karty.
-   Karta krémová s decentními pastelovými skvrnami; patička tmavá přes celou šířku, stojí na spodní hraně.
-   ================================================================== */
 :root { --cream: #faf6ef; --cream-2: #f4ede2; --pastel-lav: #ebe5ff; --pastel-mint: #ddf3ec; --pastel-peach: #fde8dc; }
 html[data-v6] .foot7 { display: block; background: #fff; padding: 0; margin: 0; overflow: hidden; }
 .cta7 { padding: clamp(56px, 6vw, 96px) clamp(8px, 1.1vw, 16px) clamp(8px, 1.1vw, 16px); }
@@ -216,7 +187,6 @@ html[data-v6] .foot7 { display: block; background: #fff; padding: 0; margin: 0; 
 .cta7__mail { margin: 0; font: 500 14px/1.4 var(--font-text); color: #5d6470; }
 .cta7__mail a { color: var(--ink, #1c1c1e); text-decoration: underline; text-underline-offset: 3px; }
 
-/* kompozice: fotky po stranách, telefony uprostřed, vyjíždějí ze spodní hrany */
 .cta7__art { position: relative; width: min(100%, 1120px); height: clamp(380px, 34vw, 500px); margin-top: clamp(48px, 5vw, 72px); }
 .cta7__photo { position: absolute; margin: 0; width: clamp(220px, 21vw, 300px); aspect-ratio: 4 / 4.4; border-radius: 22px; overflow: hidden; background: #fff; border: 6px solid #fff; box-shadow: 0 30px 60px -36px rgb(28 28 30 / .45); }
 .cta7__photo img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 16px; }
@@ -228,7 +198,6 @@ html[data-v6] .foot7 { display: block; background: #fff; padding: 0; margin: 0; 
 .cta7__phone--a { left: 50%; translate: -96% 14%; rotate: -6deg; z-index: 2; }
 .cta7__phone--b { left: 50%; translate: -4% 30%; rotate: 5deg; z-index: 1; }
 
-/* patička: tmavá, přes celou šířku, stojí na spodní hraně */
 .ft7 { background: #141416; color: #c4c7cf; padding: clamp(56px, 6vw, 88px) 0 calc(28px + var(--bar, 0px)); }
 .ft7__grid { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(4, minmax(0, 1fr)); gap: 40px 32px; }
 .ft7__brand { display: grid; align-content: start; gap: 16px; max-width: 30ch; }
@@ -264,8 +233,6 @@ html[data-v6] .foot7 { display: block; background: #fff; padding: 0; margin: 0; 
   .ft7__legal { flex-direction: column; }
 }
 
-/* ------------------------------------------------------------------ hero Aplikace a další s fotkou: střední šířky
-   Pod 1100 px už text na fotce nemá dost místa: hero se složí (text nahoře na krémové ploše, fotka pod ním). */
 @media (min-width: 768px) and (max-width: 1099px) {
   .h6__frame { min-height: 0; align-items: start; grid-template-rows: auto auto; }
   .h6__copy, :is(.h6--aplikace, .h6--premium, .h6--duvera) .h6__copy, .h6--right .h6__copy { grid-row: 1; width: auto; max-width: 640px; margin: 0; padding: 64px clamp(32px, 6vw, 64px) 40px; }
@@ -273,59 +240,49 @@ html[data-v6] .foot7 { display: block; background: #fff; padding: 0; margin: 0; 
   .h6--right .h6__bg { left: auto; }
 }
 
-/* Aplikace: fotka vlevo končí dřív, než začne text (dřív zasahovala pod podtitulek a ten nešel číst) */
 @media (min-width: 1100px) {
   .h6--right .h6__bg { width: 56%; object-position: 34% 55%; -webkit-mask: linear-gradient(90deg, #000 70%, rgb(0 0 0 / .4) 88%, transparent 100%); mask: linear-gradient(90deg, #000 70%, rgb(0 0 0 / .4) 88%, transparent 100%); }
   .h6--right .h6__copy { width: min(560px, 40%); }
 }
-/* užší desktop (1100–1360): fotka u ostatních hero o kus užší, ať text vždy stojí na klidné ploše */
+
 @media (min-width: 1100px) and (max-width: 1360px) {
   .h6:not(.h6--right) .h6__bg { width: 60%; }
   .h6__copy, :is(.h6--premium, .h6--duvera) .h6__copy { width: min(540px, 42%); margin-left: clamp(32px, 4.5vw, 72px); }
 }
-/* karta výzvy „sedí“ na tmavé patičce: spodní třetina sekce už je v barvě patičky, žádný bílý proužek mezi nimi */
+
 .cta7 { padding-bottom: 0; background: linear-gradient(180deg, #fff 0, #fff 72%, #141416 72%, #141416 100%); }
 .ft7 { padding-top: clamp(64px, 6vw, 96px); }
 @media (max-width: 767px) { .cta7 { background: linear-gradient(180deg, #fff 0, #fff 80%, #141416 80%); } }
 
-/* ------------------------------------------------------------------ mezery mezi sekcemi (audit kola 6b)
-   Kolo 4 rušilo horní odsazení sekce hned pod hero, protože hero mělo vlastní spodní odsazení.
-   Nové hero je zaoblená karta bez spodního odsazení, takže sekce pod ním potřebuje vlastní vzduch. */
 html[data-v6] main > .m-hero--plain + .m-sec:not(.m-sec--tint),
 html[data-v6] main > .x-phero + .m-sec:not(.m-sec--tint),
 html[data-v6] main > .m-sec.m-kontakt-cards,
 html[data-v6] main > .h6 + .m-sec:not(.m-sec--tint),
 html[data-v6] main > .press6 + .m-sec:not(.m-sec--tint) { padding-top: clamp(64px, 6.5vw, 104px); }
-/* tónovaná sekce hned pod hero nebo pruhem médií: odsadit od karty hero, ať se plochy neslepí */
+
 html[data-v6] main > :is(.h6, .press6, .x-proof, .m-hero--plain, .x-phero) + .m-sec--tint { margin-top: clamp(16px, 2vw, 32px); }
-/* recenze jsou šedý pás, ne pokračování bílé sekce: vlastní horní odsazení */
+
 html[data-v6] main > .m-sec.rev6 { padding-top: var(--sec, 120px); }
-/* výzva ke stažení: sekce nad ní už má spodní odsazení, karta nemusí mít další velký odstup */
+
 .cta7 { padding-top: clamp(32px, 3.5vw, 56px); }
-/* řádek zdrojů pod tmavým hero Premium: odsadit od karty, bez čáry */
+
 html[data-v6] main > .h6 + .x-proof { border-top: 0; margin-top: 8px; }
 
-/* ------------------------------------------------------------------ pozice textu v kartách (audit 6b)
-   Karty jen s textem měly nadpis nahoře a odstavec přilepený dole (align-content: space-between + min-height),
-   uprostřed zůstávala prázdná díra. Text teď drží pohromadě nahoře, výšku řady srovná mřížka. */
 html[data-v6] .m-note { align-content: start; gap: 14px; min-height: 0; }
 html[data-v6] .m-note > p:first-of-type { margin-top: 2px; }
 html[data-v6] .m-row__text { align-content: center; gap: 20px; }
 html[data-v6] .m-row__text > div { gap: 14px; }
 
-/* ------------------------------------------------------------------ krémová, decentně (pastely nabídky přesunuty do v7: offer7)
-   krémová: plochy, kde mluví lidé (hero karty, recenze, výzva ke stažení);
-   pastely: rozlišení tří nabídek (Aplikace bílá, Premium levandulová, DNA test mátová), jinde ne. */
 html[data-v6] main > .m-sec.rev6 { background: var(--cream); }
 html[data-v6] .rev6 .scroll6__btn { background: #fff; }
-/* výzva ke stažení hned pod šedým pásem: víc vzduchu, ať se plochy neslepí */
+
 main:has(> section.m-sec--tint:last-of-type) + .foot7 .cta7,
 main:has(> section.m-sec--tint:last-of-type) ~ .foot7 .cta7 { padding-top: clamp(56px, 6vw, 96px); }
 @media (max-width: 767px) {
-  /* šest log na mobilu jako úhledná mřížka 3 × 2 místo tří nerovných řádků */
+
   .press6__logos { display: grid; grid-template-columns: repeat(3, auto); justify-content: center; align-items: center; gap: 18px 28px; }
   .press6__logos > li { display: flex; justify-content: center; }
   .wm--mt > img { height: 11px; } .wm--cc > img { height: 12px; }
-  /* patička: spodní lišta „Stáhnout aplikaci“ nesmí zakrýt poslední řádek */
+
   .ft7 { padding-bottom: 104px; }
 }

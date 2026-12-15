@@ -1,13 +1,5 @@
-/*
-  Molecula web · kompozice jednotlivých stránek (nad css/molecula.css a css/app-ui.css).
-  Každý blok má předponu stránky nebo sekce. Sdílené díly (sklo, fotka, scéna, telefon, bento) jsou
-  v css/molecula.css, výřezy UI v css/app-ui.css.
-*/
 
-/* ================================================================== ÚVOD */
 
-/* hero: fotka Petra, velký telefon s plánem dne a skleněná notifikace */
-/* slova hero začínají na horní lince obrazu (pravidlo kitu: sloupce splitu zarovnané nahoru) */
 .hv { position: relative; height: 100%; min-height: 0; }
 .hv__photo { position: absolute; inset: 0 23% 0 0; border-radius: var(--r-2xl); }
 .hv__phone { position: absolute; right: 0; top: 50%; translate: 0 -50%; height: 94%; width: auto; }
@@ -22,12 +14,11 @@
   .hv__chip { display: none; }
 }
 
-/* rozcestník: přepínač situací */
 .sit { display: grid; gap: var(--s-6); flex: 1 1 auto; min-height: 0; grid-template-columns: minmax(0, 1fr); }
 .sit__head { display: grid; gap: var(--s-4); align-content: start; min-width: 0; }
 .sit__head > p { font-size: var(--t-lead); line-height: 1.5; max-width: 34ch; }
 .sit__tabs { display: grid; gap: 4px; margin-top: var(--s-4); }
-/* na desktopu záložky bez desky: číslo stojí na lince stránky, vybranou značí barva čísla a textu */
+
 @media (min-width: 1024px) { .sit__tab, .sit__tab:hover, .sit__tab[aria-selected="true"] { padding-left: 0; background: none; } }
 .sit__tab { appearance: none; border: 0; background: none; margin: 0; cursor: pointer; text-align: left; display: grid; grid-template-columns: 32px minmax(0, 1fr); align-items: center; gap: 14px;
   padding: 13px 20px 13px 13px; border-radius: 22px; font: 500 20px/1.25 var(--font-display); letter-spacing: -0.015em; color: var(--muted); transition: background .2s var(--ease), color .2s var(--ease); }
@@ -69,7 +60,6 @@
   .sit__ui--l { left: 12px; } .sit__ui--c { top: 20px; }
 }
 
-/* jeden plán: levandulová deska, telefon s lékárničkou a zvětšené výřezy */
 #plan { background: linear-gradient(180deg, var(--lavender), #f5f2ff); }
 .planb { position: relative; flex: 1 1 auto; min-height: 560px; overflow: hidden; isolation: isolate; }
 .planb__copy { position: relative; z-index: 2; padding: 0; max-width: 500px; display: grid; gap: var(--s-4); align-content: start; justify-items: start; }
@@ -87,7 +77,6 @@
   .planb__f2, .planb__f3 { display: none; }
 }
 
-/* kontrola kombinací: tmavý pás */
 .kon { flex: 1 1 auto; display: grid; gap: var(--s-7); align-content: space-between; grid-template-columns: minmax(0, 1fr); }
 .kon__top { display: grid; gap: var(--s-6); align-items: start; grid-template-columns: minmax(0, 1fr); }
 .kon__copy { display: grid; gap: var(--s-4); align-content: start; justify-items: start; }
@@ -106,7 +95,6 @@
 @media (max-width: 1023px) { .kon__states.ui-states { grid-template-columns: repeat(2, minmax(0, 1fr)); } .kon__scan { left: 12px; top: -18px; } }
 @media (max-width: 479px) { .kon__states.ui-states { grid-template-columns: minmax(0, 1fr); } }
 
-/* šedá není zelená: velká věta a dva výsledky vedle sebe */
 .gng { flex: 1 1 auto; display: grid; gap: var(--s-7); align-content: space-between; }
 .gng .mo-wh__text { font-size: clamp(40px, 4.4vw + 16px, 84px); line-height: 1.03; letter-spacing: -0.035em; max-width: 15.5em; }
 .gng .mo-wh__text strong.is-na { color: var(--na); }
@@ -118,7 +106,6 @@
 .gng__cmp .ui-result { box-shadow: inset 0 0 0 1px var(--line), 0 30px 60px -40px rgb(46 26 94 / .4); }
 @media (max-width: 899px) { .gng__cmp { grid-template-columns: minmax(0, 1fr); gap: 12px; } .gng__ne { justify-self: center; font-size: 32px; } }
 
-/* s lékařem: velká fotka, zpráva a deník přes ni */
 .dr { flex: 1 1 auto; display: grid; gap: var(--s-6); min-height: 0; grid-template-columns: minmax(0, 1fr); }
 .dr__vis { position: relative; min-height: 460px; }
 .dr__photo { position: absolute; inset: 0; border-radius: var(--r-2xl); }
@@ -135,7 +122,6 @@
 }
 @media (max-width: 639px) { .dr__week { display: none; } .dr__report { font-size: 13.5px; } .dr__vis { min-height: 480px; } }
 
-/* DNA test: fialový pás s krabičkou */
 .dnat { flex: 1 1 auto; display: grid; gap: var(--s-6); align-items: start; align-content: center; grid-template-columns: minmax(0, 1fr); }
 .dnat__copy { display: grid; gap: var(--s-5); align-content: start; justify-items: start; }
 .dnat__copy > p { font-size: var(--t-lead); line-height: 1.5; max-width: 40ch; }
@@ -154,7 +140,6 @@
 }
 @media (max-width: 639px) { .dnat__halo { display: none; } .dnat__vis { min-height: 0; padding-bottom: 170px; } .dnat__box { width: 100%; max-width: none; } .dnat__card { bottom: 0; left: 0; width: 88%; font-size: 14px; } }
 
-/* Premium: bento */
 .prem { flex: 1 1 auto; display: grid; gap: var(--s-6); align-content: start; }
 .prem .bento { grid-auto-rows: minmax(196px, auto); }
 .prem { gap: var(--s-5); }
@@ -162,7 +147,7 @@
 .prem .tile-b > .app { font-size: 16px; }
 .prem .tile-b > h3 { font-size: 22px; }
 @media (min-width: 1024px) {
-  /* druhá řada: ukázka hned pod nadpisem a větší, ať dlaždice nemá prázdný pás uprostřed */
+
   .prem .bento > .tile-b:nth-child(n+4):not(.prem__price) { justify-content: flex-start; gap: 28px; }
   .prem .bento > .tile-b:nth-child(n+4):not(.prem__price) > .app { font-size: 21px; margin-top: 0; }
 }
@@ -183,10 +168,8 @@
 .mini-tags { display: flex; flex-wrap: wrap; gap: .5em; }
 .mini-tags .ui-tag { background: #fff; height: 2.3em; font-weight: 600; }
 
-/* lidé */
 .ppl { flex: 1 1 auto; display: grid; gap: var(--s-6); align-content: start; }
 
-/* časté otázky */
 .faqb { flex: 1 1 auto; display: grid; gap: var(--s-6); grid-template-columns: minmax(0, 1fr); align-content: start; }
 .faqb__head { display: grid; gap: var(--s-4); align-content: start; justify-items: start; }
 @media (min-width: 1024px) {
@@ -195,9 +178,6 @@
   .faqb > .faq { grid-column: 7 / span 6; }
 }
 
-/* ================================================================== APLIKACE (Petrův týden) */
-
-/* hero: Petr a jeho týden na skleněném pásu */
 .ah { position: relative; height: 100%; min-height: 0; }
 .ah__photo { position: absolute; inset: 0; border-radius: var(--r-2xl); }
 .ah__week { left: 20px; right: 20px; bottom: 20px; padding: 10px; border-radius: 28px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
@@ -217,7 +197,6 @@ a.ah__day:hover { background: #fff; }
   .ah__notif { left: 10px; top: 10px; width: min(330px, calc(100% - 20px)); }
 }
 
-/* týden: připnuté kapitoly (moment pinned-chapters), obraz je telefon nebo fotka se zvětšeným výřezem */
 .wk h2 { max-width: 12em; }
 .wk .mo-pc__step h3 { font: 500 22px/1.25 var(--font-display); letter-spacing: -0.02em; }
 .wk .mo-pc__step h3 > small { display: block; font: 600 13px/1.2 var(--font-text); letter-spacing: .01em; color: var(--violet); margin-bottom: 6px; }
@@ -239,7 +218,6 @@ a.ah__day:hover { background: #fff; }
 }
 @media (min-width: 640px) and (max-width: 1023px) { .wk:not(.is-live) .mo-pc__step .mo-pc__visual { grid-row: 1 / span 3; } }
 
-/* rodina */
 .fam { flex: 1 1 auto; display: grid; gap: var(--s-6); grid-template-columns: minmax(0, 1fr); min-height: 0; }
 .fam__copy { display: grid; gap: var(--s-4); align-content: start; justify-items: start; }
 .fam__copy > p { font-size: var(--t-lead); line-height: 1.5; max-width: 36ch; }
@@ -254,7 +232,6 @@ a.ah__day:hover { background: #fff; }
 }
 @media (max-width: 639px) { .fam__vis { min-height: 560px; } .fam__a { left: 12px; top: 84px; width: calc(100% - 60px); font-size: 14px; } .fam__b { right: 12px; bottom: 12px; width: calc(100% - 60px); font-size: 14px; } .fam__n { right: 12px; top: 12px; left: 12px; width: auto; font-size: 14px; } }
 
-/* jak začít: tři kroky s obrazem */
 .start { flex: 1 1 auto; display: grid; gap: var(--s-6); align-content: start; }
 .start3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); counter-reset: st; }
 .start3 > li { counter-increment: st; display: grid; gap: 16px; align-content: start; }

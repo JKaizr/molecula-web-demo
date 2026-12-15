@@ -1,5 +1,4 @@
-/* Ikony webu: Hugeicons Free (stroke rounded / outline), licence MIT, https://hugeicons.com
-   Vygenerováno z balíčku @hugeicons/core-free-icons 4.4.0. Ikony v obrazovkách aplikace (app-ui.css) zůstávají jako v aplikaci. */
+
 :root {
   --hi-arrow-r-ink: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M18.5 12L4.99997 12%22 stroke=%22%231c1c1e%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 stroke-width=%221.8%22 fill=%22none%22/%3E%3Cpath d=%22M13 18C13 18 19 13.5811 19 12C19 10.4188 13 6 13 6%22 stroke=%22%231c1c1e%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 stroke-width=%221.8%22 fill=%22none%22/%3E%3C/svg%3E");
   --hi-arrow-r-white: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M18.5 12L4.99997 12%22 stroke=%22%23ffffff%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 stroke-width=%221.8%22 fill=%22none%22/%3E%3Cpath d=%22M13 18C13 18 19 13.5811 19 12C19 10.4188 13 6 13 6%22 stroke=%22%23ffffff%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 stroke-width=%221.8%22 fill=%22none%22/%3E%3C/svg%3E");

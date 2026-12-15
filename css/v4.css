@@ -1,14 +1,4 @@
-/*
-  Molecula web · kolo 4: stavba a psaní podle macromo.com, vizuál Molecula.
-  Zapíná se atributem data-v4 na <html> (spolu s data-v3); načítá se po css/v3.css.
-  Podklad: docs/pruzkum-struktura-a-vizual.md, oddíl „Kolo 4“.
 
-  Pravidla stavby:
-  - sekce = nadpis na střed (nejvýš 5 slov) + nejvýš jedna věta + řada stejných karet;
-  - karta = dlaždice s jedním obrazem, pod ní název (rozkaz nebo podstatné jméno) a jedna věta;
-  - plochy se střídají: bílá, tónovaná (.m-sec--tint). Žádné štítky nad nadpisem, žádné plovoucí výřezy;
-  - škála písma: 92 (h1) · 56 (h2) · 40 (název dlaždice) · 26 (název karty) · 22 (věta) · 17 (text) · 14 (popisek).
-*/
 html[data-v4] {
   --t-h1: clamp(44px, 4.3vw + 28px, 92px);
   --t-h2: clamp(32px, 2.2vw + 24px, 56px);
@@ -26,7 +16,6 @@ html[data-v4] {
 html[data-v4] :is(h1, .t-h1) { line-height: 1.02; letter-spacing: -0.03em; }
 html[data-v4] :is(h2, .t-h2) { line-height: 1.08; letter-spacing: -0.028em; }
 
-/* ------------------------------------------------------------------ sekce a hlava */
 html[data-v4] main > .m-sec { padding: var(--sec) 0; }
 html[data-v4] main > .m-sec--tint { background: var(--m-tint); }
 html[data-v4] main > .m-sec:not(.m-sec--tint) + .m-sec:not(.m-sec--tint) { padding-top: 0; }
@@ -36,7 +25,6 @@ html[data-v4] main > .x-proof + .m-sec { padding-top: var(--sec); }
 .m-sub { font: 400 var(--t-lead)/1.45 var(--font-text); color: var(--soft); max-width: 32em; text-wrap: pretty; }
 .m-foot { display: grid; justify-items: center; gap: 16px; margin-top: var(--head-gap); text-align: center; }
 
-/* ------------------------------------------------------------------ hero */
 html[data-v4] .x-hero__copy { gap: 24px; }
 html[data-v4] .x-hero__copy h1 { max-width: 14ch; text-wrap: balance; }
 html[data-v4] .x-hero__copy .m-sub { max-width: 27em; }
@@ -53,7 +41,6 @@ html[data-v4] .m-hero--plain .x-hero__copy h1 { font-size: clamp(40px, 3.4vw + 2
   .m-stage > .phone { right: 50%; translate: 50% 46%; --phone-w: min(230px, 62vw); }
 }
 
-/* ------------------------------------------------------------------ karty: dlaždice + název + věta */
 .m-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(32px, 3vw, 40px) var(--m-gap); }
 @media (min-width: 640px) { .m-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .m-cards--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .m-cards--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -78,7 +65,6 @@ a.m-card:hover > h3 { color: var(--violet); }
 .m-n { display: inline-grid; place-items: center; width: 32px; height: 32px; margin-top: 22px; border-radius: 50%; background: var(--ink); color: #fff; font: 600 15px/1 var(--font-text); }
 .m-n + h3 { margin-top: 14px; }
 
-/* karta s fotkou: štítek a nadpis přes fotku (rozcestník) */
 .m-goal { position: relative; display: grid; align-content: space-between; aspect-ratio: 3 / 4; padding: 20px; border-radius: var(--m-r); overflow: hidden; isolation: isolate; color: #fff; text-decoration: none; background: #1c1c1e; }
 .m-goal > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 30%); transition: scale .5s var(--ease, ease); }
 .m-goal::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(20 16 36 / .18), rgb(20 16 36 / 0) 34%, rgb(20 16 36 / .78)); }
@@ -89,7 +75,6 @@ a.m-card:hover > h3 { color: var(--violet); }
 .m-goal > h3 { font: 500 clamp(24px, 1vw + 18px, 32px)/1.1 var(--font-display); letter-spacing: -0.02em; max-width: 12ch; text-wrap: balance; }
 @media (max-width: 639px) { .m-goal { aspect-ratio: 4 / 3; } }
 
-/* ------------------------------------------------------------------ řady: bílá dlaždice s textem + tónovaná s obrazem */
 .m-rows { display: grid; gap: var(--m-gap); max-width: 1120px; margin-inline: auto; }
 .m-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--m-gap); }
 @media (min-width: 900px) { .m-row { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } .m-row--flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } .m-row--flip > .m-row__text { order: 2; } }
@@ -101,7 +86,6 @@ a.m-card:hover > h3 { color: var(--violet); }
 .m-row > .m-tile { aspect-ratio: auto; min-height: clamp(300px, 34vw, 460px); }
 @media (max-width: 899px) { .m-row > .m-tile { order: -1; min-height: 0; aspect-ratio: 1 / .86; } .m-row__text { gap: 14px; } }
 
-/* široký panel: text vlevo, dlaždice vpravo */
 .m-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(24px, 3vw, 48px); align-items: center; padding: clamp(20px, 3.4vw, 48px); border-radius: calc(var(--m-r) + 8px); background: var(--m-tint); }
 .m-sec--tint .m-panel { background: #fff; }
 @media (min-width: 900px) { .m-panel { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } .m-panel--flip > .m-panel__copy { order: 2; } }
@@ -116,7 +100,6 @@ a.m-card:hover > h3 { color: var(--violet); }
 .m-price { font: 500 clamp(30px, 1.6vw + 22px, 44px)/1 var(--font-display); letter-spacing: -0.03em; }
 .m-price > small { font: 400 16px/1.3 var(--font-text); letter-spacing: 0; opacity: .72; margin-left: 8px; }
 
-/* ------------------------------------------------------------------ nabídka: tři sloupce s odškrtnutým seznamem */
 .m-plans { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--m-gap); align-items: stretch; }
 @media (min-width: 900px) { .m-plans { grid-template-columns: repeat(3, minmax(0, 1fr)); } .m-plans--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 880px; margin-inline: auto; } }
 .m-plan { position: relative; display: grid; grid-template-rows: auto auto 1fr auto; gap: 22px; padding: clamp(24px, 2.6vw, 36px); border-radius: var(--m-r); background: color-mix(in oklab, var(--m-tile) 62%, #fff); }
@@ -135,7 +118,6 @@ a.m-card:hover > h3 { color: var(--violet); }
 .m-ticks > li.is-no::before { background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m8.5 8.5 7 7m0-7-7 7' fill='none' stroke='%23929fb1' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; box-shadow: inset 0 0 0 1px var(--line); }
 .m-panel--ink .m-ticks > li::before, .m-panel--violet .m-ticks > li::before { background-color: rgb(255 255 255 / .2); }
 
-/* ------------------------------------------------------------------ srovnání ve dvou sloupcích */
 .m-cmp { max-width: 960px; margin-inline: auto; border-radius: var(--m-r); background: #fff; overflow: hidden; }
 .m-cmp table { width: 100%; border-collapse: collapse; }
 .m-cmp :is(th, td) { padding: 18px clamp(12px, 2vw, 28px); text-align: center; border-bottom: 1px solid var(--line); font: 500 16px/1.35 var(--font-text); }
@@ -149,7 +131,6 @@ a.m-card:hover > h3 { color: var(--violet); }
 .m-no { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 12h10' fill='none' stroke='%23929fb1' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
 @media (max-width: 639px) { .m-cmp :is(th, td) { padding: 14px 10px; font-size: 14.5px; } .m-cmp thead th { font-size: 13px; } }
 
-/* ------------------------------------------------------------------ velká fakta, textové karty, lidé, kontakt */
 .m-nums { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px var(--m-gap); text-align: center; }
 @media (min-width: 768px) { .m-nums { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .m-nums b { display: block; font: 500 clamp(44px, 3.6vw + 24px, 76px)/1 var(--font-display); letter-spacing: -0.04em; }
@@ -168,12 +149,10 @@ html[data-v4] .person__img { border-radius: var(--m-r); aspect-ratio: 1 / 1.1; }
 .m-contact b { font: 500 var(--t-card)/1.15 var(--font-display); letter-spacing: -0.02em; overflow-wrap: anywhere; }
 .m-contact span { font: 400 var(--t-text)/1.45 var(--font-text); color: var(--soft); }
 
-/* ------------------------------------------------------------------ otázky na střed, úzký text */
 .m-faq { max-width: 880px; margin-inline: auto; }
 .m-faq > h3 { margin: 48px 0 8px; font: 500 var(--t-card)/1.15 var(--font-display); letter-spacing: -0.02em; }
 .m-prose { max-width: 760px; margin-inline: auto; }
 
-/* ------------------------------------------------------------------ převzaté výřezy (dřív v css/pages.css) */
 .m-tile .st-app { display: grid; justify-items: center; gap: 14px; }
 .m-tile .st-app > img { width: 96px; height: 96px; border-radius: 24px; box-shadow: 0 24px 40px -20px rgb(46 26 94 / .5); background: #fff; }
 .m-tile .st-app b { font: 500 22px/1 var(--font-display); letter-spacing: -0.02em; }
@@ -191,29 +170,24 @@ html[data-v4] .person__img { border-radius: var(--m-r); aspect-ratio: 1 / 1.1; }
 .m-tile .st-scan > i { position: absolute; inset: 0; }
 @media (max-width: 639px) { .m-tile { aspect-ratio: 1 / .84; } }
 
-/* ------------------------------------------------------------------ dna-test: srovnání dvou profilů v dlaždici panelu, karta profilu v řadě */
 .m-panel > .m-tile.m-dna-cmp { aspect-ratio: auto; min-height: clamp(280px, 30vw, 420px); }
 .m-dna-cmp > .dn-gen__cmp { width: 100%; max-width: 520px; }
 .m-dna-cmp .dn-gen__cmp .app { font-size: clamp(14px, .5vw + 10px, 17px); }
 .m-tile > .app.m-dna-profile { max-width: 400px; }
 
-/* ------------------------------------------------------------------ pro-firmy: poznámka v kartě, formulář v čisté kartě */
 .m-firmy-note { font: 400 15px/1.45 var(--font-text); color: var(--soft); }
 .m-firmy-form { max-width: 760px; margin-inline: auto; padding: clamp(20px, 3.4vw, 44px); border-radius: var(--m-r); background: #fff; }
 .m-foot > .dn-mini { margin-top: 8px; text-align: left; }
 
-/* ------------------------------------------------------------------ aplikace: větší výřez v široké dlaždici řady */
 .m-tile > .m-aplikace-lg { max-width: 420px; font-size: clamp(14px, .55vw + 10px, 18px); }
 
-/* ------------------------------------------------------------------ duvera: čtyři stavy kontroly v dlaždici panelu */
 .m-tile > .app.m-duvera-states { display: grid; grid-template-columns: repeat(2, max-content); justify-content: center; gap: 12px; max-width: none; box-shadow: none; }
 @media (max-width: 639px) { .m-panel > .m-tile.m-duvera-tile { aspect-ratio: auto; } .m-tile > .app.m-duvera-states { grid-template-columns: max-content; gap: 10px; } }
-/* hero bez obrazu + bílá sekce hned pod ním: odstup jen jednou */
+
 html[data-v4] main > .m-hero--plain + .m-sec:not(.m-sec--tint) { padding-top: 0; }
 @media (max-width: 899px) { .m-row > .m-tile:has(> .m-dna-profile) { aspect-ratio: auto; } }
 @media (max-width: 639px) { .m-panel > .m-aplikace-tall { aspect-ratio: 1 / .84; } }
 
-/* ------------------------------------------------------------------ dlouhý text (článek, právní stránky): menší nadpisy kapitol, obsah v okraji */
 html[data-v4] .m-prose h2 { font-size: clamp(24px, .9vw + 19px, 32px); line-height: 1.15; letter-spacing: -0.02em; }
 .m-prose .prose { max-width: none; }
 .m-doc { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
@@ -226,14 +200,12 @@ html[data-v4] .m-prose h2 { font-size: clamp(24px, .9vw + 19px, 32px); line-heig
 html[data-v4] .m-hero--plain .x-hero__copy h1.m-clanek-h1 { font-size: clamp(32px, 2.2vw + 22px, 56px); max-width: 22ch; }
 .m-hero--plain .doc-meta, .m-hero--plain .art-meta { justify-content: center; }
 
-/* ------------------------------------------------------------------ dna-test + kosik: odstup pod produktovým hero jen jednou; pokladna drží vlastní měřítko nadpisů */
 html[data-v4] main > .x-phero + .m-sec:not(.m-sec--tint) { padding-top: 0; }
 html[data-v4] main > .x-hero.m-kosik-hero { padding-bottom: clamp(40px, 4vw, 64px); }
 html[data-v4] .m-kosik :is(.ck__block, .ck__sum) > h2 { font-size: var(--t-card); line-height: 1.15; letter-spacing: -0.02em; }
 html[data-v4] .m-kosik .ck-done h2 { font-size: var(--t-tile); line-height: 1.08; }
 html[data-v4] .m-kosik .ck__fine { font-size: 14px; }
 
-/* ------------------------------------------------------------------ premium: druhá řada karet, data z hodinek pod sebou, ceník pod hlavou na střed, krabička s kuponem */
 .m-premium-next { margin-top: clamp(32px, 3vw, 40px); }
 .m-tile > .m-premium-data { grid-template-columns: minmax(0, 1fr); gap: 8px; box-shadow: none; }
 .m-premium-data > div { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: .8em 1.1em; }
@@ -244,20 +216,17 @@ html[data-v4] .m-kosik .ck__fine { font-size: 14px; }
 .m-premium-dna > img { width: min(86%, 420px); height: auto; rotate: -4deg; filter: drop-shadow(0 30px 40px rgb(20 6 60 / .5)); }
 .m-premium-dna > .app { margin-top: -14px; z-index: 2; }
 
-/* ------------------------------------------------------------------ o-nas: tým v textových kartách; kontakt: karty hned pod hero, formulář v čisté kartě */
 .m-onas-team { row-gap: var(--m-gap); }
 html[data-v4] main > .m-sec.m-kontakt-cards { padding-top: 0; }
 .m-kontakt-form { max-width: 760px; margin-inline: auto; padding: clamp(20px, 3.4vw, 44px); border-radius: var(--m-r); background: #fff; }
 
-/* ------------------------------------------------------------------ faq: odkaz uvnitř věty odpovědi */
 .m-faq details > p a:not(.link) { color: var(--violet); text-decoration: underline; text-underline-offset: 3px; }
 .m-doc .tx-side__label { font-size: 14px; }
 html[data-v4] .m-kosik .ck-done { justify-self: center; width: 100%; }
 @media (min-width: 1024px) and (max-width: 1359px) { .m-kosik .ck-item { grid-template-columns: 148px minmax(0, 1fr); } .m-kosik .ck-item__img { min-height: 0; align-self: start; } .m-kosik .ck-item__side { grid-column: 1 / -1; grid-template-columns: auto auto; justify-content: space-between; align-items: center; } }
-/* aplikace: kotvy na řadách a panelu (#kontrola, #nedele, #rodina) nesmí skončit pod plovoucí navigací */
+
 .m-row[id], .m-panel[id] { scroll-margin-top: calc(var(--nav, 56px) + 40px); }
 
-/* ------------------------------------------------------------------ blog a článek: název článku v panelu, panel aplikace mezi odstavci */
 html[data-v4] .m-panel__copy > h2.m-blog-title { font-size: var(--t-tile); max-width: 16ch; }
 .m-clanek-panel { max-width: 1120px; margin: clamp(40px, 5vw, 72px) auto; }
 @media (max-width: 639px) { .m-hero--plain .art-meta { font-size: 14px; gap: 6px 12px; } .m-hero--plain .art-meta > * + *:not(.chip)::before { margin-right: 12px; } .m-hero--plain .art-meta__who img { display: none; } }

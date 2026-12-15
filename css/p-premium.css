@@ -1,25 +1,15 @@
-/*
-  Molecula web · stránky Premium (premium.html) a Pro firmy (pro-firmy.html).
-  Předpony: .pm* = Premium, .pf* = Pro firmy. Sdílené díly jsou v css/molecula.css a css/app-ui.css.
-  Linky: text začíná na levé lince .wrap nebo na lince sloupce 7; sloupce splitu jsou zarovnané nahoru.
-*/
 
-/* ================================================================== sdílené drobnosti obou stránek */
 
-/* avatar s iniciálou (profil bez obrázku) */
 .ui-profile i.pm-ini { display: grid; place-items: center; font: 700 .8em/1 "Plus Jakarta Sans", sans-serif; font-style: normal; color: #007b8d; }
-/* štítek PDF a řádek souboru */
+
 .pm-pdf.ui-tag { background: linear-gradient(95deg, #ced8fb, #e9f9ff 51%, #96dfed); color: #1c1c1e; font-weight: 700; height: 2.5em; border-radius: .75em; }
 .pm-doc { display: flex; align-items: center; gap: .75em; padding: .7em 1.1em .7em .7em; border-radius: 1.3em; }
 .pm-doc b { display: block; font-weight: 600; line-height: 1.25; }
 .pm-doc small { display: block; font-size: .8125em; line-height: 1.35; color: #1c1c1e; }
-/* na skle tmavý inkoust, ne šedá (kontrast přes fotku) */
+
 .glass.ui-notif .ui-notif__top, .glass.ui-notif .ui-notif__body { color: #1c1c1e; }
 .glass.glass--dark.ui-notif .ui-notif__top, .glass.glass--dark.ui-notif .ui-notif__body { color: #fff; }
 
-/* ================================================================== PREMIUM */
-
-/* ---- hero: fotka Evy, přes ni tři velké výřezy (profily, doplňky v plánu, zpráva) */
 .pmh { position: relative; height: 100%; min-height: 0; }
 .pmh__photo { position: absolute; inset: 0; border-radius: var(--r-2xl); }
 .pmh__fam { left: 20px; top: 20px; padding: 8px; border-radius: 999px; flex-wrap: nowrap; }
@@ -35,7 +25,7 @@
   .pmh__check { left: 12px; bottom: 12px; width: min(344px, calc(100% - 24px)); font-size: 15px; }
   .pmh__doc { left: 12px; top: 76px; font-size: 14px; }
 }
-/* telefon: hero končí na první obrazovce i s tlačítkem, obraz je nízký a nese jeden výřez */
+
 @media (max-width: 639px) {
   .hero .facts { display: none; }
   .hero-split > .hero-visual.pmh { min-height: 270px; }
@@ -45,7 +35,6 @@
   .pmh__check > .ui-row { padding: .6em .9em; }
 }
 
-/* ---- co přidá Premium: dvě obrazovky, v každé dva sloupce (linka 1 a linka 7); text pod deskou */
 .pmf { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-7) var(--gutter); }
 .pmf__col { display: flex; flex-direction: column; gap: var(--s-6); min-width: 0; }
 .pmf__head { display: grid; gap: var(--s-4); }
@@ -78,7 +67,6 @@
 }
 @media (max-width: 639px) { .pmf__board > .app { font-size: 14px; } }
 
-/* porovnání nového doplňku s léky v plánu */
 .pm-cmp__name { font-size: 1.4em; line-height: 1.15; margin-top: -.2em; }
 .pm-cmp__list { display: grid; gap: .4em; }
 .pm-cmp__list > div { display: flex; align-items: center; justify-content: space-between; gap: 1em; background: var(--a-surface); border-radius: 1em; padding: .7em 1em; font-weight: 600; font-size: .9375em; }
@@ -89,10 +77,8 @@
 .pm-cmp__states .ui-sem--sm { width: 1.25em; height: 1.25em; box-shadow: none; }
 .pm-cmp__states .ui-sem--sm::after { width: .7em; height: .7em; }
 
-/* zpráva pro lékaře na tmavé desce */
 .pmf__board--doc .ui-report { box-shadow: 0 40px 80px -40px rgb(0 0 0 / .8); }
 
-/* deník za delší období: týdny pod sebou */
 .pm-month__title { font-size: 1.38em; color: var(--a-ink); }
 .pm-month__grid { display: grid; grid-template-columns: minmax(0, auto) repeat(7, minmax(0, 1fr)); gap: .45em .4em; align-items: center; }
 .pm-month__grid > span { font-size: .72em; color: var(--a-ink); padding-right: .6em; white-space: nowrap; }
@@ -100,12 +86,10 @@
 .pm-month__grid > i { display: block; width: 100%; max-width: 2.3em; aspect-ratio: 1; border-radius: 50%; background: #e4e8ee; justify-self: center; }
 .pm-month__grid > i[data-m="5"] { background: #5be3a0; } .pm-month__grid > i[data-m="4"] { background: #c3eb7a; } .pm-month__grid > i[data-m="3"] { background: #ffdd6b; } .pm-month__grid > i[data-m="2"] { background: #ffb27a; }
 
-/* profily pro rodinu: karta a notifikace přes roh */
 .pmf__board--fam { grid-template-columns: minmax(0, 1fr); place-items: stretch; align-content: center; }
 .pmf__board--fam > .ui-card { width: min(360px, 100%); justify-self: start; }
 .pmf__notif { width: min(300px, 92%); justify-self: end; margin-top: -14px; position: relative; z-index: 2; }
 
-/* data z hodinek a telefonu */
 .pm-data { display: grid; gap: 10px; }
 .pm-data > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 2px 12px; background: #fff; border-radius: 1.25em; padding: .9em 1.1em; box-shadow: 0 1.2em 2.4em -1.8em rgb(46 26 94 / .4); }
 .pm-data small { font-size: .8125em; font-weight: 600; color: var(--a-ink); }
@@ -117,7 +101,6 @@
   .pm-data b { grid-row: auto; font-size: 1.7em; }
 }
 
-/* ---- ceník: tři řádky ceníku, název na lince 1, cena na lince 7 */
 .pmc { flex: 1 1 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6); align-content: start; }
 .pmc__head { display: grid; gap: var(--s-5); align-items: start; justify-items: start; }
 .pmc__switch { display: inline-grid; grid-auto-flow: column; gap: 4px; padding: 4px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); max-width: 100%; }
@@ -165,7 +148,6 @@
 
 @media (min-width: 1280px) { .pmc__who > img { width: 64px; height: 64px; margin-left: -16px; box-shadow: 0 0 0 4px var(--lavender); } }
 
-/* ---- co zůstává vždy v aplikaci: tmavý pás, velká věta, pod ní pět řádků na linkách 1 a 7 */
 .pmk { flex: 1 1 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-7) var(--gutter); align-content: space-between; align-items: start; }
 .pmk .mo-wh__text { font-size: clamp(30px, 3vw + 17px, 60px); line-height: 1.07; letter-spacing: -0.035em; max-width: none; }
 .pmk__list { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: var(--gutter); }
@@ -180,7 +162,6 @@
   .pmk__list b { font-size: 22px; }
 }
 
-/* ---- DNA test a Premium: text vlevo, fialová deska s krabičkou a kuponem na lince 7 */
 .pmd { flex: 1 1 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6) var(--gutter); align-items: start; align-content: start; }
 .pmd__copy { display: grid; gap: var(--s-5); align-content: start; justify-items: start; }
 .pmd__copy > p { font-size: var(--t-lead); line-height: 1.5; max-width: 32em; }
@@ -202,7 +183,6 @@
   .pmd__vis { grid-column: 7 / span 6; align-self: stretch; min-height: 560px; }
 }
 
-/* ---- otázky */
 .pmq { flex: 1 1 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6) var(--gutter); align-content: start; align-items: start; }
 .pmq__head { display: grid; gap: var(--s-4); justify-items: start; }
 @media (min-width: 1024px) {
@@ -211,9 +191,6 @@
   .pmq > .faq { grid-column: 7 / span 6; }
 }
 
-/* ================================================================== PRO FIRMY */
-
-/* ---- hero: Martin doma, notifikace a karta aktivního Premium */
 .pfh { position: relative; height: 100%; min-height: 0; }
 .pfh__photo { position: absolute; inset: 0; border-radius: var(--r-2xl); }
 .pfh__notif { right: 20px; top: 20px; width: min(310px, calc(100% - 40px)); }
@@ -235,7 +212,6 @@
   .pfh__card { left: 8px; right: 8px; bottom: 8px; width: auto; font-size: 13px; padding: .8em; gap: .6em; border-radius: 1.5em; }
 }
 
-/* ---- proč: tři situace vlevo, fotka na lince 7 */
 .pfw { flex: 1 1 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6) var(--gutter); align-items: start; align-content: start; }
 .pfw__copy { display: grid; gap: var(--s-6); align-content: start; }
 .pfw__list { display: grid; border-bottom: 1px solid var(--line-strong); }
@@ -258,7 +234,6 @@
   .pfw__list p { font-size: 18px; }
 }
 
-/* ---- jak to funguje: levandulový pás, tři kroky, nad každým velký výřez */
 .pfj { flex: 1 1 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-7); align-content: start; }
 .pfj__head { display: grid; gap: var(--s-4); }
 .pfj__head > p { font-size: var(--t-lead); line-height: 1.5; }
@@ -288,7 +263,6 @@
   .pfj__steps > li > p { font-size: 17px; }
 }
 
-/* ---- soukromí: tmavý pás, velká věta, pod ní co firma vidí (linka 1) a co ne (linka 7) */
 #soukromi.mo-io { --mo-from: var(--lavender); }
 .pfp { flex: 1 1 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-7) var(--gutter); align-content: space-between; align-items: start; }
 .pfp__h { font-size: clamp(36px, 4.6vw + 20px, 92px); line-height: 1; letter-spacing: -0.04em; max-width: 13em; }
@@ -310,7 +284,6 @@
   .pfp__list > li::before { top: 22px; width: 28px; height: 28px; }
 }
 
-/* ---- formulář: slova vlevo, pole na lince 7 */
 .pff { flex: 1 1 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6) var(--gutter); align-items: start; align-content: start; }
 .pff__copy { display: grid; gap: var(--s-5); align-content: start; justify-items: start; }
 .pff__copy > p { font-size: var(--t-lead); line-height: 1.5; max-width: 30em; }
