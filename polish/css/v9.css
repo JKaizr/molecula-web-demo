@@ -900,3 +900,5 @@ html[data-v9] .h6 .wl7__ok:not(#v9) li::before { width: 16px; height: 16px; bord
   .bx9--pm > li { flex-direction: column; justify-content: flex-start; gap: 10px; padding: 14px 6px 12px; text-align: center; font-size: 13.5px; line-height: 1.25; }
   .bx9--pm > li + li::before { left: 0; right: auto; top: 22%; bottom: 22%; width: 1px; height: auto; }
 }
+
+html[data-v9] .bx9:not(#v9) { margin-top: clamp(28px, 3.4vw, 52px); }
