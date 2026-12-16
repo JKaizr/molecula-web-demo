@@ -865,3 +865,38 @@ html[data-v9] .m-firmy-step > .m-tile--ui9:not(#v9) { aspect-ratio: auto; width:
 }
 
 @media (max-width: 899px) { html[data-v9] .blog7__lead { grid-template-columns: minmax(0, 1fr); } }
+
+html[data-v9] main > section.x-proof:has(> .wrap > .bx9) { border-top: 0; }
+.bx9 { list-style: none; margin: clamp(12px, 1.6vw, 20px) 0 0; padding: 6px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-radius: var(--m-r, 24px); background: #f4f5f8; }
+.bx9 > li { position: relative; display: flex; align-items: center; gap: 14px; min-width: 0; text-wrap: balance; padding: 16px clamp(16px, 1.8vw, 24px); font: 500 clamp(15px, .3vw + 13px, 17px)/1.3 var(--font-text); color: var(--ink); }
+.bx9 > li + li::before { content: ""; position: absolute; left: 0; top: 24%; bottom: 24%; width: 1px; background: var(--line); }
+.bx9__ic { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgb(28 28 30 / .06), 0 0 0 1px rgb(28 28 30 / .04); color: var(--violet); }
+.bx9__ic .hi { width: 22px; height: 22px; }
+@media (max-width: 899px) {
+  .bx9 { grid-template-columns: minmax(0, 1fr); padding: 4px 6px; }
+  .bx9 > li { padding: 12px 12px; gap: 14px; }
+  .bx9 > li + li::before { left: 12px; right: 12px; top: 0; bottom: auto; width: auto; height: 1px; }
+  .bx9__ic { width: 40px; height: 40px; }
+  .bx9__ic .hi { width: 20px; height: 20px; }
+}
+
+html[data-v9] .h6 .wl7__ok:not(#v9) { justify-content: flex-start; gap: 6px 20px; margin-top: 2px; font-size: 14px; color: var(--soft); }
+html[data-v9] .h6 .wl7__ok:not(#v9) li { gap: 6px; }
+html[data-v9] .h6 .wl7__ok:not(#v9) li::before { width: 16px; height: 16px; border-radius: 0; background: var(--ok); -webkit-mask: var(--hi-tick-black) center / contain no-repeat; mask: var(--hi-tick-black) center / contain no-repeat; }
+
+@media (max-width: 899px) {
+  html[data-v9] .h6.h6--rs9:not(#v9) .rs9 { align-self: start; aspect-ratio: auto; min-height: 0; }
+  html[data-v9] .h6.h6--rs9:not(#v9) .rs9__img { position: relative; inset: auto; display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; }
+}
+@media (max-width: 599px) { html[data-v9] .h6.h6--rs9:not(#v9) .rs9__img { aspect-ratio: 1 / 1; } }
+
+@media (min-width: 600px) {
+  html[data-v9] .h6 .wl7--inline .wl7__row:not(#v9) { grid-template-columns: minmax(0, 1fr); max-width: 460px; }
+  html[data-v9] .h6 .wl7--inline .wl7__btn:not(#v9) { justify-self: start; }
+}
+
+@media (max-width: 899px) {
+  .bx9--pm { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 6px 2px; }
+  .bx9--pm > li { flex-direction: column; justify-content: flex-start; gap: 10px; padding: 14px 6px 12px; text-align: center; font-size: 13.5px; line-height: 1.25; }
+  .bx9--pm > li + li::before { left: 0; right: auto; top: 22%; bottom: 22%; width: 1px; height: auto; }
+}
