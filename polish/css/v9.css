@@ -275,7 +275,7 @@ html.dl9-open { overflow: hidden; }
 .pr9__thumb--doc svg { width: 22px; height: 22px; }
 .pr9__faces { display: flex; flex: none; padding-left: var(--space-8); }
 .pr9__faces img { width: 30px; height: 30px; margin-left: calc(-1 * var(--space-8)); border-radius: 50%; background: #f1eefb; box-shadow: 0 0 0 2px rgb(40 36 52); }
-@media (max-width: 899px) { .pr9__glass { width: auto; right: var(--space-16); left: var(--space-16); bottom: var(--space-16); } }
+@media (max-width: 767px) { .pr9__glass { width: auto; right: var(--space-16); left: var(--space-16); bottom: var(--space-16); } }
 .bn9__vs { left: auto; right: 12%; top: 47%; rotate: 3deg; }
 .bn9__tilt--screen { bottom: -14%; }
 @media (max-width: 1099px) { .bn9__vs { top: 50%; } }
