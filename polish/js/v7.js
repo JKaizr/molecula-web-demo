@@ -106,6 +106,8 @@
       if (bar && bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: a.parentElement.offsetLeft - 16, behavior: reduce ? 'auto' : 'smooth' });
     };
     window.addEventListener('scroll', function () { if (!ticking) { ticking = true; setTimeout(spy, 60); } }, { passive: true });
+
+    document.addEventListener('input', function (e) { if (e.target.matches && e.target.matches('[data-fs9]')) setTimeout(spy, 0); });
     spy();
   }
 
