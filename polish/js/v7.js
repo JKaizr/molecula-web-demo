@@ -91,9 +91,12 @@
       ticking = false;
       if (clicked != null) return;
       var line = window.innerHeight * 0.4, idx = 0;
-      heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top < line) idx = i; });
 
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) { heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top < window.innerHeight * 0.85) idx = Math.max(idx, clicked != null ? Math.min(i, clicked) : i); }); }
+      var shown = function (h) { return h && !h.hidden && h.getClientRects().length > 0; };
+      if (!heads.some(shown)) { if (current) current.removeAttribute('aria-current'); current = null; return; }
+      heads.forEach(function (h, i) { if (shown(h) && h.getBoundingClientRect().top < line) idx = i; });
+
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) { heads.forEach(function (h, i) { if (shown(h) && h.getBoundingClientRect().top < window.innerHeight * 0.85) idx = Math.max(idx, clicked != null ? Math.min(i, clicked) : i); }); }
       var a = chips[idx];
       if (a === current) return;
       if (current) current.removeAttribute('aria-current');

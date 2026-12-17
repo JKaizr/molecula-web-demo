@@ -153,7 +153,7 @@
     }
   });
 
-  var bar = document.querySelector('body > nav.actionbar .btn');
+  var bar = document.querySelector('body > nav.actionbar .btn:not([data-wl-open])');
   if (bar) {
     if (os) {
       bar.href = os === 'ios' ? AS : GP; bar.target = '_blank'; bar.rel = 'noopener';
