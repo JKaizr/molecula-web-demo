@@ -723,3 +723,11 @@ html[data-v9] main > section.x-proof:has(> .wrap > .bx9) { border-top: 0; }
 }
 
 html[data-v9] .bx9:not(#v9) { margin-top: var(--space-split); }
+
+.ft7__ai { display: grid; gap: var(--space-8); margin-top: var(--space-8); }
+.ft7__ai-h { margin: 0; font: 400 13px/20px var(--font-text); color: #a9adb7; }
+.ft7__ai-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-8); }
+.ft7__ai-list a { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 12px; background: #fff; transition: background .2s var(--ease); }
+.ft7__ai-list a:hover { background: #e9ecf1; }
+.ft7__ai-list a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.ft7__ai-list img { width: 24px; height: 24px; display: block; }
