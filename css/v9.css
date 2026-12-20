@@ -732,7 +732,27 @@ html[data-v9] .bx9:not(#v9) { margin-top: var(--space-split); }
 .ft7__grp { display: grid; gap: var(--space-12); }
 .ft7__grp-h { margin: 0; font: 600 14px/18px var(--font-text); color: #fff; }
 .ft7__tiles { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-8); }
-.ft7__tiles a { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 12px; background: #fff; transition: background .2s var(--ease); }
-.ft7__tiles a:hover { background: #e9ecf1; }
+.ft7__tiles a { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 12px; background: #fff; transition: background .2s var(--ease), translate .2s var(--ease); }
+.ft7__tiles a:hover { background: #e9ecf1; translate: 0 -2px; }
 .ft7__tiles a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .ft7__tiles img { width: 24px; height: 24px; display: block; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .2s; animation-timing-function: ease; }
+  .nav { view-transition-name: site-nav; }
+
+  img.is-loading { opacity: 0; }
+  img.is-loaded { animation: img-in .4s var(--ease) both; }
+
+  .pmc__switch.has-pill { position: relative; isolation: isolate; }
+  .pmc__switch.has-pill::before { content: ""; position: absolute; z-index: -1; top: var(--space-4); left: 0; height: 40px; width: var(--pill-w, 0); translate: var(--pill-x, 0) 0; border-radius: 999px; background: var(--p-ink); transition: translate .32s cubic-bezier(.22, 1, .36, 1), width .32s cubic-bezier(.22, 1, .36, 1); }
+  .pmc__switch.has-pill.no-anim::before { transition: none; }
+  .pmc__switch.has-pill > button[aria-pressed="true"] { background: transparent; }
+  .pmc.is-ready :is(.pl9__price, .pl9__sub) [data-when] { animation: pmc-in .3s var(--ease) both; }
+
+  html[data-v7] :is(.wl7__consent, .ck-consent) input[type="checkbox"]:checked { animation: ck-tick .28s cubic-bezier(.34, 1.56, .64, 1); }
+}
+@keyframes img-in { from { opacity: 0; filter: blur(8px); } }
+@keyframes pmc-in { from { opacity: 0; } }
+@keyframes ck-tick { from { background-size: 0 0; } }

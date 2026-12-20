@@ -25,13 +25,39 @@
 
   $$('[data-billing]').forEach(root => {
     const btns = $$('[data-billing-set]', root);
+    const sw = btns[0] && btns[0].parentElement;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const pill = () => {
+      const on = btns.find(b => b.getAttribute('aria-pressed') === 'true');
+      if (!sw || !on || still) return;
+      sw.style.setProperty('--pill-x', on.offsetLeft + 'px');
+      sw.style.setProperty('--pill-w', on.offsetWidth + 'px');
+    };
     const set = v => {
       root.dataset.billing = v;
       btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.billingSet === v));
+      pill();
     };
     btns.forEach(b => b.addEventListener('click', () => set(b.dataset.billingSet)));
     set(root.dataset.billing || 'rocne');
+    if (sw && !still) {
+      sw.classList.add('has-pill', 'no-anim'); pill();
+      requestAnimationFrame(() => requestAnimationFrame(() => { sw.classList.remove('no-anim'); root.classList.add('is-ready'); }));
+      addEventListener('resize', () => { sw.classList.add('no-anim'); pill(); requestAnimationFrame(() => sw.classList.remove('no-anim')); });
+      if (document.fonts) document.fonts.ready.then(pill);
+    }
   });
+
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('img[loading="lazy"]').forEach(img => {
+      if (img.complete) return;
+      img.classList.add('is-loading');
+      const done = () => { img.classList.remove('is-loading'); img.classList.add('is-loaded'); };
+      img.addEventListener('load', done, { once: true });
+      img.addEventListener('error', () => img.classList.remove('is-loading'), { once: true });
+    });
+  }
 
   const saleRoot = document.querySelector('[data-sale]');
   if (saleRoot) {
