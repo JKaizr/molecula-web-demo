@@ -91,9 +91,12 @@
       ticking = false;
       if (clicked != null) return;
       var line = window.innerHeight * 0.4, idx = 0;
-      heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top < line) idx = i; });
 
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) { heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top < window.innerHeight * 0.85) idx = Math.max(idx, clicked != null ? Math.min(i, clicked) : i); }); }
+      var shown = function (h) { return h && !h.hidden && h.getClientRects().length > 0; };
+      if (!heads.some(shown)) { if (current) current.removeAttribute('aria-current'); current = null; return; }
+      heads.forEach(function (h, i) { if (shown(h) && h.getBoundingClientRect().top < line) idx = i; });
+
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) { heads.forEach(function (h, i) { if (shown(h) && h.getBoundingClientRect().top < window.innerHeight * 0.85) idx = Math.max(idx, clicked != null ? Math.min(i, clicked) : i); }); }
       var a = chips[idx];
       if (a === current) return;
       if (current) current.removeAttribute('aria-current');
@@ -103,6 +106,8 @@
       if (bar && bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: a.parentElement.offsetLeft - 16, behavior: reduce ? 'auto' : 'smooth' });
     };
     window.addEventListener('scroll', function () { if (!ticking) { ticking = true; setTimeout(spy, 60); } }, { passive: true });
+
+    document.addEventListener('input', function (e) { if (e.target.matches && e.target.matches('[data-fs9]')) setTimeout(spy, 0); });
     spy();
   }
 
@@ -334,7 +339,7 @@
   var bar = document.querySelector('body > nav.actionbar');
   if (bar && 'IntersectionObserver' in window) {
     var hero = document.querySelector('main > :is(.h6, .x-hero, .x-phero)');
-    var lead = hero ? (hero.querySelector('.btn--primary') || hero) : null;
+    var lead = hero ? (hero.querySelector('[data-stores]') || hero.querySelector('.btn--primary') || hero) : null;
     var past = !lead, ctaOn = new Set();
     var sync = function () {
       var off = !past || ctaOn.size > 0;

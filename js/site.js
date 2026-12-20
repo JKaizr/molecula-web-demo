@@ -87,8 +87,16 @@
   if (rise.length) {
     if (!('IntersectionObserver' in window)) rise.forEach(el => el.classList.add('is-in'));
     else {
-      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-      rise.forEach(el => io.observe(el));
+
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      const later = [];
+      rise.forEach(el => {
+        if (el.getBoundingClientRect().top < vh) { el.style.transition = 'none'; el.classList.add('is-in'); }
+        else later.push(el);
+      });
+      requestAnimationFrame(() => requestAnimationFrame(() => rise.forEach(el => { if (el.style.transition === 'none') el.style.transition = ''; })));
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -40px 0px', threshold: 0 });
+      later.forEach(el => io.observe(el));
     }
   }
 })();
