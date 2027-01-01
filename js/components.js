@@ -68,7 +68,7 @@
         b.classList.add('is-done');
         if (label) label.textContent = 'Zkopírováno';
         var t = ensureToast();
-        t.textContent = b.hasAttribute('data-copy-url') ? 'Odkaz na článek je ve schránce' : 'Zkopírováno: ' + v;
+        t.textContent = b.getAttribute('data-copy-msg') || (b.hasAttribute('data-copy-url') ? 'Odkaz na článek je ve schránce' : 'Zkopírováno: ' + v);
         t.hidden = false;
         clearTimeout(tm);
         tm = setTimeout(function () {
@@ -235,7 +235,8 @@
     var t = e.target.closest && e.target.closest('[data-cc-open]');
     if (t) { e.preventDefault(); ccDialog(); }
   });
-  if (!window.moleculaConsent && !/[?&]bez-cookies-listy/.test(location.search)) {
+
+  if (!window.moleculaConsent && document.body.dataset.shell !== 'min' && !/[?&]bez-cookies-listy/.test(location.search)) {
     ccBar = document.createElement('section');
     ccBar.className = 'cc7';
     ccBar.setAttribute('aria-labelledby', 'cc-h');
