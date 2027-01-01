@@ -175,3 +175,58 @@
     else { a.setAttribute('aria-haspopup', 'dialog'); a.addEventListener('click', openDl); }
   });
 })();
+
+(function () {
+  var root = document.documentElement, page = document.querySelector('.ol9');
+  if (!page) return;
+  var q = new URLSearchParams(location.search), KEY = 'ol9:' + location.pathname;
+
+  var p = new URLSearchParams(location.search); ['stav', 'krok', 'app', 'nc'].forEach(function (k) { p.delete(k); });
+  var odkaz = p.toString();
+
+  var kod = (location.pathname.match(/\/kod\/([^\/?#]+)/) || [])[1] || q.get('kod');
+  page.querySelectorAll('[data-ol9-scheme]').forEach(function (a) {
+    var base = a.getAttribute('data-ol9-scheme');
+    if (/\/kod$/.test(base)) { if (q.get('stav') === 'bez-kodu') a.href = base; else if (kod) a.href = base + '/' + encodeURIComponent(decodeURIComponent(kod)); }
+    else if (odkaz) a.href = base + '?' + odkaz;
+  });
+
+  var text = page.querySelector('[data-ol9-text]');
+  var stav = function (s) {
+    var t = s && page.querySelector('template[data-ol9-stav="' + CSS.escape(s) + '"]');
+    if (!t) return;
+    var c = t.content.cloneNode(true), dl = c.querySelector('dl');
+    if (dl) { page.querySelector('[data-ol9-info]').replaceChildren.apply(page.querySelector('[data-ol9-info]'), Array.from(dl.children)); dl.remove(); }
+    text.replaceChildren(c); root.setAttribute('data-ol9-stav', s);
+  };
+  stav(q.get('stav'));
+
+  var krok2 = function () { root.setAttribute('data-ol9-krok', '2'); };
+  var ulozeno = false;
+  try { ulozeno = sessionStorage.getItem(KEY) === '2'; } catch (e) {}
+  if (q.get('krok') === '2' || ulozeno) krok2();
+  var ma = function () { root.setAttribute('data-ol9-app', 'ma'); krok2(); };
+  if (q.get('app') === 'ano') ma();
+  else if (navigator.getInstalledRelatedApps) navigator.getInstalledRelatedApps().then(function (l) { if (l.length) ma(); }, function () {});
+  page.querySelectorAll('.ol9__stores a, .ol9__act[data-ol9-krok="2"] .ol9__alt a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      root.removeAttribute('data-ol9-app');
+      try { sessionStorage.setItem(KEY, '2'); } catch (e) {}
+      setTimeout(krok2, 800);
+    });
+  });
+
+  page.querySelectorAll('.ol9__act [data-ol9-scheme]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var m = a.closest('.ol9__act').querySelector('.ol9__fail span');
+      var t = setTimeout(function () { m.hidden = false; }, 2000);
+      document.addEventListener('visibilitychange', function () { if (document.hidden) { clearTimeout(t); m.hidden = true; } }, { once: true });
+    });
+  });
+
+  var val = page.querySelector('[data-ol9-code]');
+  if (val && kod) {
+    var k = decodeURIComponent(kod).toUpperCase(), b = val.closest('[data-copy]');
+    val.textContent = k; b.setAttribute('data-copy', k); b.setAttribute('aria-label', 'Zkopírovat kód ' + k);
+  }
+})();
